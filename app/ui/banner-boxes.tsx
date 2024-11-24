@@ -1,0 +1,23 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import Darsadgir from '@/public/img/darsadgir.png';
+import TakhminTaraz from '@/public/img/takhmin-taraz.png';
+import Mosaheh from '@/public/img/mosaheh.png';
+import ShabihSazJalaseh from '@/public/img/shabih-saz-jalaseh.png';
+export default function BannerBoxes(){
+	const links = {
+		A:[
+			{image:Darsadgir, href:'/darsadgir'},
+			{image:TakhminTaraz, href:'/takhmin-taraz'},
+			{image:Mosaheh, href:'/shabih-saz-jalaseh'},
+			{image:ShabihSazJalaseh, href:'/mosaheh'},
+		]
+	};
+	return (<>
+		<div className="flex flex-col md:flex-row-reverse gap-5 justify-center md:justify-start md:ml-5 items-center mt-10">
+		{links.A.map((info,index)=>{
+			return <Link key={info.href} href={info.href} className="w-fit"><Image className="h-36 w-48 rounded-xl shadow-md" src={info.image} style={{objectFit: "cover"}} alt="darsadgir"/> </Link>})
+		}
+		</div>
+	</>)
+}

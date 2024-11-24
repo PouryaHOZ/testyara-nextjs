@@ -8,9 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+      fontFamily: {
+        nahid: "var(--font-nahid)",
+        dirooz: "var(--font-dirooz)",
+        parvaz: "var(--font-parvaz)",
+        iransans: "var(--font-iransans)",
+
       },
     },
   },

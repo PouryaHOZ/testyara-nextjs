@@ -1,27 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.green-button{
+	@apply  border-2 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
+}
+.dashboard-button{
+	@apply  py-5 text-lg sm:text-xl active:text-indigo-100 active:bg-indigo-500 hover:text-indigo-700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.green-input{
+	@apply focus:ring  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none accent-emerald-500 border-2 border-solid rounded-xl shadow-sm;
 }
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+.green-select{
+	@apply accent-emerald-200 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring active:ring-emerald-200;
 }
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.app-top{
+	@apply bg-gradient-to-b from-indigo-200 to-transparent h-6;
 }

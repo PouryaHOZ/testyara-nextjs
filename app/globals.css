@@ -2,18 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 .green-button{
-	@apply  border-2 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
+	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
 }
 .dashboard-button{
-	@apply  py-5 text-lg sm:text-xl active:text-indigo-100 active:bg-indigo-500 hover:text-indigo-700;
+	@apply  py-5 text-lg duration-300 sm:text-xl active:text-indigo-100 active:bg-indigo-500 hover:text-indigo-700;
 }
 
+.green-button{
+	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
+}
 .green-input{
-	@apply focus:ring  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none accent-emerald-500 border-2 border-solid rounded-xl shadow-sm;
+	@apply focus:ring duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none w-fit text-center accent-emerald-500 border-2 border-solid rounded-md shadow-sm;
 }
 .green-select{
-	@apply accent-emerald-200 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring active:ring-emerald-200;
+	@apply accent-emerald-200 duration-300 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring active:ring-emerald-200;
 }
 .app-top{
-	@apply bg-gradient-to-b from-indigo-200 to-transparent h-6;
+	@apply bg-gradient-to-b duration-300 from-indigo-200 to-transparent h-6;
+}
+@keyframes circleAnimate{
+  0%{background-color:#34d399;}
+  10%{background-color:#2dd4bf;}
+  20%{background-color:#22d3ee;}
+  30%{background-color:#38bdf8;}
+  40%{background-color:#818cf8;}
+  50%{background-color:#c084fc;}
+  60%{background-color:#f472b6;}
+  70%{background-color:#ef4444;}
+  80%{background-color:#f59e0b;}
+  90%{background-color:#a3e635;}
+  100%{background-color:#34d399;}
 }

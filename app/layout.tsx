@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
+import Visibility from "./ui/visibility";
 
 const dirooz = localFont({
   src: "./fonts/Dirooz.woff",
@@ -37,11 +38,11 @@ export default function RootLayout({
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}
       >
-		<Header/>
+		<Visibility><Header/></Visibility>
 	  <div className="relative min-h-screen">
         {children}
 	  </div>
-	  <Footer/>
+	  <Visibility><Footer/></Visibility>
       </body>
     </html>
   );

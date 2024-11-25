@@ -18,3 +18,11 @@ export type standardExamTimeItem = {
     name:string,
     time:number
 }
+
+export type darsadgirStateType = {
+    mode: number,
+    inputs: number[],
+    resultA: string,
+    resultB: string,
+    resultC: string,
+}

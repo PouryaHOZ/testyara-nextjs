@@ -1,8 +1,8 @@
 'use client';
 import {UserCircleIcon , LockClosedIcon } from '@heroicons/react/24/solid'
-import {useState, useActionState } from 'react';
+import {useState } from 'react';
 
-function FormInput({ph, type, value}:{ph:string, type:string, value:string}){
+/*function FormInput({ph, type, value}:{ph:string, type:string, value:string}){
 	const a = () => {
 		switch(type){
 		case '0':
@@ -22,7 +22,7 @@ function FormInput({ph, type, value}:{ph:string, type:string, value:string}){
 		break;
 	}}
 	return(<input className='green-input rounded-xl shadow-sm p-2 m-2' placeholder={ph} value={value} type={a()}/>)
-}
+}*/
 
 
 export default function LoginForm() {

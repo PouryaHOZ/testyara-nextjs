@@ -41,18 +41,18 @@ function OutputBox({firstQ,counter}:{firstQ:number,counter:stateType['counter']}
 		        <p className="text-emerald-900 text-2xl border-b-2 border-emerald-200 w-fit inline-block"><CheckIcon className="mb-2 inline-block size-[36px] text-emerald-600"/>سوالات درست</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showA',!state.showA)}/> نمایش گزینه های زده شده</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[3].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showA?": ":'')}<span className={"text-emerald-700 "+(state.showA?"":'hidden')}>{listn[1]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[3].slice(0,-1).split(';').map((list: string,index: number)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showA?": ":'')}<span className={"text-emerald-700 "+(state.showA?"":'hidden')}>{listn[1]}</span></div>})}</div>
             <div className="flex gap-6 flex-wrap items-end">
 		        <p className="text-red-900 text-2xl border-b-2 border-red-400 w-fit inline-block"><XMarkIcon className="mb-2 inline-block size-[36px] text-red-600"/>سوالات غلط</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showB',!state.showB)}/> نمایش گزینه های زده شده</label>
                 <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showBB',!state.showBB)}/> نمایش پاسخ سوالات</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[4].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showB?": ":'')}<span className={"text-red-700 "+(state.showB?"":'hidden')}>{listn[1]}</span>{state.showBB?' ⇐ ':''}<span className={"text-emerald-700 "+(state.showBB?"":'hidden')}>{listn[2]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[4].slice(0,-1).split(';').map((list: string,index: number)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showB?": ":'')}<span className={"text-red-700 "+(state.showB?"":'hidden')}>{listn[1]}</span>{state.showBB?' ⇐ ':''}<span className={"text-emerald-700 "+(state.showBB?"":'hidden')}>{listn[2]}</span></div>})}</div>
             <div className="flex gap-6 flex-wrap items-end">
 		        <p className="before:content-['◯'] before:text-gray-400 before:ml-1 text-slate-900 text-2xl border-b-2 border-slate-200 w-fit inline-block">سوالات نزده</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showC',!state.showC)}/> نمایش پاسخ سوالات</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[5].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showC?": ":'')}<span className={"text-gray-400 "+(state.showC?"":'hidden')}>{listn[1]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[5].slice(0,-1).split(';').map((list: string,index: number)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showC?": ":'')}<span className={"text-gray-400 "+(state.showC?"":'hidden')}>{listn[1]}</span></div>})}</div>
         </div>
 		</details>
 	)
@@ -91,10 +91,10 @@ export default function Mosaheh(){
 		const length = Math.min(state.answerString.length,state.keys.length);
 		const   a = state.answerString,
                 k = state.keys;
+        let calc: [number, number, number, string, string, string]= [0,0,0,'','',''];
 		const wrong = (i: string | number,a: string)=>{calc[1]+=1; calc[4]+=i+':'+a+';'};
 		const correct = (i: string | number,a: string)=>{calc[0]+=1; calc[3]+=i+':'+a+';'};
 		const unset = (i: string | number,a: string)=>{calc[2]+=1; calc[5]+=i+':'+a+';'};
-		let calc: [number, number, number, string, string, string]= [0,0,0,'','',''];
 		for(let i=0;i<length;i++) a[i]==='0'?unset(i,k[i]):a[i]==k[i]?correct(i,a[i]):wrong(i,a[i]+':'+k[i])
 		return calc;
 		}

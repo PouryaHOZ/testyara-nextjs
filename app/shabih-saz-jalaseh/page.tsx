@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useState } from "react";
-import dynamic from 'next/dynamic';
 import CircleAnim from "../ui/shabih-saz-session/circle-animation";
 import TimeInput from "../ui/shabih-saz-session/time-input";
 import { shabihSazSessionStateType, standardExamTimeItem } from "../lib/definitions";
@@ -30,7 +29,7 @@ export default function ShabihSazSession() {
 																	customList:[],
 																	currentName:''
 																	});
-	const stateChanger =  (property: string,value: any)=>{
+	const stateChanger =  (property: string,value: boolean|number|{name:string,time:number}[]|string)=>{
 		changeState((prevState) => ({ ...prevState, [property]: value }));
 	}
 	

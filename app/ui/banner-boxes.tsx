@@ -15,7 +15,7 @@ export default function BannerBoxes(){
 	};
 	return (<>
 		<div className="flex flex-col md:flex-row-reverse gap-5 justify-center md:justify-start md:ml-5 items-center mt-10">
-		{links.A.map((info,index)=>{
+		{links.A.map((info)=>{
 			return <Link key={info.href} href={info.href} className="w-fit"><Image className="h-36 w-48 rounded-xl shadow-md" src={info.image} style={{objectFit: "cover"}} alt="darsadgir"/> </Link>})
 		}
 		</div>

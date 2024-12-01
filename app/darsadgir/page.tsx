@@ -21,7 +21,6 @@ export default function Darsadgir(){
 		let resultA = 0;
 		let resultB = 0;
 		let resultC = 0;
-		console.log(m)
 		
 		if (a !== undefined && b !== undefined && c !== undefined && m !== undefined) {
 			switch (Number(m)) {

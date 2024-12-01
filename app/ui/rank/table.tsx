@@ -1,6 +1,6 @@
 //import {fetchUsersRanking} from '@/app/lib/actions';
 export default async function Table({currentPage}:{currentPage:number}){
-	/const usersRanking = await fetchUsersRanking();
+	//const usersRanking = await fetchUsersRanking();
 	return (
 			<table className="w-full table rounded-xl overflow-clip shadow-md ">
 				<thead className='bg-indigo-50 shadow-sm'>

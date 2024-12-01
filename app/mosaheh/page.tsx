@@ -4,11 +4,20 @@ import { CheckIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
+type stateType= {
+    beforeAnswer: boolean,
+    answerString: string,
+    keys: string,
+    firstQ: number,
+    counter: [number, number, number, string, string, string],
+    QNow:number,
+}
+
 function OutputHeadingSpan({text, children}:{text:string | number, children?:React.ReactNode}){
     return (<span className={"relative mx-3 text-3xl sm:mx-4 text-emerald-800 inline-block"}>{children}{text}</span>);
 }
 
-function OutputHeading({counter}:{counter:any[]}){
+function OutputHeading({counter}:{counter:stateType['counter']}){
 	return (<div
                 className={" w-fit text-2xl md:text-3xl border-t-2 border-emerald-200 bg-gradient-to-b from-emerald-100 to-30% to-transparent"}>
 		<OutputHeadingSpan text={counter[0]}><CheckIcon className="mb-2 inline-block size-[36px] text-emerald-600"/></OutputHeadingSpan>
@@ -19,7 +28,7 @@ function OutputHeading({counter}:{counter:any[]}){
 	</div>);
 }
 
-function OutputBox({firstQ,counter}:{firstQ:number,counter:any[]}){
+function OutputBox({firstQ,counter}:{firstQ:number,counter:stateType['counter']}){
 	const[state,changeState]=useState({showA:0,showB:0,showBB:0,showC:0});
 	const stateChanger = (name: string, value: boolean)=>{
 		changeState(values =>{ return {...values, [name]:value}});
@@ -32,24 +41,24 @@ function OutputBox({firstQ,counter}:{firstQ:number,counter:any[]}){
 		        <p className="text-emerald-900 text-2xl border-b-2 border-emerald-200 w-fit inline-block"><CheckIcon className="mb-2 inline-block size-[36px] text-emerald-600"/>سوالات درست</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showA',!state.showA)}/> نمایش گزینه های زده شده</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[3].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showA?": ":'')}<span className={"text-emerald-700 "+(state.showA?"":'hidden')}>{listn[1]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[3].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showA?": ":'')}<span className={"text-emerald-700 "+(state.showA?"":'hidden')}>{listn[1]}</span></div>})}</div>
             <div className="flex gap-6 flex-wrap items-end">
 		        <p className="text-red-900 text-2xl border-b-2 border-red-400 w-fit inline-block"><XMarkIcon className="mb-2 inline-block size-[36px] text-red-600"/>سوالات غلط</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showB',!state.showB)}/> نمایش گزینه های زده شده</label>
                 <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showBB',!state.showBB)}/> نمایش پاسخ سوالات</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[4].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showB?": ":'')}<span className={"text-red-700 "+(state.showB?"":'hidden')}>{listn[1]}</span>{state.showBB?' ⇐ ':''}<span className={"text-emerald-700 "+(state.showBB?"":'hidden')}>{listn[2]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[4].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showB?": ":'')}<span className={"text-red-700 "+(state.showB?"":'hidden')}>{listn[1]}</span>{state.showBB?' ⇐ ':''}<span className={"text-emerald-700 "+(state.showBB?"":'hidden')}>{listn[2]}</span></div>})}</div>
             <div className="flex gap-6 flex-wrap items-end">
 		        <p className="before:content-['◯'] before:text-gray-400 before:ml-1 text-slate-900 text-2xl border-b-2 border-slate-200 w-fit inline-block">سوالات نزده</p>
 		        <label><input type='checkbox' className="text-gray-700" onClick={()=>stateChanger('showC',!state.showC)}/> نمایش پاسخ سوالات</label>
             </div>
-		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[5].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showC?": ":'')}<span className={"text-gray-400 "+(state.showC?"":'hidden')}>{listn[1]}</span></div>})}</div>
+		    <div className='flex flex-wrap gap-5 text-gray-700 font-bold'>{counter[5].slice(0,-1).split(';').map((list: string,index: any)=>{const listn=list.split(':'); if(listn.length>1) return <div key={index} className='inline-block border-2 rounded-lg text-xl px-2'>{(Number(listn[0])+firstQ*1)+(state.showC?": ":'')}<span className={"text-gray-400 "+(state.showC?"":'hidden')}>{listn[1]}</span></div>})}</div>
         </div>
 		</details>
 	)
 }
 
-function QuestionNumberShowcase({firstQ, QNow, keys, stateChanger}:{firstQ:number, QNow:number, keys:string, stateChanger:Function}){
+function QuestionNumberShowcase({firstQ, QNow, keys, stateChanger}:{firstQ:number, QNow:number, keys:string, stateChanger:(name: string,value: string|boolean|number|(string|number)[])=> void}){
     const [left,setLeft] = useState(0)
     const divRef = useRef<HTMLDivElement>(null);
     const spanRef = useRef<HTMLSpanElement>(null);
@@ -73,14 +82,7 @@ function QuestionNumberShowcase({firstQ, QNow, keys, stateChanger}:{firstQ:numbe
 }
 
 export default function Mosaheh(){
-    type stateType= {
-        beforeAnswer: boolean,
-        answerString: string,
-        keys: string,
-        firstQ: number,
-        counter: [number, number, number, string, string, string],
-        QNow:number,
-    }
+    
     
 
     const [state, changeState]=useState<stateType>({beforeAnswer:true,answerString:'',keys:'',firstQ:1,counter:[0,0,0,'','',''], QNow:1,});
@@ -106,7 +108,7 @@ export default function Mosaheh(){
         
     },[state.answerString, state.keys]);
 
-    const stateChanger =  (name: string,value: any)=> changeState(values =>{ return {...values, [name]:value}});
+    const stateChanger =  (name: string,value: string|boolean|number|(string|number)[])=> changeState(values =>{ return {...values, [name]:value}});
 	
     return(<>
     <div className="app-top"/>

@@ -24,7 +24,7 @@ export default function Dashboard(){
 		<div className="flex flex-col md:flex-row-reverse gap-5 justify-center md:justify-start md:ml-5 items-center mt-10">
 			<p className="text-2xl mr-6">ابزارها</p>
 			<div className="flex flex-row-reverse flex-wrap gap-5 justify-center">
-			{links.A.map((info,index)=>{
+			{links.A.map((info)=>{
 				return <Link key={info.href} href={info.href} className="w-fit"><Image className="h-36 w-48 rounded-xl shadow-md" src={info.image} height="800" width="450" style={{objectFit: "cover"}} alt="darsadgir"/> </Link>})
 				}
 			</div>

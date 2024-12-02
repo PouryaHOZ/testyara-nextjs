@@ -4,16 +4,22 @@ import CircleAnim from "../ui/shabih-saz-session/circle-animation";
 import TimeInput from "../ui/shabih-saz-session/time-input";
 import { shabihSazSessionStateType, standardExamTimeItem } from "../lib/definitions";
 import { standardExamTimesList } from "../lib/data-placeholders";
-import sound from "sound-play"
+import {Howl} from "howler"
 
 
 
 
 
 export default function ShabihSazSession() {
-	const startSound = ()=>sound.play("./snd/start.m4a");
-	const nextSound = ()=>sound.play("./snd/next.m4a");
-	const endSound = ()=>sound.play("./snd/end.m4a");
+	const startSound = new Howl({
+		src: ["/snd/start.m4a"]
+	})
+	const nextSound = new Howl({
+		src: ["/snd/next.m4a"]
+	})
+	const endSound = new Howl({
+		src: ["/snd/end.m4a"]
+	})
     const [state,changeState]= useState<shabihSazSessionStateType>({
 																	isBeforeSettingUp:true,
 																	field:0,
@@ -31,7 +37,7 @@ export default function ShabihSazSession() {
     const timerF = (nList: { name: string; time: number }[], i: number) => {
 		let time = nList[i].time * 60;
 		stateChanger("currentName", nList[i].name);
-		if (i > 0) nextSound();
+		if (i > 0) nextSound.play();
 	
 		const interval = setInterval(() => {
 			time--;
@@ -48,7 +54,7 @@ export default function ShabihSazSession() {
 					timerF(nList, i); // Start the next timer
 				} else {
 					stateChanger("isStarted", false); // Stop the timer
-					endSound();
+					endSound.play();
 					clearInterval(interval);
 				}
 			}
@@ -61,7 +67,7 @@ export default function ShabihSazSession() {
 	useEffect(() => {
 		let intervalId: NodeJS.Timeout | null = null;
 		if (state.isStarted) {
-		  startSound();
+		  startSound.play();
 		  const nList = state.isCustom? state.customList :standardExamTimesList[state.field][state.examDivision]; // Custom list if isCustom === 1
 		  intervalId = timerF(nList, 0);
 		}

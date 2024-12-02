@@ -91,7 +91,7 @@ export default function Mosaheh(){
 		const length = Math.min(state.answerString.length,state.keys.length);
 		const   a = state.answerString,
                 k = state.keys;
-        let calc:stateType['counter']= [0,0,0,'','',''];
+        const calc:stateType['counter']= [0,0,0,'','',''];
 		const wrong = (i: string | number,a: string)=>{calc[1]++; calc[4]+=i+':'+a+';'};
 		const correct = (i: string | number,a: string)=>{calc[0]++; calc[3]+=i+':'+a+';'};
 		const unset = (i: string | number,a: string)=>{calc[2]++; calc[5]+=i+':'+a+';'};
@@ -152,7 +152,7 @@ export default function Mosaheh(){
                                                     " bg-slate-50 ring ring-slate-200 ":state.answerString[state.QNow-1]===e.value
                                                 }
                                             )}
-                                            onClick={()=>{let a = state.answerString.split('');
+                                            onClick={()=>{const a = state.answerString.split('');
                                             a[state.QNow-1]=e.value;
                                             console.log(a,state.QNow,a[state.QNow-1],state.answerString)
                                             stateChanger('answerString',a.join(''))

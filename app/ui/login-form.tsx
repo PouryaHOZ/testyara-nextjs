@@ -34,7 +34,7 @@ export default function LoginForm() {
 			<div className="bg-emerald-50 flex-col justify-center flex px-2 pt-8 pb-6 ">
 				<div className='relative m-2'><UserCircleIcon className='inline-block size-5 ml-1'/><input name="number" className='green-input rounded-xl shadow-sm p-2' required placeholder='شماره (09xxxxxxxxx)' type='text'/></div>
 				<div className='relative m-2'><LockClosedIcon className='inline-block size-5 ml-1'/><input name='password' className='green-input rounded-xl shadow-sm p-2' required placeholder='رمزعبور' type={showPassword?'text':'password'}/></div>
-				<label className="text-left m-2 ml-3">نمایش رمزعبور <input type='checkbox' name='checkbox' onChange={(e)=>{changeShowPassword(!showPassword)}} className='green-select'/></label>
+				<label className="text-left m-2 ml-3">نمایش رمزعبور <input type='checkbox' name='checkbox' onChange={()=>{changeShowPassword(!showPassword)}} className='green-select'/></label>
 				<button className='green-button m-2 mx-auto w-28' type="submit">ورود</button>
 				{false && (
 					<>

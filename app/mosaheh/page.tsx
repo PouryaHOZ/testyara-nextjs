@@ -72,7 +72,7 @@ function QuestionNumberShowcase({firstQ, QNow, keys, stateChanger}:{firstQ:numbe
     return (<div className="w-[330px] overflow-clip">
         <div ref={divRef} style={{direction:'ltr',left:left}} className="relative duration-500 w-fit flex gap-2 items-baseline">
             {
-                Array.from({length:keys.length}, (_,index)=>(<span onClick={()=>{stateChanger('QNow',index+firstQ)}} ref={index+firstQ===QNow?spanRef:null} className={clsx("font-bold hover:cursor-pointer hover:text-emerald-600 border-b-4 border-emerald-500 w-fit h-fit", {
+                Array.from({length:keys.length}, (_,index)=>(<span key={'number-'+index} onClick={()=>{stateChanger('QNow',index+firstQ)}} ref={index+firstQ===QNow?spanRef:null} className={clsx("font-bold hover:cursor-pointer hover:text-emerald-600 border-b-4 border-emerald-500 w-fit h-fit", {
                     'text-gray-700 border-b-4 text-7xl':index+firstQ===QNow,
                     'text-gray-300 text-5xl border-none':index+firstQ!==QNow
                 })}>{index+firstQ*1}</span>))
@@ -87,19 +87,26 @@ export default function Mosaheh(){
 
     const [state, changeState]=useState<stateType>({beforeAnswer:true,answerString:'',keys:'',firstQ:1,counter:[0,0,0,'','',''], QNow:1,});
     const calc = ():[number, number, number, string, string, string]=>{
-		if (state.answerString!=undefined&&state.keys!=undefined){
+		if (state.answerString==undefined || state.keys==undefined) return state.counter;
 		const length = Math.min(state.answerString.length,state.keys.length);
 		const   a = state.answerString,
                 k = state.keys;
-        let calc: [number, number, number, string, string, string]= [0,0,0,'','',''];
-		const wrong = (i: string | number,a: string)=>{calc[1]+=1; calc[4]+=i+':'+a+';'};
-		const correct = (i: string | number,a: string)=>{calc[0]+=1; calc[3]+=i+':'+a+';'};
-		const unset = (i: string | number,a: string)=>{calc[2]+=1; calc[5]+=i+':'+a+';'};
-		for(let i=0;i<length;i++) a[i]==='0'?unset(i,k[i]):a[i]==k[i]?correct(i,a[i]):wrong(i,a[i]+':'+k[i])
-		return calc;
+        let calc:stateType['counter']= [0,0,0,'','',''];
+		const wrong = (i: string | number,a: string)=>{calc[1]++; calc[4]+=i+':'+a+';'};
+		const correct = (i: string | number,a: string)=>{calc[0]++; calc[3]+=i+':'+a+';'};
+		const unset = (i: string | number,a: string)=>{calc[2]++; calc[5]+=i+':'+a+';'};
+		try {
+			for(let i=0;i<length;i++) {
+				if(a[i]==='0') unset(i,k[i]);
+				else if(a[i]===k[i]) correct(i,a[i]);
+				else wrong(i,a[i]+':'+k[i]);
+			}
+		} catch (error) {
+			console.error('calc function error', error);
 		}
-        return state.counter
+		return calc;
 	}
+
 
     useEffect(()=>{
         console.log(calc())

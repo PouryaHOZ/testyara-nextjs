@@ -29,7 +29,7 @@ export default function TabdilSahmieh(){
             })
             const baseTaraz = 13500 - (baseIndex)*500
             const baseRankOnFivePrecent = ranksAtAreaFivePercent[baseIndex]
-            const newRank = baseRankOnFivePrecent*0.7 + ranksAtAreaTwo[baseIndex]*0.3
+            const newRank = baseRankOnFivePrecent*0.5 + ranksAtAreaTwo[baseIndex]*0.5
             
             const newBaseIndex = ranksAtAreaTwo.reduce((prev,curr,currentIndex)=>{
                 return curr>=newRank?prev:currentIndex;
@@ -51,7 +51,7 @@ export default function TabdilSahmieh(){
         }else {
             const highTaraz = value - value%500
             const highIndex = (13500 - highTaraz)/500
-            const newRank = ranksAtAreaFivePercent[highIndex-1]*0.7 + ranksAtAreaTwo[highIndex-1]*0.3
+            const newRank = ranksAtAreaFivePercent[highIndex-1]*0.5 + ranksAtAreaTwo[highIndex-1]*0.5
             const newBaseIndex = ranksAtAreaTwo.reduce((prev,curr,currentIndex)=>{
                 return curr>=newRank?prev:currentIndex;
             })

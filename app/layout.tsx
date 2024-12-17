@@ -4,10 +4,14 @@ import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+
+//Fonts
 const iranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
   variable: "--font-iransans"
 })
+
+//Metadata
 export const metadata: Metadata = {
   title: {
 	  template: "%s | تست یارا",
@@ -15,6 +19,7 @@ export const metadata: Metadata = {
   },
   description: "ارتقا تحصیلی با تست یارا",
 };
+
 
 export default function RootLayout({
   children,

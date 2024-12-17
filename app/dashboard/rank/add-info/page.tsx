@@ -1,5 +1,5 @@
 import {Metadata} from 'next';
-import Form from '@/app/ui/rank/add-info-form'
+import Form from '@/app/ui/dashboard/rank/add-info-form'
 export const metadata:Metadata = {
 	title: 'ورود اطلاعات',
 }

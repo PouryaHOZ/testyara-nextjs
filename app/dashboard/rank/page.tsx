@@ -1,5 +1,5 @@
 import {Metadata} from 'next';
-import Table from '@/app/ui/rank/table';
+import Table from '@/app/ui/dashboard/rank/table';
 import Link from 'next/link';
 export const metadata:Metadata = {
 	title: 'رتبه',

@@ -26,3 +26,12 @@ export type darsadgirStateType = {
     resultB: string,
     resultC: string,
 }
+
+export type mosahehStateType = {
+    beforeAnswer: boolean,
+    answerString: string,
+    keys: string,
+    firstQ: number,
+    counter: [number, number, number, string, string, string],
+    QNow: number,
+};

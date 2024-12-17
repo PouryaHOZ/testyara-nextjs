@@ -28,15 +28,13 @@ export default function TabdilSahmieh(){
                 return curr>=value?prev:currentIndex;
             })
             const baseTaraz = 13500 - (baseIndex)*500
-            console.log(ranksAtAreaTwo[baseIndex],ranksAtAreaTwo[baseIndex+1],baseTaraz,baseTaraz-500)
             const baseRankOnFivePrecent = ranksAtAreaFivePercent[baseIndex]
-            const newRank = (baseRankOnFivePrecent*1 + ranksAtAreaTwo[baseIndex]*1)/2
+            const newRank = baseRankOnFivePrecent*0.7 + ranksAtAreaTwo[baseIndex]*0.3
             
             const newBaseIndex = ranksAtAreaTwo.reduce((prev,curr,currentIndex)=>{
                 return curr>=newRank?prev:currentIndex;
             })
             const newBaseTaraz = 13500 - (newBaseIndex)*500
-            console.log(ranksAtAreaTwo[newBaseIndex],ranksAtAreaTwo[newBaseIndex+1],newBaseTaraz,newBaseTaraz-500)
             setState(value=> ({...value,
                 result:{
                 baseRank:ranksAtAreaTwo[baseIndex],
@@ -51,7 +49,26 @@ export default function TabdilSahmieh(){
                 newHighTaraz:newBaseTaraz-500,
             }}))
         }else {
-
+            const highTaraz = value - value%500
+            const highIndex = (13500 - highTaraz)/500
+            const newRank = ranksAtAreaFivePercent[highIndex-1]*0.7 + ranksAtAreaTwo[highIndex-1]*0.3
+            const newBaseIndex = ranksAtAreaTwo.reduce((prev,curr,currentIndex)=>{
+                return curr>=newRank?prev:currentIndex;
+            })
+            const newBaseTaraz = 13500 - (newBaseIndex)*500
+            setState(value=> ({...value,
+                result:{
+                baseRank:ranksAtAreaTwo[highIndex-1],
+                highRank:ranksAtAreaTwo[highIndex],
+                baseTaraz:highTaraz+500,
+                highTaraz:highTaraz,
+                fivePercentBaseRank:ranksAtAreaFivePercent[highIndex-1],
+                fivePercentHighRank:ranksAtAreaFivePercent[highIndex],
+                newBaseRank:ranksAtAreaTwo[newBaseIndex],
+                newHighRank:ranksAtAreaTwo[newBaseIndex+1],
+                newBaseTaraz:newBaseTaraz,
+                newHighTaraz:newBaseTaraz-500,
+            }}))
         }
     }
     
@@ -66,7 +83,7 @@ export default function TabdilSahmieh(){
                     isWithRankAtAreaTwo:e.target.value==="0"?true:false}))}}
             >
                 <option value="0">با رتبه منطقه</option>
-                {/*<option value="1">با تراز منطقه</option>*/}
+                <option value="1">با تراز منطقه</option>
             </select>
             <input className="green-input" type="text" onChange={(e)=>calc(Number(e.target.value))} placeholder={state.inputAPlaceholder} />
             

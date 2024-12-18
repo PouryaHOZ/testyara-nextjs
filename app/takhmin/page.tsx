@@ -59,11 +59,11 @@ export default function Takhmin(){
             coefficient:2.2,
         }
     ]
-    return(<div className="mt-20 flex flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-3xl border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز امتحانات نهایی (دوازدهم)</h1>
+    return(<div className="mt-20 flex flex-col items-center gap-5 mb-20">
+        <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز امتحانات نهایی (دوازدهم)</h1>
         <table className="">
             <tbody className="gap-5 flex flex-col">
-            <tr className="flex gap-2 justify-center flex-wrap">{ lessons.map((e,i)=>{
+            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">{ lessons.map((e,i)=>{
 
                 return (<td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-5" key={"table-entry-"+i}>
                     <h1 className="font-bold text-3xl border-b-4 pb-2">{e.title}</h1>

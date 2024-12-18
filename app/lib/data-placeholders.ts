@@ -6,7 +6,7 @@ export const dropdownList: {[key: string]: dropdownItem[]} ={
         href:'/mosaheh',
     },{
         title:"تخمین تراز",
-        href:'/takhmin-taraz',
+        href:'/takhmin',
     },{
         title:"درصدگیر",
         href:'/darsadgir',

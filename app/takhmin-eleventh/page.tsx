@@ -143,7 +143,7 @@ export default function Takhmin(){
                 </td>)
                 })}
             </tr>
-            <tr className="flex gap-2 justify-center">
+            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">
                 <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کل نهایی</h1>
                     <p className="font-bold text-gray-500 text-2xl">تراز: {finalsAverageTaraz - 300} - {finalsAverageTaraz + 300}</p>
@@ -153,7 +153,7 @@ export default function Takhmin(){
                 </td>
             </tr>
             <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h1>
-            <tr className="flex gap-2 justify-center">
+            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">
                 {
                     konkourSubjects.map((e,i)=>{
                         return (<td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-5" key={"table-entry-"+i}>
@@ -176,7 +176,7 @@ export default function Takhmin(){
                     })
                 }
             </tr>
-            <tr className="flex gap-2 justify-center">
+            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">
                 <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
                     <p className="font-bold text-gray-500 text-2xl">تراز: {konkourTaraz - 300} - {konkourTaraz + 300}</p>
@@ -185,7 +185,7 @@ export default function Takhmin(){
                     }</p>
                 </td>
             </tr>
-            <tr className="flex gap-2 justify-center">
+            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">
                 <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کل</h1>
                     <p className="font-bold text-gray-500 text-2xl">تراز: {konkourTaraz*0.4+finalsAverageTaraz*0.6 - 300} - {konkourTaraz*0.4+finalsAverageTaraz*0.6 + 300}</p>

@@ -4,6 +4,10 @@ import * as persianTools from "@persian-tools/persian-tools";
 
 export default function Takhmin(){
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(()=>({taraz:0, score:0})))
+    const [konkourScores, setKonkourScores] = useState (Array(5).fill(null).map(()=>({score:0})))
+    const [konkourAverage, setKonkourAverage] = useState(0)
+    const [konkourTaraz, setKonkourTaraz] = useState(0)
+    const [finalsAverageTaraz,setFinalsAverageTaraz] = useState(0)
     const tarazList=[
         //فارسی
         [0,0,3997,4077,4163,4244,4329,4410,4496,4582,4662,4775,4946,5011,5129,5209,5311,5494,5515,5756,5901,6261,6448,6690,6921,6921,7420,7806,8138,8557,8852,9453,10241,10928,11481],
@@ -26,6 +30,7 @@ export default function Takhmin(){
         //هویت
         [0,0,3045,3136,3227,3318,3455,3455,3591,3682,3818,4000,4045,4273,4409,4682,4773,4909,5091,5364,5500,5682,5773,6045,6227,6591,6773,7136,7500,7864,8273,8682,9091,9545,10000],
         ];
+    const konkourTarazList = [3700,4800,6100,7400,8500,9800,10500,11300,12300,13500,14800]
     const lessons = [
         {
             title:"فارسی 3",
@@ -92,6 +97,24 @@ export default function Takhmin(){
             coefficient:1.90,
         }
     ]
+    const konkourSubjects = [
+        {
+            title:"زیست",
+            coefficient:12,
+        },{
+            title:"فیزیک",
+            coefficient:7,
+        },{
+            title:"شیمی",
+            coefficient:9,
+        },{
+            title:"ریاضی",
+            coefficient:7,
+        },{
+            title:"زمین",
+            coefficient:1,
+        }
+    ]
     return(<div className="mt-20 flex flex-col items-center gap-5 mb-20">
         <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز امتحانات نهایی (دوازدهم)</h1>
         <table className="">
@@ -114,6 +137,7 @@ export default function Takhmin(){
                             setFinalsTaraz(updatedFinalsTaraz)
                             console.log(input,tarazEntry,getTaraz,index,i)
                             console.log(finalsTaraz)
+                            setFinalsAverageTaraz(Math.floor(finalsTaraz.map((e,i)=>{return e.taraz*lessons[i].coefficient/100}).reduce((prev,curr)=>{return prev+curr})/100)*100)
                         }}/>
                         <p className="text-red-400">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[i].coefficient/100)}</p>
                 </td>)
@@ -122,12 +146,49 @@ export default function Takhmin(){
             <tr className="flex gap-2 justify-center">
                 <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کل نهایی</h1>
-                    <p className="font-bold text-gray-500 text-2xl">تراز: {
-                        Math.floor(finalsTaraz.map((e,i)=>{return e.taraz*lessons[i].coefficient/100}).reduce((prev,curr)=>{return prev+curr}))
-                    }</p>
+                    <p className="font-bold text-gray-500 text-2xl">تراز: {finalsAverageTaraz - 300} - {finalsAverageTaraz + 300}</p>
                     <p className="font-bold text-gray-500 text-2xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return e.score*lessons[i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100
                     }</p>
+                </td>
+            </tr>
+            <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h1>
+            <tr className="flex gap-2 justify-center">
+                {
+                    konkourSubjects.map((e,i)=>{
+                        return (<td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-5" key={"table-entry-"+i}>
+                            <h1 className="font-bold text-3xl border-b-4 pb-2">{e.title}</h1>
+                            <input
+                            className="green-input"
+                            placeholder="نمره درس"
+                            onChange={(e)=>{
+                                const updatedKonkourScores = [...konkourScores];
+                                const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value))
+                                updatedKonkourScores[i] = {score:input};
+                                setKonkourScores(updatedKonkourScores)
+                                console.log(input,i,updatedKonkourScores)
+                                const newKonkourAverage = Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[i].coefficient*100/36}).reduce((prev,curr)=>{return prev+curr}))/100
+                                const newKonkourTaraz = Math.floor(((konkourTarazList[Math.floor(newKonkourAverage/10)+1]-konkourTarazList[Math.floor(newKonkourAverage/10)])*(konkourAverage%10/10)+konkourTarazList[Math.floor(konkourAverage/10)])/100)*100
+                                setKonkourAverage(Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[i].coefficient*100/36}).reduce((prev,curr)=>{return prev+curr}))/100)
+                                setKonkourTaraz(newKonkourTaraz)
+                            }}/>
+                        </td>)
+                    })
+                }
+            </tr>
+            <tr className="flex gap-2 justify-center">
+                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
+                    <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
+                    <p className="font-bold text-gray-500 text-2xl">تراز: {konkourTaraz - 300} - {konkourTaraz + 300}</p>
+                    <p className="font-bold text-gray-500 text-2xl">میانگین درصد: {
+                        konkourAverage
+                    }</p>
+                </td>
+            </tr>
+            <tr className="flex gap-2 justify-center">
+                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
+                    <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کل</h1>
+                    <p className="font-bold text-gray-500 text-2xl">تراز: {konkourTaraz*0.4+finalsAverageTaraz*0.6 - 300} - {konkourTaraz*0.4+finalsAverageTaraz*0.6 + 300}</p>
                 </td>
             </tr>
             </tbody>

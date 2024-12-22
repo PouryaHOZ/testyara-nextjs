@@ -31,6 +31,10 @@ export default function Takhmin(){
         [0,0,3045,3136,3227,3318,3455,3455,3591,3682,3818,4000,4045,4273,4409,4682,4773,4909,5091,5364,5500,5682,5773,6045,6227,6591,6773,7136,7500,7864,8273,8682,9091,9545,10000],
         ];
     const konkourTarazList = [3700,4800,6100,7400,8500,9800,10500,11300,12300,13500,14800]
+    const rankList = [
+        [1,20,70,90,190,220,650,1400,3000,5900,9900,14500,22500,33000,46000,60000,85000,110000,139000,190000],
+        [1,5,10,20,35,60,100,250,400,700,1000,2000,3500,5000,7500,10000,18000,25000,39000,44000],
+    ]
     const lessons = [
         {
             title:"فارسی 3",
@@ -189,6 +193,17 @@ export default function Takhmin(){
                 <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">تراز کل</h1>
                     <p className="font-bold text-gray-500 text-2xl">تراز: {konkourTaraz*0.4+finalsAverageTaraz*0.6 - 300} - {konkourTaraz*0.4+finalsAverageTaraz*0.6 + 300}</p>
+                </td>
+                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
+                    <h1 className="font-bold text-3xl text-green-700 border-b-4 pb-2">رتبه تخمینی</h1>
+                    <p className="font-bold text-gray-500 text-2xl">رتبه: {
+                        rankList[0].reduce((prev,curr,currentIndex)=>{
+                            const tarazIndex = (13500 - (konkourTaraz*0.4+finalsAverageTaraz*0.6))/500
+                            console.log(tarazIndex)
+                            if (tarazIndex<=currentIndex) return prev;
+                            return prev;
+                        })
+                        }</p>
                 </td>
             </tr>
             </tbody>

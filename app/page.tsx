@@ -28,7 +28,7 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-indigo-500  text-5xl md:text-7xl">مصحح</h1></FadeIn>
 			<div className='flex flex-col gap-16 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-1"><Image src={pencilRulerIcon} alt="" className="size-16"/><span>وقت برای <span className="font-bzibar text-5xl text-orange-500">یادگیریه</span> نه تصحیح!</span></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/mosaheh-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={"/videos/mosaheh-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={efficiencyIcon} alt="" className="size-32"/><span>در <span className="font-bzibar text-5xl text-emerald-500">کمترین</span> زمان، تست ها رو <span className="font-khodkar text-5xl text-rose-500 ml-8">دقیق و بی نقص</span> تصحیح کن!</span></h2></FadeIn>
 			</div>
 		</div></ZoomIn>
@@ -36,7 +36,7 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-orange-500  text-5xl md:text-7xl">شبیه‌ساز جلسه</h1></FadeIn>
 			<div className='flex flex-col gap-16 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-3"><Image src={examIcon} alt="" className="size-16"/><span>آزمون فردا رو <span className="font-bzibar text-5xl text-orange-500">امروز</span> تجربه کن!</span></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/session-simulator-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={"/videos/session-simulator-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={graduationStudentIcon} alt="" className="size-32"/><span>با <span className="font-morvarid font-normal text-4xl text-emerald-500">کمترین</span> استرس،<span className="font-khodkar text-5xl mx-2 text-yellow-500">بالاترین</span> درصد ممکن رو بگیر!</span></h2></FadeIn>
 			</div>
 		</div></ZoomIn>
@@ -44,7 +44,7 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-emerald-500 text-5xl md:text-7xl">تخمین تراز و رتبه</h1></FadeIn>
 			<div className='flex flex-col gap-5 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-3 items-center"><Image src={graphClipboardIcon} alt="" className="size-16"/><span>رتبه و ترازت را <span className="font-bzibar text-5xl text-indigo-500">دقیق‌تر</span> از همیشه تخمین بزن، <span className="font-bzibar text-5xl text-rose-500">مطمئن‌تر</span> از همیشه برنامه‌ریزی کن!</span><Image src={magnifyingGlassAnalytics} alt="" className="size-16"/></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/takhmin-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={"/videos/takhmin-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={achivementSuccessIcon} alt="" className="size-32"/><span>با تست یارا، همیشه <span className="font-morvarid font-normal text-rose-500 border-b-2 border-rose-500 border-dashed text-4xl">یک قدم جلوتر</span> باش!</span></h2></FadeIn>
 			</div>
 		</div></ZoomIn>

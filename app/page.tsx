@@ -22,7 +22,7 @@ export default function Home(){
 			<Image alt="" src={ExamPoster} className="h-full relative" style={{objectFit: "cover"}}/>
 			<p className="text-center right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-32 md:right-64 top-72 w-80 mx-auto absolute rounded-2xl backdrop-blur-sm shadow-2xl">تست یارا<span className="text-2xl block text-gray-700">قوی و آماده برای هر آزمون</span></p>
 		</div>
-		<div className="bg-slate-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
+		<div className="bg-slate-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-32 md:gap-20 pt-10 text-xl lg:text-2xl">
 			<h1 className="flex gap-2 text-emerald-700 text-3xl lg:text-5xl flex-col-reverse items-center justify-center"><Image src={medalWinnerIcon} className="size-24" alt=''/><span>تست یارا، دستیار <span className="font-khodkar text-5xl lg:text-8xl text-emerald-600">هوشمند</span> شما در مسیر موفقیت!</span></h1>
 			<div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
 			<FadeIn><h2 className="flex flex-col gap-2 items-center text-nowrap justify-center"><Image src={analyticsClipboardIcon} className="lg:size-48 size-36" alt=''/><span className="flex flex-wrap justify-center items-end gap-2">از تصحیح <span className="font-khodkar lg:text-5xl text-4xl text-indigo-500">سریع</span> تا تخمین <span className="font-khodkar lg:text-5xl text-4xl text-emerald-500">دقیق</span> رتبه و تراز</span></h2></FadeIn>

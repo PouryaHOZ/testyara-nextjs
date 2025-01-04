@@ -54,7 +54,7 @@ export default function Home(){
 		</div></ZoomIn>
 		<ZoomIn>
 		<div className="bg-sky-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
-			<h1 className="flex gap-16 text-emerald-700 text-4xl lg:text-7xl flex-col-reverse items-center justify-center"><Image src={womanWithHandOnChinIcon} className="size-48" alt=''/><span>حالا، چرا تست یارا؟</span></h1>
+			<FadeIn><h1 className="flex gap-16 text-emerald-700 text-4xl lg:text-7xl flex-col-reverse items-center justify-center"><Image src={womanWithHandOnChinIcon} className="size-48" alt=''/><span>حالا، چرا تست یارا؟</span></h1></FadeIn>
 			<FadeIn><div className="flex md:flex-row md:gap-0 gap-48 flex-col justify-evenly">
 			<h2 className="flex flex-1 flex-col gap-10 items-center justify-center"><Image src={diamondIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">ابزارهایی نایاب</span><span>مصحح، شبیه‌ساز جلسه، تخمین تراز – ابزارهایی که تنها در تست یارا پیدا می‌شوند!</span></h2>
 			<h2 className="flex flex-1 flex-col gap-2 items-center justify-center"><Image src={comfortableIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">راحتی استفاده</span><span>هر چیزی که نیاز داری، فقط چند کلیک فاصله دارد.</span></h2></div></FadeIn>

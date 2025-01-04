@@ -5,10 +5,23 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
+
 //Fonts
 const iranSans = localFont({
   src: "./fonts/IRANSansXV.woff",
   variable: "--font-iransans"
+})
+const Khodkar = localFont({
+  src: "./fonts/far-khodkar.woff",
+  variable: "--font-khodkar"
+})
+const BZiba = localFont({
+  src: "./fonts/b-ziba.woff",
+  variable: "--font-bziba"
+})
+const Morvarid = localFont({
+  src: "./fonts/far-morvarid.woff",
+  variable: "--font-morvarid"
 })
 
 //Metadata
@@ -26,10 +39,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  
   return (
     <html lang="en" dir="rtl">
       <body
-        className={`${iranSans.variable} font-iransans antialiased min-h-screen`}
+        className={`${iranSans.variable} ${Khodkar.variable} ${BZiba.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}
       >
 		<Visibility><Header/></Visibility>
 	  <div className="relative min-h-screen">

@@ -9,10 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        nahid: "var(--font-nahid)",
-        dirooz: "var(--font-dirooz)",
-        parvaz: "var(--font-parvaz)",
         iransans: "var(--font-iransans)",
+        khodkar: "var(--font-khodkar)",
+        bzibar: "var(--font-bziba)",
+        morvarid: "var(--font-morvarid)",
 
       },
     },

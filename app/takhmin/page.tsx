@@ -3,8 +3,8 @@ import { useState } from "react";
 import * as persianTools from "@persian-tools/persian-tools";
 
 export default function Takhmin(){
-    const [takhminState,setTakhminState] = useState({field:1})
-    const [finalsTaraz, setFinalsTaraz] = useState(Array(11).fill(null).map(()=>({taraz:0, score:0})))
+    const [takhminState,setTakhminState] = useState({field:0})
+    const [finalsTaraz, setFinalsTaraz] = useState(Array(10).fill(null).map(()=>({taraz:0, score:0})))
     const tarazList=[[ //تجربی
         //فارسی
         [0, 80, 166, 247, 333, 413, 499, 579, 665, 746, 832, 912, 998, 1078, 1164, 1250, 1330, 1416, 1497, 1583, 1663, 1749, 1829, 1915, 1996, 2082, 2162, 2248, 2328, 2414, 2495, 2580, 2661, 2747, 2827, 2913, 2999, 3079, 3165, 3246, 3332, 3412, 3498, 3578, 3664, 3745, 3830, 3911, 3997, 4077, 4163, 4244, 4329, 4410, 4496, 4582, 4662, 4775, 4946, 5011, 5129, 5209, 5311, 5494, 5515, 5756, 5901, 6261, 6448, 6690, 6921, 7210, 7420, 7806, 8138, 8557, 8852, 9453, 10241, 10928, 11481],

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import meOrg from '@/public/img/me-org.jpg'
 import {NavBttn, DropdownBttn} from '@/app/ui/nav-button';
 import Image from 'next/image';
 import LogoB from '@/public/img/logo2-org.png'
@@ -27,5 +28,6 @@ export function Footer(){
 			<Image alt="" className='inline-block aspect-square w-10 sm:inline-block mr-16' src={LogoFavicon}/>
 		</div>
 		<p className='border-t-2 border-solid w-3/4 text-center p-2 border-gray-300'>&copy;{new Date().getFullYear()} تست یارا</p>
+		<p className="text-md text-slate-500 flex gap-1 items-center">طراحی و توسعه <span className="text-black">پوریا حبیب اله زاده</span><Image src={meOrg} alt='' className="size-12 rounded-full"/></p>
 	</footer>);
 }

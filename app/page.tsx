@@ -25,8 +25,8 @@ export default function Home(){
 		<div className="bg-slate-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
 			<h1 className="flex gap-2 text-emerald-700 text-3xl lg:text-5xl flex-col-reverse items-center justify-center"><Image src={medalWinnerIcon} className="size-24" alt=''/><span>تست یارا، دستیار <span className="font-khodkar text-5xl lg:text-8xl text-emerald-600">هوشمند</span> شما در مسیر موفقیت!</span></h1>
 			<div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
-			<FadeIn><h2 className="flex flex-col gap-2 items-center justify-center"><Image src={analyticsClipboardIcon} className="lg:size-48 size-36" alt=''/><span className="flex items-end gap-2">از تصحیح <span className="font-khodkar lg:text-5xl text-4xl text-indigo-500">سریع</span> تا تخمین <span className="font-khodkar lg:text-5xl text-4xl text-emerald-500">دقیق</span> رتبه و تراز</span></h2></FadeIn>
-			<FadeIn><h2 className="flex flex-col gap-2 items-center justify-center"><Image src={velocityTimeIcon} className="lg:size-48 size-36" alt=''/><span>وقت <span className="lg:text-5xl text-4xl text-emerald-500 font-khodkar">کمتر</span> - نتیجه <span className="lg:text-5xl text-4xl font-khodkar text-indigo-500">بهتر</span></span></h2></FadeIn></div>
+			<FadeIn><h2 className="flex flex-col gap-2 items-center text-nowrap justify-center"><Image src={analyticsClipboardIcon} className="lg:size-48 size-36" alt=''/><span className="flex flex-wrap justify-center items-end gap-2">از تصحیح <span className="font-khodkar lg:text-5xl text-4xl text-indigo-500">سریع</span> تا تخمین <span className="font-khodkar lg:text-5xl text-4xl text-emerald-500">دقیق</span> رتبه و تراز</span></h2></FadeIn>
+			<FadeIn><h2 className="flex flex-col gap-2 items-center text-nowrap justify-center"><Image src={velocityTimeIcon} className="lg:size-48 size-36" alt=''/><span>وقت <span className="lg:text-5xl text-4xl text-emerald-500 font-khodkar">کمتر</span> - نتیجه <span className="lg:text-5xl text-4xl font-khodkar text-indigo-500">بهتر</span></span></h2></FadeIn></div>
 		</div>
 		<ZoomIn><div className="bg-indigo-100 px-5 md:px-0 pb-24 text-slate-700 text-center items-center font-bold flex flex-col gap-20 pt-10 md:text-2xl text-xl">
 			<FadeIn><h1 className="text-center flex gap-2 text-indigo-500  text-5xl md:text-7xl">مصحح</h1></FadeIn>
@@ -55,10 +55,10 @@ export default function Home(){
 		<ZoomIn>
 		<div className="bg-sky-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
 			<h1 className="flex gap-16 text-emerald-700 text-5xl lg:text-7xl flex-col-reverse items-center justify-center"><Image src={womanWithHandOnChinIcon} className="size-48" alt=''/><span>حالا، چرا تست یارا؟</span></h1>
-			<FadeIn><div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
+			<FadeIn><div className="flex md:flex-row md:gap-0 gap-48 flex-col justify-evenly">
 			<h2 className="flex flex-1 flex-col gap-10 items-center justify-center"><Image src={diamondIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">ابزارهایی نایاب</span><span>مصحح، شبیه‌ساز جلسه، تخمین تراز – ابزارهایی که تنها در تست یارا پیدا می‌شوند!</span></h2>
 			<h2 className="flex flex-1 flex-col gap-2 items-center justify-center"><Image src={comfortableIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">راحتی استفاده</span><span>هر چیزی که نیاز داری، فقط چند کلیک فاصله دارد.</span></h2></div></FadeIn>
-			<div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
+			<div className="flex md:flex-row md:gap-0 gap-48 flex-col justify-evenly">
 			<FadeIn><h2 className="flex flex-col gap-2 items-center justify-center"><Image src={clockTwoIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">صرفه جویی در زمان</span><span>تمرکز کن روی یادگیری، بقیه کارها با ما!</span></h2></FadeIn></div>
 		</div>
 		</ZoomIn>

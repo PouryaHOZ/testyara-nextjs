@@ -14,7 +14,7 @@ export function Header(){
 		<div className="bg-gradient-to-r from-emerald-100 to-indigo-100 absolute w-full h-14 z-30"/>
 		<nav className='w-full flex items-center mr-5'>
 			<DropdownBttn child={dropdownList.A} title='ابزارها'/>
-			<NavBttn to='/about-us' title='درباره ما'/>
+			{/*<NavBttn to='/about-us' title='درباره ما'/>*/}
 		</nav>
   </header>)
 }

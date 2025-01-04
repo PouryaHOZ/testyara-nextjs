@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import meOrg from '@/public/img/me-org.jpg'
-import {NavBttn, DropdownBttn} from '@/app/ui/nav-button';
+import {DropdownBttn} from '@/app/ui/nav-button';
 import Image from 'next/image';
 import LogoB from '@/public/img/logo2-org.png'
 import LogoFavicon from '@/public/img/favicon-org.png'

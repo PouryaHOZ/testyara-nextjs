@@ -8,9 +8,9 @@ export default function BannerBoxes(){
 	const links = {
 		A:[
 			{image:Darsadgir, href:'/darsadgir'},
-			{image:TakhminTaraz, href:'/takhmin-taraz'},
-			{image:Mosaheh, href:'/shabih-saz-jalaseh'},
-			{image:ShabihSazJalaseh, href:'/mosaheh'},
+			{image:TakhminTaraz, href:'/takhmin'},
+			{image:ShabihSazJalaseh, href:'/shabih-saz-jalaseh'},
+			{image:Mosaheh, href:'/mosaheh'},
 		]
 	};
 	return (<>

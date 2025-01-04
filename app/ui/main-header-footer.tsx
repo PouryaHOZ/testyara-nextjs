@@ -21,9 +21,9 @@ export function Header(){
 export function Footer(){
 	return (<footer className="z-50 font-bold bg-gradient-to-t from-white from-60% to-teal-100 flex flex-col justify-center items-center relative h-32 w-screen border-t-2 border-solid border-gray-300 bg-white box-content">
 		<div className='m-4'>
-			<NavBttn to='/about-us' title='درباره ما'/>
+			{/*<NavBttn to='/about-us' title='درباره ما'/>
 			<NavBttn to='/contact-us' title='تماس با ما'/>
-			<NavBttn to='/contribute' title='همکاری'/>
+			<NavBttn to='/contribute' title='همکاری'/>*/}
 			<Image alt="" className='inline-block aspect-square w-10 sm:inline-block mr-16' src={LogoFavicon}/>
 		</div>
 		<p className='border-t-2 border-solid w-3/4 text-center p-2 border-gray-300'>&copy;{new Date().getFullYear()} تست یارا</p>

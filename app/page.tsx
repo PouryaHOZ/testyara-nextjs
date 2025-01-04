@@ -12,6 +12,10 @@ import graphClipboardIcon from '@/public/icons/graph-clipboard.svg'
 import magnifyingGlassAnalytics from '@/public/icons/magnifying-glass-analytics.svg'
 import achivementSuccessIcon from '@/public/icons/achievement-success.svg'
 import { FadeIn, ZoomIn } from './ui/scroll-effector'
+import womanWithHandOnChinIcon from '@/public/icons/woman-with-hand-on-chin.svg'
+import diamondIcon from '@/public/icons/diamond.svg'
+import comfortableIcon from '@/public/icons/comfortable.svg'
+import clockTwoIcon from '@/public/icons/clock2.svg'
 export default function Home(){
 	return(<>
 		<div className="w-full h-[30rem] text-5xl overflow-clip">
@@ -48,6 +52,16 @@ export default function Home(){
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={achivementSuccessIcon} alt="" className="size-32"/><span>با تست یارا، همیشه <span className="font-morvarid font-normal text-rose-500 border-b-2 border-rose-500 border-dashed text-4xl">یک قدم جلوتر</span> باش!</span></h2></FadeIn>
 			</div>
 		</div></ZoomIn>
+		<ZoomIn>
+		<div className="bg-sky-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
+			<h1 className="flex gap-16 text-emerald-700 text-5xl lg:text-7xl flex-col-reverse items-center justify-center"><Image src={womanWithHandOnChinIcon} className="size-48" alt=''/><span>حالا، چرا تست یارا؟</span></h1>
+			<FadeIn><div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
+			<h2 className="flex flex-1 flex-col gap-10 items-center justify-center"><Image src={diamondIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">ابزارهایی نایاب</span><span>مصحح، شبیه‌ساز جلسه، تخمین تراز – ابزارهایی که تنها در تست یارا پیدا می‌شوند!</span></h2>
+			<h2 className="flex flex-1 flex-col gap-2 items-center justify-center"><Image src={comfortableIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">راحتی استفاده</span><span>هر چیزی که نیاز داری، فقط چند کلیک فاصله دارد.</span></h2></div></FadeIn>
+			<div className="flex md:flex-row md:gap-0 gap-20 flex-col justify-evenly">
+			<FadeIn><h2 className="flex flex-col gap-2 items-center justify-center"><Image src={clockTwoIcon} className="lg:size-48 size-36" alt=''/><span className="text-black text-4xl">صرفه جویی در زمان</span><span>تمرکز کن روی یادگیری، بقیه کارها با ما!</span></h2></FadeIn></div>
+		</div>
+		</ZoomIn>
 		<div className="h-min-96 shadow-[0_-40px_30px_30px_hsla(0,100%,100%,1)] mx-auto bg-[linear-gradient(to_right,rgb(209,250,229)_1px,transparent_1px),linear-gradient(to_bottom,rgb(209,250,229)_1px,transparent_1px)] bg-[size:32px_32px] pb-16 pt-5">
 			<p className="text-xl text-center md:text-right md:mr-10 before:size-8 before:ml-2 before:top-1 before:relative before:inline-block before:bg-contain mb-2"><Image alt="" className="inline-block ml-2" src="/img/favicon-org.png"height="40" width="40"/>تست یارا با ابزارهای ویژه</p>
 			<div className="flex flex-wrap justify-center"><BannerBoxes/></div>

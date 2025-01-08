@@ -5,7 +5,7 @@ import { darsadgirStateType } from "../lib/definitions";
 
 
 export default function Darsadgir(){
-	const [state,changeState] = useState<darsadgirStateType>({mode:1,inputs:[0,0,0],resultA:'100%',resultB:'100%',resultC:'100%'});
+	const [state,changeState] = useState<darsadgirStateType>({mode:1,inputs:[null,null,null],resultA:'100%',resultB:'100%',resultC:'100%'});
 	const stateChanger = (property: string | number, value: string) => {
 		changeState(prevState => ({ ...prevState, [property]: value }));
 	};
@@ -14,9 +14,9 @@ export default function Darsadgir(){
 		changeState({ ...state });
 	};
 	const calc=()=>{
-		const a = state.inputs[0];
-		const b = state.inputs[1];
-		const c = state.inputs[2];
+		const a = state.inputs[0] || 0;
+		const b = state.inputs[1] || 0;
+		const c = state.inputs[2] || 0;
 		const m = state.mode;
 		let resultA = 0;
 		let resultB = 0;
@@ -64,7 +64,7 @@ export default function Darsadgir(){
 		<div className="app-top"/>
 		<div className="flex items-center h-screen"><div className="container h-fit mx-auto mt-14">
 			<div className="h-fit flex flex-col items-center md:block">
-			<select className="green-select md:absolute text-2xl mt-10"
+			<select title="نوع سیستم" className="green-select md:absolute text-2xl mt-10"
 					value={state.mode}
 					onChange={(e)=>{stateChanger('mode',e.target.value);}}>
 				<option value='1'>درست - نادرست - نزده</option>
@@ -74,13 +74,13 @@ export default function Darsadgir(){
 			</select>
 			<div className="flex flex-col mx-auto w-fit mt-6 md:mt-0">
 				<InputField placeholder={state.mode==1?"درست":"کل"}
-							value={state.inputs[0]}
+							value={state.inputs[0] || 0}
 							onChange={(e: React.ChangeEvent<HTMLInputElement> )=>{arrStateChanger(0,e.target.value);}}/>
 				<InputField placeholder={state.mode==1 || state.mode==4?"نادرست":"درست"}
-							value={state.inputs[1]}
+							value={state.inputs[1] || 0}
 							onChange={(e: React.ChangeEvent<HTMLInputElement> )=>{arrStateChanger(1,e.target.value);}}/>
 				<InputField placeholder={state.mode==2?"نادرست":"نزده"}
-							value={state.inputs[2]}
+							value={state.inputs[2] || 0}
 							onChange={(e: React.ChangeEvent<HTMLInputElement>)=>{arrStateChanger(2,e.target.value);}}/>
 			</div>
 			</div>

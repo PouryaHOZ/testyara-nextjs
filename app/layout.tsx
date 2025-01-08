@@ -42,6 +42,9 @@ export default function RootLayout({
   
   return (
     <html lang="en" dir="rtl">
+      <head>
+        <meta name="apple-mobile-web-app-title" content="تست یارا" />
+      </head>
       <body
         className={`${iranSans.variable} ${Khodkar.variable} ${BZiba.variable} ${Morvarid.variable} font-iransans antialiased min-h-screen`}
       >

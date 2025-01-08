@@ -21,7 +21,7 @@ export type standardExamTimeItem = {
 
 export type darsadgirStateType = {
     mode: number,
-    inputs: (number|null)[],
+    inputs: (number|undefined)[],
     resultA: string,
     resultB: string,
     resultC: string,

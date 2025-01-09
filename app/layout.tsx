@@ -4,6 +4,7 @@ import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import Head from "./head";
 
 
 //Fonts
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" dir="rtl">
       <head>
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
+        <Head/>
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}

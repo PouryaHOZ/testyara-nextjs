@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
-import { SpeedInsights } from "@vercel/speed-insights/next"
+//import { SpeedInsights } from "@vercel/speed-insights/next"
 import Head from "./head";
 
 
@@ -43,7 +43,7 @@ export default function RootLayout({
         {children}
 	  </div>
 	  <Visibility><Footer/></Visibility>
-    <SpeedInsights/>
+    {/*<SpeedInsights/>*/}
       </body>
     </html>
   );

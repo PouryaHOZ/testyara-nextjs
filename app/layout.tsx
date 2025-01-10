@@ -3,8 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
+import { GoogleAnalytics } from '@next/third-parties/google'
 //import { SpeedInsights } from "@vercel/speed-insights/next"
-import Head from "./head";
 
 
 //Fonts
@@ -33,7 +33,7 @@ export default function RootLayout({
     <html lang="en" dir="rtl">
       <head>
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
-        <Head/>
+        <GoogleAnalytics gaId="G-EMMT6HYH83"/>
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}

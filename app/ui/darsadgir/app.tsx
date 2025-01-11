@@ -12,9 +12,9 @@ export default function DarsadgirClient(){
 		changeState({ ...state });
 	};
 	const calc=()=>{
-		const a = state.inputs[0] || undefined;
-		const b = state.inputs[1] || undefined;
-		const c = state.inputs[2] || undefined;
+		const a = state.inputs[0] || 0;
+		const b = state.inputs[1] || 0;
+		const c = state.inputs[2] || 0;
 		const m = state.mode;
 		let resultA = 0;
 		let resultB = 0;

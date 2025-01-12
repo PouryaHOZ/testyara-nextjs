@@ -19,7 +19,7 @@ import clockTwoIcon from '@/public/icons/clock2.svg'
 export default function Home(){
 	return(<>
 		<div className="w-full h-[30rem] text-5xl overflow-clip relative">
-			<Image alt="عکس پر کردن تست های کنکور، نمایانگر پیشرفت در کنکور" fetchPriority='high' fill src={ExamPoster} loading='eager' sizes="(max-width:720px) 360px" className="h-full relative object-cover object-center"/>
+			<Image alt="عکس پر کردن تست های کنکور، نمایانگر پیشرفت در کنکور" fetchPriority='high' fill src={ExamPoster} loading='eager' sizes="(max-width:720px) 720px, 100vw" className="h-full relative object-cover object-center"/>
 			<p className="text-center right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-32 md:right-64 top-72 w-80 mx-auto absolute rounded-2xl backdrop-blur-sm shadow-2xl">تست یارا<span className="text-2xl block text-gray-700">قوی و آماده برای هر آزمون</span></p>
 		</div>
 		{/*First intro*/}

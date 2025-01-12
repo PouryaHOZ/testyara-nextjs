@@ -18,7 +18,7 @@
 	@apply accent-emerald-200 duration-300 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring active:ring-emerald-200;
 }
 .app-top{
-	@apply bg-gradient-to-b duration-300 from-indigo-200 to-transparent h-6;
+	@apply bg-gradient-to-b duration-300 from-indigo-200 to-transparent h-20;
 }
 @keyframes circleAnimate{
   0%{background-color:#34d399;}

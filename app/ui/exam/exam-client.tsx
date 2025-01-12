@@ -127,9 +127,9 @@ export default function ExamClient({examId}:{examId:string}){
                 <option value="6">سوالات با علامت دایره</option>
             </select></label>
             {examStructureInfo[0].booklets[booklet+1]?
-                (<button onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
+                (<button type='button' onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
                 :
-                (<button onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
+                (<button type='button' onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
             }
         </div>
         <div className="flex justify-evenly w-2/3 mx-auto font-bold">

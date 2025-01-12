@@ -1,7 +1,8 @@
 import examPosterSixth from '@/public/img/exam-poster-6th-grade.jpg'
 import examPosterNineth from '@/public/img/exam-poster-9th-grade.jpg'
 import Image from 'next/image'
-export default function ExamIntroductionElement({info}:{info: {n: number, duration: number, grade:number, count: number  } }){
+import Link from 'next/link'
+export default function ExamIntroductionElement({info}:{info: {n: number, duration: number, grade:number, count: number, id:string  } }){
     return (<div className="flex items-start">
         <div className="rounded-[0_1rem_1rem_0] mt-10 bg-emerald-50 w-10 shadow-lg h-32">
             <h2 className="-rotate-90 text-nowrap mt-8 font-bold text-2xl">
@@ -21,7 +22,7 @@ export default function ExamIntroductionElement({info}:{info: {n: number, durati
             </div>
         </div></div>
         <div className={"text-2xl text-white w-40 rounded-[0_0_1rem_1rem] shadow-lg py-3 text-center mx-auto "+(info.grade===6?" bg-indigo-400 ":" bg-orange-400 ")}>
-            <button>شروع آزمون</button>
+            <Link href={`exam/${info.id}`}>شروع آزمون</Link>
         </div>
         </div>
     </div>)

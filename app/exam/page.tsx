@@ -7,12 +7,14 @@ export default function examPage(){
             count:30,
             n:1,
             grade:6,
+            id:'61403',
         },
         {
             duration: 60,
             count:30,
             n:1,
             grade:9,
+            id:'91403',
         }
     ]
     return(<>

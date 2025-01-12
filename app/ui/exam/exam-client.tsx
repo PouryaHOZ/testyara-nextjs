@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import ExamQuestionElement from "./exam-question-element";
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import { ClockIcon } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
 
 export default function ExamClient({examId}:{examId:string}){
     const [subject, setSubject] = useState(0)
     const [booklet, setBooklet] = useState(0)
     const [filter, setFilter] = useState(0)
+    const router = useRouter()
     const examStructureInfo = [
         {
             type:'9th grade',
@@ -69,45 +71,41 @@ export default function ExamClient({examId}:{examId:string}){
             
         }
     ]
-    const [timer, setTimer] = useState(0)
-    const [isFinished, setIsFinished] = useState(false)
-    const timerJob = (time:number)=>{
-        let timerTemp =time;
+    const [timer, setTimer] = useState(10)
+
+    const timerJob = (time:number) => {
+        setTimer(time);
         const interval = setInterval(() => {
-            timerTemp--
-            setTimer(timerTemp)
-            if(timerTemp <= 0){
-                clearInterval(interval)
-                timeOut()
-            }
-        },1000)
-        return interval
-    }
+            setTimer((prevTimer) => {
+                if (prevTimer <= 1) {
+                    clearInterval(interval);
+                    timeOut();
+                    return 0;
+                }
+                return prevTimer - 1;
+            });
+        }, 1000);
+        return interval;
+    };
     const examFinished = ()=>{
-        setIsFinished(true)
+        router.push('/exam')
     }
     const timeOut = ()=>{
         if(examStructureInfo[0].booklets[booklet+1]){ //If there is a next booklet
             setBooklet(booklet+1)
-            timerJob(examStructureInfo[0].booklets[booklet+1].duration*60)
         } else { //If there is no booklet remaining
             examFinished()
         }
     }
     useEffect(()=>{
-        let interval: NodeJS.Timeout | null = null
-        if(!isFinished){
-            interval = timerJob(5)
-        }
-        return ()=>{
-            if(interval) clearInterval(interval)
-        }
-    },[])
+        const interval = timerJob(examStructureInfo[0].booklets[booklet].duration * 60)
+        return ()=> clearInterval(interval)
+    },[booklet])
     return(<div className="w-3/4 mx-auto">
         <div className="w-full grid px-6 grid-cols-5 h-20">
             <h2 className="text-center flex ml-auto gap-1 items-center justify-center font-bold text-red-500 text-lg mb-5">
                 <ClockIcon className="size-6"/>
-                {(timer- timer%60)/60<10?'0'+(timer- timer%60)/60:(timer- timer%60)/60}:{timer%60<=10?'0'+(timer%60):timer%60}
+                {(timer- timer%60)/60<10?'0'+(timer- timer%60)/60:(timer- timer%60)/60}:{timer%60<10?'0'+(timer%60):timer%60}
             </h2>
             <div></div>
             <h1 className="text-center mx-auto w-fit text-sm">
@@ -129,9 +127,9 @@ export default function ExamClient({examId}:{examId:string}){
                 <option value="6">سوالات با علامت دایره</option>
             </select></label>
             {examStructureInfo[0].booklets[booklet+1]?
-                (<button onClick={()=>setBooklet(booklet+1)} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
+                (<button onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
                 :
-                (<button onClick={()=>setBooklet(booklet-1)} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
+                (<button onClick={()=>timeOut()} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
             }
         </div>
         <div className="flex justify-evenly w-2/3 mx-auto font-bold">

@@ -7,6 +7,7 @@ import { ClockIcon } from "@heroicons/react/24/outline";
 export default function ExamClient({examId}:{examId:string}){
     const [subject, setSubject] = useState(0)
     const [booklet, setBooklet] = useState(0)
+    const [filter, setFilter] = useState(0)
     const examStructureInfo = [
         {
             type:'9th grade',
@@ -103,21 +104,35 @@ export default function ExamClient({examId}:{examId:string}){
         }
     },[])
     return(<div className="w-3/4 mx-auto">
-        <div className="w-full flex px-6 items-stretch flex-row-reverse h-20">
-            {examStructureInfo[0].booklets[booklet+1]?
-                (<button onClick={()=>setBooklet(booklet+1)} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
-                :
-                (<button onClick={()=>setBooklet(booklet-1)} className="bg-red-500 w-[147px] mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
-            }
+        <div className="w-full grid px-6 grid-cols-5 h-20">
+            <h2 className="text-center flex ml-auto gap-1 items-center justify-center font-bold text-red-500 text-lg mb-5">
+                <ClockIcon className="size-6"/>
+                {(timer- timer%60)/60<10?'0'+(timer- timer%60)/60:(timer- timer%60)/60}:{timer%60<=10?'0'+(timer%60):timer%60}
+            </h2>
+            <div></div>
             <h1 className="text-center mx-auto w-fit text-sm">
                     دفترچه {booklet+1}
                     <br/>
                     <span className="text-2xl font-bold">{examStructureInfo[0].booklets[booklet].title}</span>
             </h1>
-            <h2 className="text-center flex w-[147px] ml-auto gap-1 items-center justify-center font-bold text-red-500 text-lg mb-5">
-                <ClockIcon className="size-6"/>
-                {(timer- timer%60)/60<10?'0'+(timer- timer%60)/60:(timer- timer%60)/60}:{timer%60<=10?'0'+(timer%60):timer%60}
-            </h2>
+            <label className="flex flex-col items-center font-bold">
+                فیلتر
+                <select className="shadow-lg py-1 px-2 rounded-2xl bg-emerald-50"
+                        value={filter}
+                        onChange={e=>setFilter(Number(e.target.value))}>
+                <option value="0">همه</option>
+                <option value="1">سوالات بدون پاسخ</option>
+                <option value="2">سوالات با پاسخ</option>
+                <option value="3">سوالات بدون علامت</option>
+                <option value="4">سوالات با علامت منها</option>
+                <option value="5">سوالات با علامت ضربدر</option>
+                <option value="6">سوالات با علامت دایره</option>
+            </select></label>
+            {examStructureInfo[0].booklets[booklet+1]?
+                (<button onClick={()=>setBooklet(booklet+1)} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 items-center">دفترچه بعدی <ArrowLeftIcon className="size-6"/></button>)
+                :
+                (<button onClick={()=>setBooklet(booklet-1)} className="bg-red-500 mr-auto h-[52px] text-nowrap text-white rounded-2xl px-4 py-2 font-bold flex gap-1 justify-center items-center">اتمام آزمون</button>)
+            }
         </div>
         <div className="flex justify-evenly w-2/3 mx-auto font-bold">
             {examStructureInfo[0].booklets[booklet].subjects.map((e,i)=>(
@@ -133,7 +148,7 @@ export default function ExamClient({examId}:{examId:string}){
         </h2>
         <div className="mx-auto flex flex-col gap-10 my-10 w-fit">
         {new Array(examStructureInfo[0].booklets[booklet].subjects[subject].questionEnd-examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+1).fill(null).map((_, i) => (
-            <ExamQuestionElement key={i} src={`/exam-imgs/${examId}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
+            <ExamQuestionElement filter={filter} key={i} src={`/exam-imgs/${examId}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
         ))}
         </div>
     </div>)

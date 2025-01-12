@@ -101,7 +101,7 @@ export default function ExamClient({examId}:{examId:string}){
         const interval = timerJob(examStructureInfo[0].booklets[booklet].duration * 60)
         return ()=> clearInterval(interval)
     },[booklet])
-    return(<div className="w-3/4 mx-auto">
+    return(<div className="lg:w-3/4 mx-auto">
         <div className="w-full grid px-6 grid-cols-5 h-20">
             <h2 className="text-center flex ml-auto gap-1 items-center justify-center font-bold text-red-500 text-lg mb-5">
                 <ClockIcon className="size-6"/>

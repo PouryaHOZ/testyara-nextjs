@@ -1,18 +1,67 @@
 'use client'
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ExamQuestionElement from "./exam-question-element";
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import { ClockIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import { examStructureInfo } from "@/app/lib/data-placeholders";
+import supabase from "@/app/lib/supabaseClient";
 
 export default function ExamClient({firstStatus}:{firstStatus:{created_at:string, finishes_at:string, status:[], exam_id:string, user_id:string, type:string}}){
     const [subject, setSubject] = useState(0)
-    const [booklet, setBooklet] = useState(0)
     const [filter, setFilter] = useState(0)
+    const [status, setStatus] = useState<{answer:number,flag:number}[]>(firstStatus.status)
+    const [booklet, setBooklet] = useState(0)
+    const [firstLoad, setFirstLoad] = useState(true)
+
+    let currentTimePos = useRef({ totalDuration: 0, currentIndex: 0, remainingTimeOfBooklet: 0, })
+
+    const syncTime = () => {
+        const remainingTime = Math.floor((new Date(firstStatus.finishes_at).getTime() - new Date().getTime() )/1000)
+        const consumedTime = examStructureInfo[0].duration*60 - remainingTime
+        console.log('remainingTime', remainingTime/60, 'consumedTime', consumedTime/60)
+        const currentTimePos = examStructureInfo[0].booklets.reduce((accumulator, currentBooklet, currentIndex) => {
+            if (accumulator.totalDuration <= consumedTime/60) {    
+                console.log(1)
+                accumulator.totalDuration += currentBooklet.duration;
+                accumulator.currentIndex = currentIndex;
+            }
+            accumulator.remainingTimeOfBooklet =  accumulator.totalDuration*60 - consumedTime
+            console.log('remainingTimeOfBooklet', accumulator.remainingTimeOfBooklet, accumulator.remainingTimeOfBooklet/60)
+            console.log('accumulator', accumulator)
+            return accumulator;
+        }, { totalDuration: 0, currentIndex: 0, remainingTimeOfBooklet:0 });
+        setBooklet(currentTimePos.currentIndex)
+        console.log(currentTimePos.currentIndex)
+        return currentTimePos;
+    }
+
+    const setRemainingTime = async() => {
+        console.log('started')
+        try{
+        const currentTimePos = examStructureInfo[0].booklets.reduce((accumulator, currentBooklet, currentIndex) => {
+            if (currentIndex>=booklet+1) {
+                accumulator.remainingTime += currentBooklet.duration;
+            }
+            return accumulator;
+        }, { remainingTime: 0 });
+        console.log('remaining time', currentTimePos.remainingTime)
+        
+        const error = (await supabase.from('exam_sessions')
+        .update({
+            finishes_at: new Date(new Date().getTime() + currentTimePos.remainingTime* 60000).toISOString()
+        })
+        .eq('exam_id', firstStatus.exam_id)).error;
+        console.log('error', error)
+        if(error) throw error
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    
     const router = useRouter()
 
-    const [timer, setTimer] = useState(10)
+    const [timer, setTimer] = useState(671)
 
     const timerJob = (time:number) => {
         setTimer(time);
@@ -31,15 +80,20 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
     const examFinished = ()=>{
         router.push('/exam')
     }
-    const timeOut = ()=>{
+    const timeOut = async()=>{
         if(examStructureInfo[0].booklets[booklet+1]){ //If there is a next booklet
             setBooklet(booklet+1)
+            currentTimePos.current.remainingTimeOfBooklet = examStructureInfo[0].booklets[booklet].duration * 60;
+            await setRemainingTime()
         } else { //If there is no booklet remaining
             examFinished()
         }
     }
-    useEffect(()=>{
-        const interval = timerJob(examStructureInfo[0].booklets[booklet].duration * 60)
+    useEffect(()=>{        
+        if(firstLoad) {currentTimePos.current = syncTime(); setFirstLoad(false)}
+        console.log(currentTimePos&&currentTimePos.current.remainingTimeOfBooklet/60, examStructureInfo[0].booklets[booklet].duration)
+        console.log('timer',currentTimePos ? currentTimePos.current.remainingTimeOfBooklet/60 : examStructureInfo[0].booklets[booklet].duration * 60)
+        const interval = timerJob(currentTimePos ? currentTimePos.current.remainingTimeOfBooklet : examStructureInfo[0].booklets[booklet].duration * 60)
         return ()=> clearInterval(interval)
     },[booklet])
     return(<div className="lg:w-3/4 mx-auto">
@@ -87,7 +141,7 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
         </h2>
         <div className="mx-auto flex flex-col gap-10 my-10 w-fit">
         {new Array(examStructureInfo[0].booklets[booklet].subjects[subject].questionEnd-examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+1).fill(null).map((_, i) => (
-            <ExamQuestionElement n={i} filter={filter} key={i} src={`/exam-imgs/${firstStatus.type}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
+            <ExamQuestionElement status={status} setStatus={setStatus} exam_id={firstStatus.exam_id} n={i} filter={filter} key={i} src={`/exam-imgs/${firstStatus.type}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
         ))}
         </div>
     </div>)

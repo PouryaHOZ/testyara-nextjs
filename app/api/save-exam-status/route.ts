@@ -1,8 +1,15 @@
+import supabase from "@/app/lib/supabaseClient"
 import { NextResponse } from "next/server"
 export async function POST(req: Request) {
     try{
         const questionData = await req.json()
-        console.log('Received question data:', questionData)
+        const error = (await supabase.from('exam_sessions')
+        .update({
+            status: questionData.status
+        })
+        .eq('exam_id', questionData.exam_id))
+        .error
+        if(error) throw error
     }catch(error){
         return NextResponse.json({'Error updating data ': error}, {status: 500})
     }

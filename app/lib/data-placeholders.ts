@@ -30,6 +30,7 @@ export const standardExamTimesList:standardExamTimeItem[][][] =[[	[{name:"زیس
 export const examStructureInfo = [
     {
         type:'9th grade',
+        duration:125,
         booklets:[
             {
                 title:'استعداد تحصیلی',

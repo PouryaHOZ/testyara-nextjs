@@ -3,24 +3,33 @@ import Image from 'next/image'
 import circleIcon from '@/public/icons/circle.svg'
 import noIcon from '@/public/icons/no.svg'
 import minus from '@/public/icons/minus.svg'
-import { useEffect, useState } from 'react'
-export default function ExamQuestionElement({n, src, filter}:{n:number, src:string, filter:number}) {
-    const [flag, setFlag] = useState(0);
-    const [answer, setAnswer] = useState(0);
+import { Dispatch, SetStateAction, useEffect, useState } from 'react'
+export default function ExamQuestionElement({exam_id, status, setStatus, n, src, filter}:{exam_id:string, n:number, src:string, filter:number, status:{answer:number,flag:number}[], setStatus:Dispatch<SetStateAction<{ answer: number; flag: number; }[]>>}) {
+    const [flag, setFlag] = useState(status[n]?.flag||0);
+    const [answer, setAnswer] = useState(status[n]?.answer||0);
+    const [isFirstRender, setIsFirstRender] = useState(true);
     const saveStatus = async() => {
-        await fetch('/api/save-exam-status', {
+        status[n] = {answer: answer, flag: flag}
+        const data = await fetch('/api/save-exam-status', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                question_n: n,
-                answer: answer,
-                flag: flag,
+                exam_id: exam_id,
+                status: [...status],
             }),
         })
+        if(data.status==200) {
+            setStatus([...status])
+            //console.log([...status])
+        }
     }
     useEffect(() => {
+        if (isFirstRender) {
+            setIsFirstRender(false);  // تغییر وضعیت بعد از اولین رندر
+            return;  // از اجرای تابع جلوگیری می‌کنیم
+        }
         saveStatus()
     }, [answer, flag])
     return (<>

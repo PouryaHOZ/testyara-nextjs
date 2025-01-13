@@ -22,7 +22,8 @@ export default async function Page({params}:{params: Promise<{id: string}>}){
             }
     }
     const firstStatus = await getStatus()
-    console.log(examId)
+    console.log('remainingTime',(new Date(firstStatus.finishes_at).getTime()- new Date().getTime())/60000 )
+    //console.log(examId)
     return(<>
         <div className="app-top mb-10"/>
         <ExamClient firstStatus={firstStatus}/>

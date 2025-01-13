@@ -26,3 +26,65 @@ export const standardExamTimesList:standardExamTimeItem[][][] =[[	[{name:"زیس
 					[{name:"دفترچه",time:115}]],
 				[	[{name:"زبان",time:105}],
 					[{name:"دفترچه",time:105}]]];
+
+export const examStructureInfo = [
+    {
+        type:'9th grade',
+        booklets:[
+            {
+                title:'استعداد تحصیلی',
+                duration:75,
+                subjects:[
+                    {
+                        title:'قرآن و معارف اسلامی',
+                        questionStart:1,
+                        questionEnd:10,
+                        coefficient:2,
+                    },
+                    {
+                        title:'زبان و ادبیات فارسی',
+                        questionStart:11,
+                        questionEnd:25,
+                        coefficient:2,
+                    },
+                    {
+                        title:'مطالعات اجتماعی',
+                        questionStart:26,
+                        questionEnd:35,
+                        coefficient:2,
+                    },
+                    {
+                        title:'عربی',
+                        questionStart:36,
+                        questionEnd:45,
+                        coefficient:1,
+                    },
+                    {
+                        title:'علوم تجربی',
+                        questionStart:46,
+                        questionEnd:60,
+                        coefficient:3,
+                    },
+                    {
+                        title:'ریاضیات',
+                        questionStart:61,
+                        questionEnd:75,
+                        coefficient:3,
+                    }
+                ]
+            },
+            {
+                title:'استعداد تحلیلی',
+                duration:50,
+                subjects:[
+                    {
+                        title:'سوالات دفترچه',
+                        questionStart:76,
+                        questionEnd:125,
+                    }
+                ]
+            }
+        ]
+        
+    }
+]

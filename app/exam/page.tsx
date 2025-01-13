@@ -3,18 +3,18 @@ import ExamIntroductionElement from "../ui/exam/exam-introduction-element";
 export default function examPage(){
     const examList = [
         {
-            duration: 60,
+            duration: 125,
             count:30,
             n:1,
             grade:6,
-            id:'61403',
+            type:'61403',
         },
         {
-            duration: 60,
-            count:30,
+            duration: 125,
+            count:125,
             n:1,
             grade:9,
-            id:'91403',
+            type:'91403',
         }
     ]
     return(<>

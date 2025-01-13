@@ -3,10 +3,26 @@ import Image from 'next/image'
 import circleIcon from '@/public/icons/circle.svg'
 import noIcon from '@/public/icons/no.svg'
 import minus from '@/public/icons/minus.svg'
-import { useState } from 'react'
-export default function ExamQuestionElement({src, filter}:{src:string, filter:number}) {
-    const [flag, setFlag] = useState(0)
-    const [answer, setAnswer] = useState(0)
+import { useEffect, useState } from 'react'
+export default function ExamQuestionElement({n, src, filter}:{n:number, src:string, filter:number}) {
+    const [flag, setFlag] = useState(0);
+    const [answer, setAnswer] = useState(0);
+    const saveStatus = async() => {
+        await fetch('/api/save-exam-status', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                question_n: n,
+                answer: answer,
+                flag: flag,
+            }),
+        })
+    }
+    useEffect(() => {
+        saveStatus()
+    }, [answer, flag])
     return (<>
         {
         (filter===0 || (filter===1 && answer===0) ||(filter===2 && answer!==0) || (filter===3 && flag === 0) || (filter===4 && flag === 1) || (filter===5 && flag === 2) || (filter===6 && flag === 3))

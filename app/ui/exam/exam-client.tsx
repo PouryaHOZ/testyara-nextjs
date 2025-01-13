@@ -4,73 +4,14 @@ import ExamQuestionElement from "./exam-question-element";
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import { ClockIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
+import { examStructureInfo } from "@/app/lib/data-placeholders";
 
-export default function ExamClient({examId}:{examId:string}){
+export default function ExamClient({firstStatus}:{firstStatus:{created_at:string, finishes_at:string, status:[], exam_id:string, user_id:string, type:string}}){
     const [subject, setSubject] = useState(0)
     const [booklet, setBooklet] = useState(0)
     const [filter, setFilter] = useState(0)
     const router = useRouter()
-    const examStructureInfo = [
-        {
-            type:'9th grade',
-            booklets:[
-                {
-                    title:'استعداد تحصیلی',
-                    duration:75,
-                    subjects:[
-                        {
-                            title:'قرآن و معارف اسلامی',
-                            questionStart:1,
-                            questionEnd:10,
-                            coefficient:2,
-                        },
-                        {
-                            title:'زبان و ادبیات فارسی',
-                            questionStart:11,
-                            questionEnd:25,
-                            coefficient:2,
-                        },
-                        {
-                            title:'مطالعات اجتماعی',
-                            questionStart:26,
-                            questionEnd:35,
-                            coefficient:2,
-                        },
-                        {
-                            title:'عربی',
-                            questionStart:36,
-                            questionEnd:45,
-                            coefficient:1,
-                        },
-                        {
-                            title:'علوم تجربی',
-                            questionStart:46,
-                            questionEnd:60,
-                            coefficient:3,
-                        },
-                        {
-                            title:'ریاضیات',
-                            questionStart:61,
-                            questionEnd:75,
-                            coefficient:3,
-                        }
-                    ]
-                },
-                {
-                    title:'استعداد تحلیلی',
-                    duration:50,
-                    subjects:[
-                        {
-                            title:'سوالات دفترچه',
-                            questionStart:76,
-                            questionEnd:125,
-                        }
-                    ]
-                }
-            ]
-            
-        }
-    ]
+
     const [timer, setTimer] = useState(10)
 
     const timerJob = (time:number) => {
@@ -146,7 +87,7 @@ export default function ExamClient({examId}:{examId:string}){
         </h2>
         <div className="mx-auto flex flex-col gap-10 my-10 w-fit">
         {new Array(examStructureInfo[0].booklets[booklet].subjects[subject].questionEnd-examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+1).fill(null).map((_, i) => (
-            <ExamQuestionElement filter={filter} key={i} src={`/exam-imgs/${examId}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
+            <ExamQuestionElement n={i} filter={filter} key={i} src={`/exam-imgs/${firstStatus.type}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
         ))}
         </div>
     </div>)

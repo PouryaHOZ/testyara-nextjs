@@ -8,8 +8,11 @@ export default function ExamQuestionElement({exam_id, status, setStatus, n, src,
     const [flag, setFlag] = useState(status[n]?.flag||0);
     const [answer, setAnswer] = useState(status[n]?.answer||0);
     const [isFirstRender, setIsFirstRender] = useState(true);
+    const [isNUpdating, setIsNUpdating] = useState(false);
     const saveStatus = async() => {
+        console.log('updating status...')
         status[n] = {answer: answer, flag: flag}
+        console.log({answer: answer, flag: flag})
         const data = await fetch('/api/save-exam-status', {
             method: 'POST',
             headers: {
@@ -25,13 +28,21 @@ export default function ExamQuestionElement({exam_id, status, setStatus, n, src,
             //console.log([...status])
         }
     }
+
     useEffect(() => {
         if (isFirstRender) {
             setIsFirstRender(false);  // تغییر وضعیت بعد از اولین رندر
             return;  // از اجرای تابع جلوگیری می‌کنیم
         }
-        saveStatus()
+        if (!isNUpdating)saveStatus()
+        setIsNUpdating(false)
     }, [answer, flag])
+
+    useEffect(() => {
+        setIsNUpdating(true)
+        setFlag(status[n]?.flag||0);
+        setAnswer(status[n]?.answer||0);
+    },[n])
     return (<>
         {
         (filter===0 || (filter===1 && answer===0) ||(filter===2 && answer!==0) || (filter===3 && flag === 0) || (filter===4 && flag === 1) || (filter===5 && flag === 2) || (filter===6 && flag === 3))

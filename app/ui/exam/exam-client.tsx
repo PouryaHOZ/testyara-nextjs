@@ -77,8 +77,19 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
         }, 1000);
         return interval;
     };
-    const examFinished = ()=>{
+    const examFinished = async()=>{
+        try{
+            const error = (await supabase.from('exam_sessions')
+        .update({
+            finishes_at: new Date().toISOString()
+        })
+        .eq('exam_id', firstStatus.exam_id)).error;
+        if (error) throw error
         router.push('/exam')
+        } catch (error) {
+            console.error(error);
+        }
+        
     }
     const timeOut = async()=>{
         if(examStructureInfo[0].booklets[booklet+1]){ //If there is a next booklet
@@ -86,7 +97,7 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
             currentTimePos.current.remainingTimeOfBooklet = examStructureInfo[0].booklets[booklet].duration * 60;
             await setRemainingTime()
         } else { //If there is no booklet remaining
-            examFinished()
+            await examFinished()
         }
     }
     useEffect(()=>{        
@@ -141,7 +152,7 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
         </h2>
         <div className="mx-auto flex flex-col gap-10 my-10 w-fit">
         {new Array(examStructureInfo[0].booklets[booklet].subjects[subject].questionEnd-examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+1).fill(null).map((_, i) => (
-            <ExamQuestionElement status={status} setStatus={setStatus} exam_id={firstStatus.exam_id} n={i} filter={filter} key={i} src={`/exam-imgs/${firstStatus.type}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
+            <ExamQuestionElement status={status} setStatus={setStatus} exam_id={firstStatus.exam_id} n={i+examStructureInfo[0].booklets[booklet].subjects[subject].questionStart-1} filter={filter} key={i} src={`/exam-imgs/${firstStatus.type}/${examStructureInfo[0].booklets[booklet].subjects[subject].questionStart+i}.png`} />
         ))}
         </div>
     </div>)

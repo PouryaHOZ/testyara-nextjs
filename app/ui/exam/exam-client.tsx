@@ -14,7 +14,7 @@ export default function ExamClient({firstStatus}:{firstStatus:{created_at:string
     const [booklet, setBooklet] = useState(0)
     const [firstLoad, setFirstLoad] = useState(true)
 
-    let currentTimePos = useRef({ totalDuration: 0, currentIndex: 0, remainingTimeOfBooklet: 0, })
+    const currentTimePos = useRef({ totalDuration: 0, currentIndex: 0, remainingTimeOfBooklet: 0, })
 
     const syncTime = () => {
         const remainingTime = Math.floor((new Date(firstStatus.finishes_at).getTime() - new Date().getTime() )/1000)

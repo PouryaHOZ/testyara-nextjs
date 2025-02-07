@@ -15,10 +15,7 @@ const iranSans = localFont({
 
 //Metadata
 export const metadata: Metadata = {
-  title: {
-	  template: "%s | تست یارا",
-	  default: 'تست یارا | پیشرفت در کنکور!'
-  },
+  title: 'تست یارا | پیشرفت در کنکور!',
   openGraph:{
     siteName:"تست یارا",
 

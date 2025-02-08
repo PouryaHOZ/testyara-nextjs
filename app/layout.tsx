@@ -5,6 +5,7 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Analytics } from "@vercel/analytics/react"
+import CanonicalUrl from "./ui/canonical-url";
 
 
 //Fonts
@@ -61,6 +62,7 @@ export default function RootLayout({
       <head>
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
         <GoogleAnalytics gaId="G-EMMT6HYH83"/>
+        <CanonicalUrl/>
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}

@@ -11,10 +11,6 @@ const nextConfig = {
             destination: '/',
             permanent: true,
           },{
-            source: '/Mosaheh',
-            destination: '/mosaheh',
-            permanent: true,
-          },{
             source: '/DarsGir',
             destination: '/darsadgir',
             permanent: true,

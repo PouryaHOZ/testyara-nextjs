@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import TakhminClient from "../ui/takhmin/takhmin-client";
 export const metadata: Metadata = {
-    title: "تخمین تراز و تخمین رتبه کنکور و نهایی 1404 با تاثیر قطعی معدل",
+    title: "تخمین تراز و تخمین رتبه کنکور و نهایی 1404 و 1403 با تاثیر قطعی معدل",
     description: "با ابزار تخمین تراز و رتبه تست یارا، تراز و رتبه احتمالی خود را در رشته‌های تجربی، ریاضی و انسانی تخمین بزنید. تخمین تراز دروس نهایی، تک درس و تحلیل نتایج.",
     keywords: [
         "تخمین تراز",

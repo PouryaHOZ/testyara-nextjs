@@ -23,9 +23,9 @@ export const metadata:Metadata = {
 export default function Darsadgir(){
 	
 	return(<>
-		<div className="app-top"/>
-		<div className="flex items-center h-screen">
-			<div className="container h-fit mx-auto mt-14">
+		<div className="flex flex-col bg-slate-100 items-center gap-20 justify-center h-screen">
+			<h1 className="mx-auto w-fit font-bold text-2xl border-b-4 pb-2 text-center border-emerald-500">محاسبه و درصد گیری پیشرفته<br/> با تست یارا!</h1>
+			<div className="border-2 h-fit bg-white w-fit rounded-2xl shadow-lg px-4 py-2 mx-auto">
 				<DarsadgirClient/>
 			</div>
 		</div>

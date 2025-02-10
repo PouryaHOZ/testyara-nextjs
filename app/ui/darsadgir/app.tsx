@@ -59,8 +59,9 @@ export default function DarsadgirClient(){
 		calc()
 	},[state.mode, state.inputs[0],state.inputs[1],state.inputs[2]]);
     return(<>
+		
         <div className="h-fit flex flex-col items-center md:block">
-            <select title="مدل درصدگیری" className="green-select md:absolute text-2xl mt-10"
+            <select title="مدل درصدگیری" className="green-select shadow-md md:absolute text-2xl mt-10"
 					value={state.mode}
 					onChange={(e)=>{stateChanger('mode',e.target.value);}}>
 				<option value='1'>درست - نادرست - نزده</option>

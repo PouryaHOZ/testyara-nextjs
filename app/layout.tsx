@@ -4,7 +4,6 @@ import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { GoogleAnalytics } from '@next/third-parties/google'
-import { Analytics } from "@vercel/analytics/react"
 import CanonicalUrl from "./ui/canonical-url";
 
 
@@ -72,7 +71,6 @@ export default function RootLayout({
         {children}
 	  </div>
 	  <Visibility><Footer/></Visibility>
-    <Analytics/>
       </body>
     </html>
   );

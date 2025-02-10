@@ -237,9 +237,9 @@ export default function TakhminClient(){
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
             <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
-            <tr className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ lessons[field].map((e,i)=>{
+            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ lessons[field].map((e,i)=>{
 
-                return (<td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-entry-"+i}>
+                return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                     <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {Math.round(finalsTaraz[i].taraz/100)*100}</p>
                         <input
@@ -250,11 +250,11 @@ export default function TakhminClient(){
                             console.log(i)
                             const updatedFinalsTaraz = [...finalsTaraz];
                             const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value))
-                            const tarazEntry = input*4
-                            const getTaraz = tarazList[field][index][tarazEntry>=0?tarazEntry:0]+1088
+                            const tarazEndivy = input*4
+                            const getTaraz = tarazList[field][index][tarazEndivy>=0?tarazEndivy:0]+1088
                             updatedFinalsTaraz[i] = {taraz:getTaraz, score:input};
                             setFinalsTaraz(updatedFinalsTaraz)
-                            console.log(input,tarazEntry,getTaraz,index,i)
+                            console.log(input,tarazEndivy,getTaraz,index,i)
                             console.log(finalsTaraz)
                             const twelfthTaraz = Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/66.65)*100
                             const eleventhTaraz = Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/33.35)*100
@@ -266,40 +266,40 @@ export default function TakhminClient(){
                                 twelfth:twelfthTaraz,
                             })
                         }}/>
-                        <p className="text-red-400 text-sm">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[field][i].coefficient/100)}</p>
-                </td>)
+                        <p className="text-red-600 text-sm">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[field][i].coefficient/100)}</p>
+                </div>)
                 })}
-            </tr>
-            <tr className="flex gap-2 justify-evenly flex-wrap">
-                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+            </div>
+            <div className="flex gap-2 justify-evenly flex-wrap">
+                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز دوازدهم</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.twelfth - 300} - {finalsAverageTaraz.twelfth + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/66.65*100)/100
                     }</p>
-                </td>
-                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.eleventh - 300} - {finalsAverageTaraz.eleventh + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/33.35*100)/100
                     }</p>
-                </td>
-                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز نهایی</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.average - 300} - {finalsAverageTaraz.average + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return e.score*lessons[field][i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100
                     }</p>
-                </td>
-            </tr>
+                </div>
+            </div>
             </div>
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
             <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h2>
-            <tr className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
+            <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
                 {
                     konkourSubjects.map((e,i)=>{
-                        return (<td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-entry-"+i}>
+                        return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                             <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
                             <input
                             className="focus:ring duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-sm"
@@ -315,63 +315,63 @@ export default function TakhminClient(){
                                 setKonkourAverage(Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[i].coefficient*100/36}).reduce((prev,curr)=>{return prev+curr}))/100)
                                 setKonkourTaraz(newKonkourTaraz)
                             }}/>
-                        </td>)
+                        </div>)
                     })
                 }
-            </tr>
-            <tr className="flex gap-6 sm:gap-2 justify-center flex-wrap">
-                <td className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
+            </div>
+            <div className="flex gap-6 sm:gap-2 justify-center flex-wrap">
+                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-5 py-10">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {konkourTaraz - 300} - {konkourTaraz + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">میانگین درصد: {
                         konkourAverage
                     }</p>
-                </td>
-            </tr>
+                </div>
+            </div>
             </div>
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
             <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">نتیجه نهایی!</h2>
             
-            <tr className="flex gap-2 justify-evenly flex-wrap">
-                <td className="flex flex-col items-center flex-1 mr-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+            <div className="flex gap-2 justify-evenly flex-wrap">
+                <div className="flex flex-col items-center flex-1 mr-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز دوازدهم</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.twelfth - 300} - {finalsAverageTaraz.twelfth + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/66.65*100)/100
                     }</p>
-                </td>
-                <td className="flex flex-col items-center flex-1 ml-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+                <div className="flex flex-col items-center flex-1 ml-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.eleventh - 300} - {finalsAverageTaraz.eleventh + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/33.35*100)/100
                     }</p>
-                </td>
-            </tr>
-            <tr className="flex gap-2 justify-evenly flex-wrap">
-                <td className="flex flex-col items-center flex-1 mr-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+            </div>
+            <div className="flex gap-2 justify-evenly flex-wrap">
+                <div className="flex flex-col items-center flex-1 mr-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز نهایی</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverageTaraz.average - 300} - {finalsAverageTaraz.average + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
                         Math.floor(finalsTaraz.map((e,i)=>{return e.score*lessons[field][i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100
                     }</p>
-                </td>
-                <td className="flex flex-col items-center flex-1 ml-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+                <div className="flex flex-col items-center flex-1 ml-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {konkourTaraz - 300} - {konkourTaraz + 300}</p>
                     <p className="font-bold text-gray-500 text-xl">میانگین درصد: {
                         konkourAverage
                     }</p>
-                </td>
-            </tr>
-            <tr className="flex gap-2 justify-evenly flex-wrap">
-                <td className="flex flex-col items-center w-full mx-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+            </div>
+            <div className="flex gap-2 justify-evenly flex-wrap">
+                <div className="flex flex-col items-center w-full mx-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کل</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {konkourTaraz*0.4+finalsAverageTaraz.average*0.6 - 300} - {konkourTaraz*0.4+finalsAverageTaraz.average*0.6 + 300}</p>
-                </td>
-                <td className="flex flex-col items-center w-full mx-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+                </div>
+                <div className="flex flex-col items-center w-full mx-4 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در منطقه 2</h1>
-                    <p className="font-bold text-gray-500 text-xl">رتبه: <span className="text-red-400">در حال احداث. فعلا از تراز لذت ببر!</span>{/*
+                    <p className="font-bold text-gray-500 text-xl">رتبه: <span className="text-red-600">در حال احداث. فعلا از تراز لذت ببر!</span>{/*
                         rankList[0].reduce((prev,curr,currentIndex)=>{
                             const tarazIndex = (13500 - (konkourTaraz*0.4+finalsAverageTaraz.average*0.6))/500
                             console.log(tarazIndex)
@@ -379,8 +379,8 @@ export default function TakhminClient(){
                             return prev;
                         })
                         */}</p>
-                </td>
-            </tr>
+                </div>
+            </div>
             </div>
         </div>
         </div>)

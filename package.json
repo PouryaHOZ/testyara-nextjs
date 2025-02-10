@@ -1,6 +1,6 @@
 {
   "name": "testyara",
-  "version": "rc.2.0.0",
+  "version": "rc.2.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",

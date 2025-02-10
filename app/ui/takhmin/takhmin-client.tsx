@@ -2,7 +2,7 @@
 import { useState } from "react";
 import * as persianTools from "@persian-tools/persian-tools";
 
-export default function Takhmin(){
+export default function TakhminClient(){
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(()=>({taraz:0, score:0})))
     const [konkourScores, setKonkourScores] = useState (Array(5).fill(null).map(()=>({score:0})))
     const [konkourAverage, setKonkourAverage] = useState(0)

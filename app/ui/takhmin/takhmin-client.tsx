@@ -12,7 +12,7 @@ export default function TakhminClient(){
         average:{taraz:0, score:0},
         twelfth:{taraz:0, score:0}
     })
-    const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
+    //const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
     const [isUndergraduatedBeforeThisYear, setIsUndergraduatedBeforeThisYear] = useState(false)
     const [field, setField] = useState(0);
     const finalsLessonsAmount = [
@@ -82,7 +82,7 @@ export default function TakhminClient(){
                 <option value={0}>درس به درس</option>
                 <option value={1}>معدل سال به سال</option>
             </select></label>*/}
-            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ (finalsScoreInputType===0)?(lessons[field].map((e,i)=>{
+            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ (0===0)?(lessons[field].map((e,i)=>{
                 if(i<finalsLessonsAmount[Number(isUndergraduatedBeforeThisYear)][field]){
                 return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                     <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>

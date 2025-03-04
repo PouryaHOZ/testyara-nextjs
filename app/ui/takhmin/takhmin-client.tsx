@@ -12,6 +12,7 @@ export default function TakhminClient(){
         average:{taraz:0, score:0},
         twelfth:{taraz:0, score:0}
     })
+    const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
     const [isUndergraduatedBeforeThisYear, setIsUndergraduatedBeforeThisYear] = useState(false)
     const [field, setField] = useState(0);
     const finalsLessonsAmount = [
@@ -27,18 +28,20 @@ export default function TakhminClient(){
     const finalsScoreInput = (e: ChangeEvent<HTMLInputElement>, i: number)=>{
         const index = field===0?i>19?i-11:i>9?i-10:i:field===1?i>20?i-12:i>10?i-10:i:i;
         //console.log(i)
+        
         const updatedFinalsTaraz = [...finalsTaraz];
         const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value))
+        console.log(input)
         const getTaraz = indexToScore(input, index)
         updatedFinalsTaraz[i] = {taraz:getTaraz, score:input};
         setFinalsTaraz(updatedFinalsTaraz)
         //console.log(input,getTaraz,index,i)
-        console.log(updatedFinalsTaraz)
+        //console.log(updatedFinalsTaraz)
         const twelfthTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/66.65)*100
         const eleventhTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/33.35)*100
         const averageTaraz =Math.round(twelfthTaraz*0.6665+eleventhTaraz*0.3335)
         //console.log(twelfthTaraz,eleventhTaraz,averageTaraz)
-        console.log(finalsLessonsAmount[1][field])
+        //console.log(finalsLessonsAmount[1][field])
         const eleventhScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return (i>finalsLessonsAmount[1][field]-1)?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/33.35*100)/100
         const twelfthScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return (i<finalsLessonsAmount[1][field])?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/66.65*100)/100
         const averageScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return e.score*lessons[field][i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100
@@ -56,7 +59,6 @@ export default function TakhminClient(){
                 taraz:twelfthTaraz,
             },
         })
-
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
@@ -75,11 +77,12 @@ export default function TakhminClient(){
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
             <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
-            {/*<label className="font-bold text-center">میخوای معدل وارد کنی یا نمره درس به درس؟<select className="green-select mt-2">
-                <option>درس به درس</option>
-                <option>معدل سال به سال</option>
+            {/*<label className="font-bold text-center">میخوای معدل وارد کنی یا نمره درس به درس؟
+                <select onChange={(e)=>{setFinalsScoreInputType(Number(e.target.value))}} className="green-select mt-2">
+                <option value={0}>درس به درس</option>
+                <option value={1}>معدل سال به سال</option>
             </select></label>*/}
-            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ lessons[field].map((e,i)=>{
+            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ (finalsScoreInputType===0)?(lessons[field].map((e,i)=>{
                 if(i<finalsLessonsAmount[Number(isUndergraduatedBeforeThisYear)][field]){
                 return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                     <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
@@ -92,7 +95,21 @@ export default function TakhminClient(){
                         }}/>
                         <p className="text-red-600 text-sm">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[field][i].coefficient/100)}</p>
                 </div>)}
-                })}
+                }))
+                :
+                (
+                    <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-0"}>
+                        <h1 className="font-bold text-2xl border-b-4 pb-2">معدل دوازدهم</h1>
+                        <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverage.twelfth.taraz}</p>
+                            <input
+                            className="focus:ring duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-sm"
+                            placeholder="نمره درس"
+                            onChange={(e)=>{
+                                console.log(e)
+                                new Array(finalsLessonsAmount[1][field]).fill(null).map((_,i)=>{finalsScoreInput(e,i)})
+                            }}/>
+                    </div>
+                )}
             </div>
             <div className="flex gap-2 justify-evenly flex-wrap">
                 {!isUndergraduatedBeforeThisYear&&(<><div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">

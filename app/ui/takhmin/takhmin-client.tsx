@@ -24,6 +24,7 @@ export default function TakhminClient(){
         const value = Number(e.target.value)
         setField(value)
         setFinalsTaraz(Array(finalsLessonsAmount[Number(isUndergraduatedBeforeThisYear)][value]).fill(null).map(()=>({taraz:0, score:0})))
+        setKonkourScores(Array(konkourSubjects[value].length).fill(null).map(()=>({score:0})))
     }
     const indexToScore = (n: number, index:number) => {return tarazList[field][index][n*4>=0?n*4:0]+1088};
     const finalsScoreInput = (e: ChangeEvent<HTMLInputElement>, i: number)=>{
@@ -182,21 +183,24 @@ export default function TakhminClient(){
             <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h2>
             <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
                 {
-                    konkourSubjects.map((e,i)=>{
+                    konkourSubjects[field].map((e,i)=>{
                         return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                             <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
                             <input
                             className="focus:ring duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-sm"
-                            placeholder="نمره درس"
+                            placeholder="درصد"
                             onChange={(e)=>{
+                                const newKonkourTarazList = konkourTarazList[field]
                                 const updatedKonkourScores = [...konkourScores];
                                 const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value))
                                 updatedKonkourScores[i] = {score:input};
                                 setKonkourScores(updatedKonkourScores)
                                 //console.log(input,i,updatedKonkourScores)
-                                const newKonkourAverage = Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[i].coefficient*100/36}).reduce((prev,curr)=>{return prev+curr}))/100
-                                const newKonkourTaraz = Math.floor(((konkourTarazList[Math.floor(newKonkourAverage/10)+1]-konkourTarazList[Math.floor(newKonkourAverage/10)])*(newKonkourAverage%10/10)+konkourTarazList[Math.floor(newKonkourAverage/10)])/100)*100
-                                setKonkourAverage(Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[i].coefficient*100/36}).reduce((prev,curr)=>{return prev+curr}))/100)
+                                const newKonkourAverage = Math.round(updatedKonkourScores.map((e,i)=>{return e.score*konkourSubjects[field][i].coefficient*100/(field===0?36:28)}).reduce((prev,curr)=>{return prev+curr}))/100
+                                const index = newKonkourAverage/10
+                                const indexFloor = Math.floor(index)
+                                const newKonkourTaraz = Math.floor(((newKonkourTarazList[indexFloor+1]-newKonkourTarazList[indexFloor])*(index-indexFloor)+newKonkourTarazList[indexFloor])/100)*100
+                                setKonkourAverage(newKonkourAverage)
                                 setKonkourTaraz(newKonkourTaraz)
                             }}/>
                         </div>)

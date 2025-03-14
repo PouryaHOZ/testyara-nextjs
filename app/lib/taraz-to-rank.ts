@@ -1,4 +1,5 @@
-export function TarazToRank(taraz:number,field:number,region:number){
+export function tarazToRank(taraz:number,field:number,region:number){
+    console.log(taraz,field,region)
     const ranks = [
         [//Experimentals
             [1,40,100,200,300,450,1100,3600,7700,13500,23000,36000,55000,80000,110000,155000,210000,285000,390000,480000],
@@ -22,5 +23,5 @@ export function TarazToRank(taraz:number,field:number,region:number){
     const index = (13500 - taraz)/500
     const indexFloor = Math.floor(index)
     const rank = inUseRanks[indexFloor] + (inUseRanks[indexFloor+1] - inUseRanks[indexFloor])*(index-indexFloor)
-    return rank;
+    return Math.round(rank) || "---";
 }

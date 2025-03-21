@@ -84,25 +84,25 @@ export const lessons = [[
         coefficient:11.09,
     },{
         title:"زیست 3",
-        coefficient:11.45,
+        coefficient:10.66,
     },{
         title:"دینی 3",
         coefficient:8.47,
     },{
         title:"شیمی 3",
-        coefficient:9.44,
+        coefficient:9.19,
     },{
         title:"زبان 3",
         coefficient:6.05,
     },{
         title:"ریاضی 3",
-        coefficient:6.55,
+        coefficient:10.04,
     },{
         title:"عربی 3",
         coefficient:4.64,
     },{
         title:"فیزیک 3",
-        coefficient:5.9,
+        coefficient:8.45,
     },{
         title:"سلامت",
         coefficient:1.76,
@@ -111,37 +111,37 @@ export const lessons = [[
         coefficient:1.31,
     },{
         title:"فارسی 2",
-        coefficient:5.27,
+        coefficient:5.95,
     },{
         title:"زیست 2",
-        coefficient:5.72,
+        coefficient:6.39,
     },{
         title:"دینی 2",
-        coefficient:4.24,
+        coefficient:4.78,
     },{
         title:"شیمی 2",
-        coefficient:4.72,
+        coefficient:5.27,
     },{
         title:"زبان 2",
-        coefficient:2.94,
+        coefficient:3.32,
     },{
         title:"ریاضی 2",
-        coefficient:1.97,
+        coefficient:0,
     },{
         title:"عربی 2",
-        coefficient:2.32,
+        coefficient:2.62,
     },{
         title:"فیزیک 2",
-        coefficient:2.36,
+        coefficient:0,
     },{
         title:"انسان و محیط",
-        coefficient:0.88,
+        coefficient:0,
     },{
         title:"تاریخ",
-        coefficient:1.02,
+        coefficient:0,
     },{
         title:"زمین",
-        coefficient:1.90,
+        coefficient:0,
     }
 ],
 [ // ریاضی
@@ -153,25 +153,25 @@ export const lessons = [[
         coefficient:8.47,
     },{
         title:"شیمی 3",
-        coefficient:7.13,
+        coefficient:10.07,
     },{
         title:"فیزیک 3",
-        coefficient:10.59,
+        coefficient:9.26,
     },{
         title:"زبان 3",
         coefficient:6.05,
     },{
         title:"حسابان 2",
-        coefficient:7.47,
+        coefficient:8.17,
     },{
         title:"عربی 3",
         coefficient:4.64,
     },{
         title:"هندسه 3",
-        coefficient:4.41,
+        coefficient:5.49,
     },{
         title:"گسسته",
-        coefficient:3.73,
+        coefficient:4.71,
     },{
         title:"سلامت",
         coefficient:1.76,
@@ -180,40 +180,40 @@ export const lessons = [[
         coefficient:1.31,
     },{
         title:"فارسی 2",
-        coefficient:5.27,
+        coefficient:5.95,
     },{
         title:"دینی 2",
-        coefficient:4.24,
+        coefficient:4.78,
     },{
         title:"شیمی 2",
-        coefficient:3.21,
+        coefficient:0,
     },{
         title:"فیزیک 2",
-        coefficient:4.77,
+        coefficient:6.57,
     },{
         title:"زبان 2",
-        coefficient:2.94,
+        coefficient:3.32,
     },{
         title:"حسابان 1",
-        coefficient:3.36,
+        coefficient:0,
     },{
         title:"عربی 2",
-        coefficient:2.33,
+        coefficient:2.62,
     },{
         title:"هندسه 2",
-        coefficient:1.98,
+        coefficient:5.1,
     },{
         title:"زمین",
-        coefficient:1.67,
+        coefficient:0,
     },{
         title:"آمار احتمال",
-        coefficient:1.68,
+        coefficient:0,
     },{
         title:"انسان محیط",
-        coefficient:0.88,
+        coefficient:0,
     },{
         title:"تاریخ",
-        coefficient:1.02,
+        coefficient:0,
     }
 ]]
 export const konkourSubjects = [

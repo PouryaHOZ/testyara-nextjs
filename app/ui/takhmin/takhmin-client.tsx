@@ -11,7 +11,8 @@ export default function TakhminClient(){
     const [konkourTaraz, setKonkourTaraz] = useState(0)
     const [finalsAverage,setFinalsAverage] = useState({eleventh:{taraz:0, score:0},
         average:{taraz:0, score:0},
-        twelfth:{taraz:0, score:0}
+        twelfth:{taraz:0, score:0},
+        tathirMosbat: false,
     })
     //const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
     const [isUndergraduatedBeforeThisYear] = useState(false)
@@ -41,12 +42,13 @@ export default function TakhminClient(){
         //console.log(updatedFinalsTaraz)
         const twelfthTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/(43*10/6))*100
         const eleventhTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/(17*10/6))*100
-        const averageTaraz =Math.round(twelfthTaraz*0.6665+eleventhTaraz*0.3335)
+        const tathirMosbat = Boolean(eleventhTaraz>twelfthTaraz)
+        const averageTaraz = tathirMosbat?Math.round(twelfthTaraz*43/60+eleventhTaraz*17/60):twelfthTaraz
         //console.log(twelfthTaraz,eleventhTaraz,averageTaraz)
         //console.log(finalsLessonsAmount[1][field])
         const eleventhScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return (i>finalsLessonsAmount[1][field]-1)?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/(17*10/6)*100)/100
         const twelfthScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return (i<finalsLessonsAmount[1][field])?e.score*lessons[field][i].coefficient:0}).reduce((prev,curr)=>{return prev+curr})/(43*10/6)*100)/100
-        const averageScore = Math.round(updatedFinalsTaraz.map((e,i)=>{return e.score*lessons[field][i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100
+        const averageScore = tathirMosbat?Math.round(updatedFinalsTaraz.map((e,i)=>{return e.score*lessons[field][i].coefficient}).reduce((prev,curr)=>{return prev+curr}))/100:twelfthScore
         setFinalsAverage({
             eleventh:{
                 score:eleventhScore,
@@ -60,11 +62,12 @@ export default function TakhminClient(){
                 score:twelfthScore,
                 taraz:twelfthTaraz,
             },
+            tathirMosbat: tathirMosbat,
         })
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1404 (با مصوبه 28 اسفند)!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1404 با تاثیر مثبت یازدهم!</h1>
         <label>گروه آزمایشی: <select
         className="green-select"
         onChange={(e)=>{
@@ -74,8 +77,6 @@ export default function TakhminClient(){
             <option value={1}>ریاضی</option>
             {/*<option value={2}>انسانی</option>*/}
         </select></label>
-        {/*<label className="font-bold">فارغ التحصیل 1403 به قبل هستی؟ <input type="checkbox" onChange={(e)=>{setIsUndergraduatedBeforeThisYear(e.target.checked)}}/></label>*/}
-
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
             <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
@@ -137,7 +138,11 @@ export default function TakhminClient(){
                 </div>
                 <div className="flex flex-1 flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
+                    <h2 className="font-bold text-gray-500 text-xl">تراز </h2>
+                    <span className="text-md">{
+                            finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
+                            <span className="text-red-700">تاثیر مثبت ندارد!</span>
+                        }</span>
                     <div className="w-full px-4 flex gap-1">
                         <div className="flex flex-1 text-center flex-col gap-1">
                             <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
@@ -259,6 +264,10 @@ export default function TakhminClient(){
                 <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
                     <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
+                    <span className="text-md">{
+                            finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
+                            <span className="text-red-700">تاثیر مثبت ندارد!</span>
+                        }</span>
                     <div className="w-full px-4 flex gap-1">
                         <div className="flex flex-1 text-center flex-col gap-1">
                             <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>

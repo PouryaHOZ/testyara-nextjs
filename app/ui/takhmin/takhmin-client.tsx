@@ -15,7 +15,6 @@ export default function TakhminClient(){
         tathirMosbat: false,
     })
     //const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
-    const [isUndergraduatedBeforeThisYear] = useState(false)
     const [field, setField] = useState(0);
     const finalsLessonsAmount = [
         [21,23,25],
@@ -24,7 +23,7 @@ export default function TakhminClient(){
     const changeExamGroup = (e: ChangeEvent<HTMLSelectElement>)=>{
         const value = Number(e.target.value)
         setField(value)
-        setFinalsTaraz(Array(finalsLessonsAmount[Number(isUndergraduatedBeforeThisYear)][value]).fill(null).map(()=>({taraz:0, score:0})))
+        setFinalsTaraz(Array(finalsLessonsAmount[0][value]).fill(null).map(()=>({taraz:0, score:0})))
         setKonkourScores(Array(konkourSubjects[value].length).fill(null).map(()=>({score:0})))
     }
     const indexToScore = (n: number, index:number) => {return tarazList[field][index][n*4>=0?n*4:0]+1088};
@@ -55,8 +54,8 @@ export default function TakhminClient(){
                 taraz:eleventhTaraz,
             },
             average:{
-                score:isUndergraduatedBeforeThisYear?twelfthScore:averageScore,
-                taraz:isUndergraduatedBeforeThisYear?twelfthTaraz:averageTaraz,
+                score:averageScore,
+                taraz:averageTaraz,
             },
             twelfth:{
                 score:twelfthScore,
@@ -86,7 +85,7 @@ export default function TakhminClient(){
                 <option value={1}>معدل سال به سال</option>
             </select></label>*/}
             <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ (0===0)?(lessons[field].map((e,i)=>{
-                if(i<finalsLessonsAmount[Number(isUndergraduatedBeforeThisYear)][field] &&e.coefficient != 0){
+                if(i<finalsLessonsAmount[0][field] &&e.coefficient != 0){
                 return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
                     <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
                     <p className="font-bold text-gray-500 text-xl">تراز: {Math.round(finalsTaraz[i].taraz/100)*100}</p>

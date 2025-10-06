@@ -76,8 +76,13 @@ export default function TakhminClient(){
             <option value={1}>ریاضی</option>
             {/*<option value={2}>انسانی</option>*/}
         </select></label>
+
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
-            <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
+            <div id="pos-article-display-card-110535"/>
+
+            {/*                             Final Exams Score Calculation Section                               */}
+
+            <Section>
             <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
             {/*<label className="font-bold text-center">میخوای معدل وارد کنی یا نمره درس به درس؟
                 <select onChange={(e)=>{setFinalsScoreInputType(Number(e.target.value))}} className="green-select mt-2">
@@ -120,10 +125,13 @@ export default function TakhminClient(){
             </div>
             <ScoreBox title="تراز نهایی" scoreType="تراز" score={finalsAverage.average.taraz} footerText={`معدل کتبی: ${finalsAverage.average.score}`}/>
             </div>
-            </div>
-            <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
-            <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h2>
-            <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
+            </Section>
+
+            {/*                                     National Exam Score Calculation Center                              */}
+
+            <Section>
+                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h2>
+                <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
                 {
                     konkourSubjects[field].map((e,i)=>{
                         return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
@@ -148,16 +156,15 @@ export default function TakhminClient(){
                         </div>)
                     })
                 }
-            </div>
-            <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
-                <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
-            </div>
-            </div>
-            <div id="pos-article-display-card-110535"/>
+                </div>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
+                </div>
+            </Section>
 
             {/*                                                 RESULTS                                                                            */}
 
-            <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
+            <Section>
                 <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">نتیجه نهایی!</h2>
                 <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
                     <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
@@ -183,7 +190,11 @@ export default function TakhminClient(){
                     <RankBox title="رتبه در سهمیه 5%" score={konkourTaraz} field={field} type={4}/>
                     <RankBox title="رتبه در سهمیه 25%" score={konkourTaraz} field={field} type={5}/>
                 </div>
-            </div>
+            </Section>
         </div>
         </div>)
+}
+
+function Section({children}:{children:React.ReactNode}){
+    return(<div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">{children}</div>)
 }

@@ -2,7 +2,7 @@
 import { ChangeEvent, useState } from "react";
 import * as persianTools from "@persian-tools/persian-tools";
 import { tarazList, konkourTarazList, lessons,konkourSubjects } from "@/app/lib/data-placeholders";
-import { tarazToRank } from "@/app/lib/taraz-to-rank";
+import {ScoreBox, RankBox} from "./score-calc-box";
 
 export default function TakhminClient(){
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(()=>({taraz:0, score:0})))
@@ -67,7 +67,7 @@ export default function TakhminClient(){
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1404 با تاثیر قطعی یازدهم!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1405 با تاثیر قطعی یازدهم!</h1>
         <label>گروه آزمایشی: <select
         className="green-select"
         onChange={(e)=>{
@@ -115,73 +115,11 @@ export default function TakhminClient(){
                 )}
             </div>
             <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
-                {!isUndergraduatedBeforeThisYear&&(<div className="flex flex-wrap w-full gap-2"><div className="flex flex-1 flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز دوازدهم</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.twelfth.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.twelfth.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.twelfth.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.twelfth.score
-                    }</p>
-                </div>
-                <div className="flex flex-1 flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز </h2>
-                    {/*<span className="text-md">{
-                            finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
-                            <span className="text-red-700">تاثیر مثبت ندارد!</span>
-                        }</span>*/}
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.eleventh.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.eleventh.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.eleventh.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.eleventh.score
-                    }</p>
-                </div></div>)}
-                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl w-full p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز نهایی</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.average.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.average.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.average.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.average.score
-                    }</p>
-                </div>
+            <div className="flex flex-wrap w-full gap-2">
+                <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
+                <ScoreBox title="تراز یازدهم" scoreType="تراز" score={finalsAverage.eleventh.taraz} footerText={`معدل کتبی: ${finalsAverage.eleventh.score}`}/>
+            </div>
+            <ScoreBox title="تراز نهایی" scoreType="تراز" score={finalsAverage.average.taraz} footerText={`معدل کتبی: ${finalsAverage.average.score}`}/>
             </div>
             </div>
             <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
@@ -212,251 +150,39 @@ export default function TakhminClient(){
                     })
                 }
             </div>
-            <div className="flex gap-6 sm:gap-2 justify-center flex-wrap">
-                <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl w-full p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{konkourTaraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{konkourTaraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{konkourTaraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">میانگین درصد: {
-                        konkourAverage
-                    }</p>
-                </div>
-            </div>
-            </div>
-            <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
-            <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">نتیجه نهایی!</h2>
-            
-            {!isUndergraduatedBeforeThisYear&&(<div className="flex gap-2 justify-evenly flex-wrap px-4">
-                <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز دوازدهم</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.twelfth.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.twelfth.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.twelfth.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.twelfth.score
-                    }</p>
-                </div>
-                <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    {/*<span className="text-md">{
-                            finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
-                            <span className="text-red-700">تاثیر مثبت ندارد!</span>
-                        }</span>*/}
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.eleventh.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.eleventh.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.eleventh.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.eleventh.score
-                    }</p>
-                </div>
-            </div>)}
             <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
-                <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز نهایی</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{finalsAverage.average.taraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{finalsAverage.average.taraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{finalsAverage.average.taraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">معدل کتبی: {
-                        finalsAverage.average.score
-                    }</p>
-                </div>
-                <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کنکور</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{konkourTaraz+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{konkourTaraz}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{konkourTaraz-300}</span>
-                        </div>
-                    </div>
-                    <p className="font-bold text-gray-500 text-xl">میانگین درصد: {
-                        konkourAverage
-                    }</p>
-                </div>
+                <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
             </div>
-            <div className="flex gap-2 justify-evenly mx-4 flex-wrap">
-                <div className="flex flex-col items-center w-full font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز کل</h1>
-                    <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <div className="w-full px-4 flex gap-1">
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                            <span className="border-b-green-300 border-b-2 text-emerald-900 text-center">{konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-amber-500">منطقی</p>
-                            <span className="border-b-amber-300 border-b-2 text-amber-900 text-center">{konkourTaraz*0.4+finalsAverage.average.taraz*0.6}</span>
-                        </div>
-                        <div className="flex flex-1 text-center flex-col gap-1">
-                            <p className="text-sm text-red-500">بدبینانه</p>
-                        <span className="border-b-red-300 border-b-2 text-red-900 text-center">{konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300}</span>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex flex-col items-center w-full font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                    <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در کشور</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,0)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,0)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,0)}</span>
-                            </div>
-                        </div>
-                </div>
-                <div className="flex gap-2 w-full justify-evenly flex-wrap">
-                    <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                        <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در منطقه 1</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,1)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,1)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,1)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                        <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در منطقه 2</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,2)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,2)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,2)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                        <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در منطقه 3</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,3)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,3)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,3)}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex gap-2 w-full justify-evenly flex-wrap">
-                    <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                        <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در سهمیه 5</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,4)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,4)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,4)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
-                        <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">رتبه در سهمیه 25</h1>
-                        <div className="w-full px-4 flex gap-1">
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6+300,field,5)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-amber-500">منطقی</p>
-                                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6,field,5)}</span>
-                            </div>
-                            <div className="flex flex-1 text-center flex-col gap-1">
-                                <p className="text-sm text-red-500">بدبینانه</p>
-                                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{tarazToRank(konkourTaraz*0.4+finalsAverage.average.taraz*0.6-300,field,5)}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
+
+            {/*                                                 RESULTS                                                                            */}
+
+            <div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">
+                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">نتیجه نهایی!</h2>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
+                    <ScoreBox title="تراز یازدهم" scoreType="تراز" score={finalsAverage.eleventh.taraz} footerText={`معدل کتبی: ${finalsAverage.eleventh.score}`}/>
+                </div>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <ScoreBox title="تراز نهایی" scoreType="تراز" score={finalsAverage.average.taraz} footerText={`معدل کتبی: ${finalsAverage.average.score}`}/>
+                    <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
+                </div>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <ScoreBox title="تراز کل" scoreType="تراز" score={konkourTaraz*0.4+finalsAverage.average.taraz*0.6}/>
+                </div>
+                
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <RankBox title="رتبه در کشور" score={konkourTaraz} field={field} type={0}/>
+                </div>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <RankBox title="رتبه در منطقه 1" score={konkourTaraz} field={field} type={1}/>
+                    <RankBox title="رتبه در منطقه 2" score={konkourTaraz} field={field} type={2}/>
+                    <RankBox title="رتبه در منطقه 3" score={konkourTaraz} field={field} type={3}/>
+                </div>
+                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                    <RankBox title="رتبه در سهمیه 5%" score={konkourTaraz} field={field} type={4}/>
+                    <RankBox title="رتبه در سهمیه 25%" score={konkourTaraz} field={field} type={5}/>
+                </div>
             </div>
         </div>
         </div>)

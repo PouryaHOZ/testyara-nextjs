@@ -5,6 +5,7 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import Visibility from "./ui/visibility";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import CanonicalUrl from "./ui/canonical-url";
+import YektanetScript from "./ui/yektanet";
 
 
 //Fonts
@@ -62,6 +63,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
         <GoogleAnalytics gaId="G-EMMT6HYH83"/>
         <CanonicalUrl/>
+        <YektanetScript/>
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}

@@ -78,7 +78,7 @@ export default function TakhminClient(){
         </select></label>
 
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
-            <div id="pos-article-display-card-110535"/>
+            
 
             {/*                             Final Exams Score Calculation Section                               */}
 
@@ -128,6 +128,7 @@ export default function TakhminClient(){
             </Section>
 
             {/*                                     National Exam Score Calculation Center                              */}
+            <div id="pos-article-display-card-110535"/>
 
             <Section>
                 <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز کنکور</h2>

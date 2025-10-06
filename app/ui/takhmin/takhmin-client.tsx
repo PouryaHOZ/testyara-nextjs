@@ -162,6 +162,7 @@ export default function TakhminClient(){
                     <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
                 </div>
             </Section>
+            <div id="pos-article-display-card-110535"/>
 
             {/*                                                 RESULTS                                                                            */}
 
@@ -193,6 +194,7 @@ export default function TakhminClient(){
                 </div>
             </Section>
         </div>
+        <div id="pos-article-display-110501"></div>
         </div>)
 }
 

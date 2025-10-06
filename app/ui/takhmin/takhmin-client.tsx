@@ -193,7 +193,7 @@ export default function TakhminClient(){
                 </div>
             </Section>
         </div>
-        <div id="pos-article-display-110501"></div>
+        <div id="pos-article-display-110501"/>
         </div>)
 }
 

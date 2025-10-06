@@ -31,5 +31,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'monthly',
         priority: 0.7,
       },
+      {
+        url: 'https://testyara.ir/takhmin/taraz-to-rank',
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      },
+      {
+        url: 'https://testyara.ir/takhmin/rank-to-taraz',
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      },
     ]
   }

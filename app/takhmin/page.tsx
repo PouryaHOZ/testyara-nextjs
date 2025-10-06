@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import TakhminClient from "../ui/takhmin/takhmin-client";
 export const metadata: Metadata = {
-    title: "تخمین رتبه و تراز کنکور و نهایی 1404 | با تاثیر مثبت یازدهم!",
+    title: "تخمین رتبه و تراز کنکور و نهایی 1405 | با تاثیر قطعی یازدهم!",
     description: "تخمین تراز یازدهم و دوازدهم - رتبه و تراز کنکور و نهایی 1404 - دقیق و حرفه ای! با تاثیر قطعی معدل - برای تجربی و ریاضی! برای تحلیل نمرات، همین حالا شروع کنید!",
     keywords: [
         "تخمین رتبه",

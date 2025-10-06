@@ -42,7 +42,7 @@ export default function TakhminClient(){
         //console.log(updatedFinalsTaraz)
         const twelfthTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i<11)||(field===0 && i<10))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/(43*10/6))*100
         const eleventhTaraz = Math.floor(updatedFinalsTaraz.map((e,i)=>{return ((field===1 && i>10)||(field===0 && i>9))?e.taraz*lessons[field][i].coefficient/100:0}).reduce((prev,curr)=>{return prev+curr})/(17*10/6))*100
-        const tathirMosbat = Boolean(eleventhTaraz>twelfthTaraz)
+        const tathirMosbat = true;
         const averageTaraz = tathirMosbat?Math.round(twelfthTaraz*43/60+eleventhTaraz*17/60):twelfthTaraz
         //console.log(twelfthTaraz,eleventhTaraz,averageTaraz)
         //console.log(finalsLessonsAmount[1][field])
@@ -67,7 +67,7 @@ export default function TakhminClient(){
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1404 با تاثیر مثبت یازدهم!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1404 با تاثیر قطعی یازدهم!</h1>
         <label>گروه آزمایشی: <select
         className="green-select"
         onChange={(e)=>{
@@ -139,10 +139,10 @@ export default function TakhminClient(){
                 <div className="flex flex-1 flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
                     <h2 className="font-bold text-gray-500 text-xl">تراز </h2>
-                    <span className="text-md">{
+                    {/*<span className="text-md">{
                             finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
                             <span className="text-red-700">تاثیر مثبت ندارد!</span>
-                        }</span>
+                        }</span>*/}
                     <div className="w-full px-4 flex gap-1">
                         <div className="flex flex-1 text-center flex-col gap-1">
                             <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
@@ -264,10 +264,10 @@ export default function TakhminClient(){
                 <div className="flex flex-col items-center flex-1 font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
                     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">تراز یازدهم</h1>
                     <h2 className="font-bold text-gray-500 text-xl">تراز</h2>
-                    <span className="text-md">{
+                    {/*<span className="text-md">{
                             finalsAverage.tathirMosbat? <span className="text-emerald-700">تاثیر مثبت دارد!</span>:
                             <span className="text-red-700">تاثیر مثبت ندارد!</span>
-                        }</span>
+                        }</span>*/}
                     <div className="w-full px-4 flex gap-1">
                         <div className="flex flex-1 text-center flex-col gap-1">
                             <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>

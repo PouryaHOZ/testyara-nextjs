@@ -4,7 +4,7 @@ import {DropdownBttn} from '@/app/ui/nav-button';
 import Image from 'next/image';
 import LogoB from '@/public/img/logo2-org.png'
 import LogoFavicon from '@/public/img/favicon-org.png'
-import { dropdownList } from '../lib/data-placeholders';
+import {dropdownList} from '../lib/data-placeholders';
 
 
 export function Header(){

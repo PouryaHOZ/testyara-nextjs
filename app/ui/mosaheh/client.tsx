@@ -33,7 +33,7 @@ export default function MosahehClient(){
 
     useEffect(()=>{
         return stateChanger('counter', calc());
-    },[state.answerString, state.keys]);
+    },[state.answerString, state.keys, calc]);
 
     const stateChanger =  (name: string,value: string|boolean|number|(string|number)[])=> changeState(values =>{ return {...values, [name]:value}});
 	

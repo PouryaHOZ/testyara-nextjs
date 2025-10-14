@@ -3,6 +3,7 @@ import { ChangeEvent, useState } from "react";
 import * as persianTools from "@persian-tools/persian-tools";
 import { tarazList, konkourTarazList, lessons,konkourSubjects } from "@/app/lib/data-placeholders";
 import {ScoreBox, RankBox} from "./score-calc-box";
+import INPReporter from "../inp-reporter";
 
 export default function TakhminClient(){
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(()=>({taraz:0, score:0})))
@@ -194,6 +195,7 @@ export default function TakhminClient(){
             </Section>
         </div>
         <div id="pos-article-display-110501"/>
+        <INPReporter/>
         </div>)
 }
 

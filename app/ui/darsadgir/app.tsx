@@ -1,7 +1,7 @@
 'use client'
 import { darsadgirStateType } from '@/app/lib/definitions';
 import InputField from '@/app/ui/darsadgir/input-field';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 export default function DarsadgirClient(){
     const [state,changeState] = useState<darsadgirStateType>({mode:1,inputs:[undefined,undefined,undefined],resultA:'100%',resultB:'100%',resultC:'100%'});
 	const stateChanger = (property: string | number, value: string) => {
@@ -11,7 +11,7 @@ export default function DarsadgirClient(){
 		state.inputs[entry] = Number(value);
 		changeState({ ...state });
 	};
-	const calc=()=>{
+	const calc=useCallback(()=>{
 		const a = state.inputs[0] || 0;
 		const b = state.inputs[1] || 0;
 		const c = state.inputs[2] || 0;
@@ -52,12 +52,11 @@ export default function DarsadgirClient(){
 		stateChanger('resultA', isNaN(resultA)? "100%":resultA+"%");
 		stateChanger('resultB', isNaN(resultB)? "100%":resultB+"%");
 		stateChanger('resultC', isNaN(resultC)? "100%":resultC+"%");
-	}
+	},[state.inputs,state.mode])
 
-	const [stateMode, stateInputA, stateInputB, stateInputC] = [state.mode, state.inputs[0],state.inputs[1],state.inputs[2]]
 	useEffect(()=>{
 		calc()
-	},[stateMode, stateInputA, stateInputB, stateInputC, calc]);
+	},[state.mode, state.inputs, calc]);
     return(<>
 		
         <div className="h-fit flex flex-col items-center">

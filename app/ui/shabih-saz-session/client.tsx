@@ -71,7 +71,7 @@ export default function ShabihSazSessionClient(){
 		return () => {
 		  if (intervalId) clearInterval(intervalId);
 		};
-	}, [state.isStarted, state.customList, state.isCustom, state.field, state.examDivision ,startSound.play(), timerF]);
+	}, [state.isStarted, state.customList, state.isCustom, state.field, state.examDivision]);
     
     return(<>
 		<div className='app-top'/>

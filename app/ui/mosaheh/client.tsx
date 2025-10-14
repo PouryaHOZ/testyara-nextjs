@@ -1,7 +1,7 @@
 'use client'
 import InputBox from "@/app/ui/mosaheh/input-box";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { mosahehStateType } from "@/app/lib/definitions";
 import DetailsBox from "@/app/ui/mosaheh/details-box";
 import OutputHeading from "@/app/ui/mosaheh/output-heading";
@@ -9,7 +9,7 @@ import QuestionNumberShowcase from "@/app/ui/mosaheh/question-number-showcase";
 
 export default function MosahehClient(){
     const [state, changeState]=useState<mosahehStateType>({beforeAnswer:true,answerString:'',keys:'',firstQ:1,counter:[0,0,0,'','',''], QNow:1,});
-    const calc = ():mosahehStateType['counter']=>{
+    const calc = useCallback(():mosahehStateType['counter']=>{
 		if (state.answerString==undefined || state.keys==undefined) return state.counter;
 		const length = Math.min(state.answerString.length,state.keys.length);
 		const   a = state.answerString,
@@ -28,11 +28,12 @@ export default function MosahehClient(){
 			console.error('calc function error', error);
 		}
 		return calc;
-	}
+	},[state.answerString, state.keys])
 
 
     useEffect(()=>{
-        return stateChanger('counter', calc());
+        const result = calc()
+        return stateChanger('counter', result);
     },[state.answerString, state.keys, calc]);
 
     const stateChanger =  (name: string,value: string|boolean|number|(string|number)[])=> changeState(values =>{ return {...values, [name]:value}});

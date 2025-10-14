@@ -54,14 +54,14 @@ export default function DarsadgirClient(){
 		stateChanger('resultC', isNaN(resultC)? "100%":resultC+"%");
 	}
 
-	
+	const [stateMode, stateInputA, stateInputB, stateInputC] = [state.mode, state.inputs[0],state.inputs[1],state.inputs[2]]
 	useEffect(()=>{
 		calc()
-	},[state.mode, state.inputs[0],state.inputs[1],state.inputs[2]]);
+	},[stateMode, stateInputA, stateInputB, stateInputC, calc]);
     return(<>
 		
-        <div className="h-fit flex flex-col items-center md:block">
-            <select title="مدل درصدگیری" className="green-select shadow-md md:absolute text-2xl mt-10"
+        <div className="h-fit flex flex-col items-center">
+            <select title="مدل درصدگیری" className="green-select shadow-md text-2xl mt-4"
 					value={state.mode}
 					onChange={(e)=>{stateChanger('mode',e.target.value);}}>
 				<option value='1'>درست - نادرست - نزده</option>
@@ -69,7 +69,7 @@ export default function DarsadgirClient(){
 				<option value='3' >کل - درست - نزده</option>
 				<option value='4' >کل - نادرست - نزده</option>
 			</select>
-			<div className="flex flex-col mx-auto w-fit mt-6 md:mt-0">
+			<div className="flex flex-col mx-auto w-fit mt-2">
 				<InputField placeholder={state.mode==1?"درست":"کل"}
 							value={state.inputs[0] || undefined}
 							onChange={(e: React.ChangeEvent<HTMLInputElement> )=>{arrStateChanger(0,e.target.value);}}/>

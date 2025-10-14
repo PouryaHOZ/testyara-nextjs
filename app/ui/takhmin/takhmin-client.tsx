@@ -66,7 +66,7 @@ export default function TakhminClient(){
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین تراز و رتبه کنکور و نهایی 1405 با تاثیر قطعی یازدهم!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تخمین رتبه و تراز کنکور و نهایی 1405 و 1404 | تاثیر قطعی یازدهم!</h1>
         <label>گروه آزمایشی: <select
         className="green-select"
         onChange={(e)=>{

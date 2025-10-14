@@ -60,9 +60,9 @@ export default function RootLayout({
     <html lang="en" dir="rtl">
       <head>
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
-        {/*<GoogleAnalytics gaId="G-EMMT6HYH83"/>
+        <GoogleAnalytics gaId="G-EMMT6HYH83"/>
         <CanonicalUrl/>
-        <YektanetScript/>*/}
+        <YektanetScript/>
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}

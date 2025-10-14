@@ -19,9 +19,9 @@ import clockTwoIcon from '@/public/icons/clock2.svg'
 import Link from 'next/link'
 export default function Home(){
 	return(<>
-		<div className="w-full h-[30rem] text-3xl overflow-clip relative">
+		<div className="w-full h-120 text-3xl overflow-clip relative">
 			<Image alt="عکس پر کردن تست های کنکور، نمایانگر پیشرفت در کنکور" fetchPriority='high' fill src={ExamPoster} loading='eager' sizes="(max-width:720px) 720px, 100vw" className="h-full relative object-cover object-center"/>
-			<p className="text-center right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-32 md:right-64 top-72 w-80 mx-auto absolute rounded-2xl backdrop-blur-sm shadow-2xl">تست یارا<span className="text-2xl block text-gray-700">قوی و آماده برای هر آزمون</span></p>
+			<p className="text-center right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-32 md:right-64 top-72 w-80 mx-auto absolute rounded-2xl backdrop-blur-xs shadow-2xl">تست یارا<span className="text-2xl block text-gray-700">قوی و آماده برای هر آزمون</span></p>
 		</div>
 		{/*First intro*/}
 		<div className="bg-slate-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-32 md:gap-20 pt-10 text-xl lg:text-2xl">
@@ -72,7 +72,7 @@ export default function Home(){
 			<FadeIn><h2 className="flex flex-col gap-2 items-center justify-center"><Image src={clockTwoIcon} className="lg:size-48 size-36" alt='ساعت، نماد صرفه جویی و سرعت'/><span className="text-black text-3xl">صرفه جویی در زمان</span><span>تست زنی رو راحت کردیم! شما رو درس و تست تمرکز کنید، برای جزئیات به ما اعتماد کنید!</span></h2></FadeIn></div>
 		</div>
 		</ZoomIn>
-		<div className="h-min-96 shadow-[0_-40px_30px_30px_hsla(0,100%,100%,1)] mx-auto bg-[linear-gradient(to_right,rgb(209,250,229)_1px,transparent_1px),linear-gradient(to_bottom,rgb(209,250,229)_1px,transparent_1px)] bg-[size:32px_32px] pb-16 pt-5">
+		<div className="h-min-96 shadow-[0_-40px_30px_30px_hsla(0,100%,100%,1)] mx-auto bg-[linear-gradient(to_right,rgb(209,250,229)_1px,transparent_1px),linear-gradient(to_bottom,rgb(209,250,229)_1px,transparent_1px)] bg-size-[32px_32px] pb-16 pt-5">
 			<p className="text-xl text-center md:text-right md:mr-10 before:size-8 before:ml-2 before:top-1 before:relative before:inline-block before:bg-contain mb-2"><Image alt="نماد تست یارا" className="inline-block ml-2" src="/img/favicon-org.png"height="40" width="40"/>تست یارا با ابزارهای ویژه</p>
 			<div className="flex flex-wrap justify-center"><BannerBoxes/></div>
 		</div>

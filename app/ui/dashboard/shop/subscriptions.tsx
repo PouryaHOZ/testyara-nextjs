@@ -32,7 +32,7 @@ export default function Subscriptions(){
 				 'bg-sky-100':i.type==3,
 				}
 				)}>
-					<h1 className="text-center w-full font-bold  text-xl mix-blend-hard-light bg-gray-400 pt-4 pb-2 shadow-sm">{i.type==1?'اشتراک عقیق':i.type==2?'اشتراک یاقوت':"اشتراک الماس"}</h1>
+					<h1 className="text-center w-full font-bold  text-xl mix-blend-hard-light bg-gray-400 pt-4 pb-2 shadow-xs">{i.type==1?'اشتراک عقیق':i.type==2?'اشتراک یاقوت':"اشتراک الماس"}</h1>
 						<div className="">{i.info.map((n,nIndex)=>{return <p key={'description-'+nIndex}><CheckIcon className="mx-1 size-5 inline-block text-emerald-400"/>{n}</p>})}</div>
 							<div><button className="mix-blend-luminosity green-button w-5/6 mx-auto block">{i.price}</button></div>
 				</div>);

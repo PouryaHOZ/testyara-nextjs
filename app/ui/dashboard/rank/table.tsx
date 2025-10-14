@@ -3,7 +3,7 @@ export default async function Table(){
 	//const usersRanking = await fetchUsersRanking();
 	return (
 			<table className="w-full table rounded-xl overflow-clip shadow-md ">
-				<thead className='bg-indigo-50 shadow-sm'>
+				<thead className='bg-indigo-50 shadow-xs'>
 					<tr className="text-right ">
 						<th className="p-3 w-10 py-4">رتبه</th>
 						<th className="p-3 py-4">نام، نام خانوادگی</th>

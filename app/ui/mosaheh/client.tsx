@@ -67,9 +67,9 @@ export default function MosahehClient(){
                             {title:'نزدن',value:'0'}].map((e,i)=>{
                                 return (<button 
                                             key={'button-'+i}
-                                            className={clsx("text-2xl text-gray-700 border-4 duration-300 border-slate-300 hover:bg-slate-100 focus:ring-slate-200 focus:ring  rounded-xl hover:cursor-pointer px-2 shadow-sm",
+                                            className={clsx("text-2xl text-gray-700 border-4 duration-300 border-slate-300 hover:bg-slate-100 focus:ring-slate-200 focus:ring-3  rounded-xl hover:cursor-pointer px-2 shadow-xs",
                                                 {
-                                                    " bg-slate-50 ring ring-slate-200 ":state.answerString[state.QNow-1]===e.value
+                                                    " bg-slate-50 ring-3 ring-slate-200 ":state.answerString[state.QNow-1]===e.value
                                                 }
                                             )}
                                             onClick={()=>{const a = state.answerString.split('');

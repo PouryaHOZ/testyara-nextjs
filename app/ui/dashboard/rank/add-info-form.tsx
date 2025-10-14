@@ -34,12 +34,12 @@ export default async function Form(){
 	]};*/
 	return(<form className="">
 	<div className="py-2">
-		<h1 className="text-center font-bold  text-2xl shadow-sm py-2 bg-indigo-50">نمرات امتحانات کتبی (نهایی) سال {/*userInfo.grade*1+9*/}</h1>
+		<h1 className="text-center font-bold  text-2xl shadow-xs py-2 bg-indigo-50">نمرات امتحانات کتبی (نهایی) سال {/*userInfo.grade*1+9*/}</h1>
 		<div className="flex justify-evenly flex-wrap mx-2 my-5 gap-5">
 			{/* subjectList.Finals[userInfo.field-1][3-userInfo.grade].map((inp)=>{return <label key={inp} className="flex flex-col basis-1/6 text-center items-center justify-between">{inp}<input className="green-input px-2 w-24 text-center" type="text" placeholder="نمره"/></label>})
 			*/}
 		</div>
-		<h1 className="text-center font-bold  text-2xl shadow-sm py-2 bg-indigo-50">درصد های کنکور</h1>
+		<h1 className="text-center font-bold  text-2xl shadow-xs py-2 bg-indigo-50">درصد های کنکور</h1>
 		<div className="flex justify-evenly flex-wrap mx-2 my-5 gap-5">
 			{/* subjectList.Konkour[userInfo.field-1].map((inp)=>{return <label key={inp} className="flex flex-col basis-1/6 text-center items-center justify-between">{inp}<input className="green-input px-2 w-24 text-center" type="text" placeholder="نمره"/></label>})
 			*/}

@@ -5,7 +5,7 @@ export default function CircleAnim({t, playState}:{t:number, playState:boolean})
 	const min = transTime(Math.floor(t/60));
 	const sec = transTime(t-Number(min)*60);
 	return(<>
-		<div className="relative size-[10rem] sm:size-[12rem] inline-block">
+		<div className="relative size-40 sm:size-48 inline-block">
 			<Circle s='100%' playState={playState} d="0.6s"/>
 			<Circle s='80%' playState={playState} d="0.3s"/>
 			<Circle s='60%' playState={playState} d="0s"/>

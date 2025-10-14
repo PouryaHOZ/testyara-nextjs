@@ -94,7 +94,7 @@ export default function ShabihSazSessionClient(){
 			<div className="flex items-center justify-evenly">
 				<button className='green-button w-44 mx-2 box-border' onClick={()=>{stateChanger('isBeforeSettingUp',1)}}>اصلاح</button>
 				<CircleAnim t={state.currentTime} playState={state.isStarted}/>
-				<p className='w-44 mx-2 text-center sm:text-xl border-t-4 border-emerald-200 bg-gradient-to-b from-emerald-100 to-30% to-transparent box-border'>{state.currentName}</p>
+				<p className='w-44 mx-2 text-center sm:text-xl border-t-4 border-emerald-200 bg-linear-to-b from-emerald-100 to-30% to-transparent box-border'>{state.currentName}</p>
 			</div>
 			<button className="block green-button mx-auto mt-6"
 				onClick={()=>{stateChanger('isStarted',!state.isStarted);}}>{!state.isStarted?"شروع":"توقف"}</button>

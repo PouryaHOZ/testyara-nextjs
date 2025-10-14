@@ -1,24 +1,48 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-iransans: var(--font-iransans);
+  --font-khodkar: var(--font-khodkar);
+  --font-bzibar: var(--font-bziba);
+  --font-morvarid: var(--font-morvarid);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
 .green-button{
-	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
+	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring-3 focus:ring-emerald-200;
 }
 .dashboard-button{
 	@apply  py-5 text-lg duration-300 sm:text-xl active:text-indigo-100 active:bg-indigo-500 hover:text-indigo-700;
 }
 
 .green-button{
-	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring focus:ring-emerald-200;
+	@apply  border-2 duration-300 border-solid border-emerald-400 rounded-2xl px-4 py-0.5 text-lg sm:text-xl bg-white active:bg-emerald-200 hover:bg-emerald-50 focus:ring-3 focus:ring-emerald-200;
 }
 .green-input{
-	@apply focus:ring duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-none w-fit text-center accent-emerald-500 border-2 border-solid rounded-md shadow-sm;
+	@apply focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-fit text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs;
 }
 .green-select{
-	@apply accent-emerald-200 duration-300 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring active:ring-emerald-200;
+	@apply accent-emerald-200 duration-300 border-2 border-emerald-400 rounded-xl bg-white px-3 text-lg sm:text-xl hover:bg-emerald-50 active:ring-3 active:ring-emerald-200;
 }
 .app-top{
-	@apply bg-gradient-to-b duration-300 from-indigo-200 to-transparent h-6;
+	@apply bg-linear-to-b duration-300 from-indigo-200 to-transparent h-6;
 }
 @keyframes circleAnimate{
   0%{background-color:#34d399;}

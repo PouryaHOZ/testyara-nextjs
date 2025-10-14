@@ -7,7 +7,7 @@ import Link from "next/link"
 export default function TarazToRankClient(){
     const [data, setData] = useState({field:0,taraz:0,region:1})
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-sm">تبدیل تراز به رتبه! برای کنکور 1405 و 1404!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تبدیل تراز به رتبه! برای کنکور 1405 و 1404!</h1>
         <Section>
             <div className="flex gap-2 items-center">
             <div className="flex flex-col">

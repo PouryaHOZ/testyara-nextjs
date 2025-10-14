@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import {Header, Footer} from '@/app/ui/main-header-footer'
-import Visibility from "./ui/visibility";
 import { GoogleAnalytics } from '@next/third-parties/google'
 import CanonicalUrl from "./ui/canonical-url";
 import YektanetScript from "./ui/yektanet";
@@ -61,18 +60,18 @@ export default function RootLayout({
     <html lang="en" dir="rtl">
       <head>
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
-        <GoogleAnalytics gaId="G-EMMT6HYH83"/>
+        {/*<GoogleAnalytics gaId="G-EMMT6HYH83"/>
         <CanonicalUrl/>
-        <YektanetScript/>
+        <YektanetScript/>*/}
       </head>
       <body
         className={`${iranSans.variable} font-iransans antialiased min-h-screen`}
       >
-		<Visibility><Header/></Visibility>
+		<Header/>
 	  <div className="relative min-h-screen">
         {children}
 	  </div>
-	  <Visibility><Footer/></Visibility>
+	  <Footer/>
       </body>
     </html>
   );

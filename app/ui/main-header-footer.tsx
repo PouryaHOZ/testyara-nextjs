@@ -28,6 +28,6 @@ export function Footer(){
 			<Image alt="" className='aspect-square w-12' width={48} height={48} src={LogoFavicon}/>
 		</div>
 		<p className='border-t-2 border-solid w-3/4 text-center p-2 border-gray-300'>&copy;{new Date().getFullYear()} تست یارا</p>
-		<p className="text-md text-slate-500 flex gap-1 items-center">طراحی و توسعه <span className="text-black">پوریا حبیب اله زاده</span><Image src={meOrg} width={48} height={48} alt='' className="size-12 rounded-full"/></p>
+		<p className="text-md text-slate-500 flex gap-1 items-center">طراحی و توسعه <Link target="_blank" rel="noopener" href="https://www.linkedin.com/in/pourya-hoz" className="text-black">پوریا حبیب اله زاده</Link><Image src={meOrg} width={48} height={48} alt='' className="size-12 rounded-full"/></p>
 	</footer>);
 }

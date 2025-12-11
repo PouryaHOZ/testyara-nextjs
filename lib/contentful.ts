@@ -1,9 +1,18 @@
 import { createClient, Entry, Asset, EntryFields, ChainModifiers, LocaleCode, EntrySkeletonType } from 'contentful';
 import { Document } from '@contentful/rich-text-types'; // Import Document for Rich Text
 
+const spaceId = process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID;
+const accessToken = process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN;
+
+if (!spaceId || !accessToken) {
+  throw new Error(
+    'Contentful environment variables not set. Please set NEXT_PUBLIC_CONTENTFUL_SPACE_ID and NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN'
+  );
+}
+
 const contentfulClient = createClient({
-  space: process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID!,
-  accessToken: process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN!,
+  space: spaceId,
+  accessToken: accessToken,
 });
 
 export interface IAssetFields {

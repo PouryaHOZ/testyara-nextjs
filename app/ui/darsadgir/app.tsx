@@ -7,25 +7,25 @@ import { Tutorial } from "@/app/ui/components/tutorial";
 const darsadgirTutorialSteps = [
   {
     text: "سلام به قهرمان‌های کنکور! من پویا هستم و اومدم تا بهتون یاد بدم چطور با ابزار درصدگیر تست یارا، درصدهاتون رو سریع و دقیق حساب کنید! آماده‌اید؟ بزن بریم!",
-    characterPose: 'encouraging',
+    characterPose: 'encouraging' as const,
   },
   {
     text: "اینجا می‌تونید روش درصدگیری مورد نظرتون رو انتخاب کنید. مثلاً: درست - نادرست - نزده! هر کدوم رو که دوست دارید انتخاب کنید.",
     highlightSelector: "select[title='مدل درصدگیری']",
-    characterPose: 'pointing-right',
+    characterPose: 'pointing-right' as const,
   },
   {
     text: "حالا وقتشه که تعداد سوالات درست، نادرست یا نزده رو بر اساس حالتی که انتخاب کردید، توی این کادرها وارد کنید. نگران نباشید، خیلی راحته!",
     highlightSelector: ".flex.flex-col.mx-auto.w-fit.mt-2",
-    characterPose: 'pointing-right',
+    characterPose: 'pointing-right' as const,
   },
   {
     text: "بوم! به محض اینکه اطلاعات رو وارد کنید، درصد شما مثل آب خوردن محاسبه و نمایش داده میشه! دیدید چقدر خفنه؟!",
-    characterPose: 'normal',
+    characterPose: 'default' as const,
   },
   {
     text: "آفرین به شما! حالا دیگه کاملاً آماده‌اید که از ابزار درصدگیر تست یارا استفاده کنید و درصدهای آزمون‌هاتون رو دقیق حساب کنید. موفق باشید در کنکور!",
-    characterPose: 'encouraging',
+    characterPose: 'encouraging' as const,
   },
 ];
 

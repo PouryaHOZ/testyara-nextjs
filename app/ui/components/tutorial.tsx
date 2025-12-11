@@ -7,15 +7,15 @@ import { InformationCircleIcon } from "@heroicons/react/24/outline"; // Only Inf
 interface TutorialStep {
   text: string;
   highlightSelector?: string;
-  characterPose?: 'default' | 'pointing-right' | 'pointing-left' | 'focusing' | 'encouraging';
-  action?: { type: 'input'; selector: string; value: string } | { type: 'click'; selector: string } | { type: 'callFunction'; name: string; value: unknown }; // Use unknown for value
+  characterPose?: 'default' | 'pointing-right' | 'pointing-left' | 'focusing' | 'encouraging' | 'happy';
+    action?: { type: 'input'; selector: string; value: string } | { type: 'click'; selector: string } | { type: 'callFunction'; _name: string; _value: string | boolean | number | (string | number)[] | { index: number; time: number }; };
 }
 
 interface TutorialProps {
   steps: TutorialStep[];
   onComplete: () => void;
   onSkip: () => void;
-  onAction?: (name: string, value: unknown) => void; // Use unknown for value
+  onAction?: (name: string, value: string | boolean | number | (string | number)[] | { index: number; time: number }) => void;
 }
 
 /*
@@ -129,7 +129,7 @@ export const Tutorial: React.FC<TutorialProps> = ({ steps, onComplete, onSkip, o
             }
           } else if (step.action.type === 'callFunction') {
             if (onAction) {
-              onAction(step.action.name, step.action.value);
+              onAction(step.action._name, step.action._value);
             }
           }
         }
@@ -252,7 +252,7 @@ export const Tutorial: React.FC<TutorialProps> = ({ steps, onComplete, onSkip, o
         return `${baseDir}point-right.webp`; // Use point-right.webp and flip it
       case 'focusing':
         return `${baseDir}thinking-pos.webp`;
-      case 'encouraging':
+      case 'happy':
         return `${baseDir}encourage.webp`;
       case 'default':
       default:
@@ -272,7 +272,7 @@ export const Tutorial: React.FC<TutorialProps> = ({ steps, onComplete, onSkip, o
   const isPointingLeft = steps[currentStep].characterPose === 'pointing-left';
 
   return (
-    <div className="fixed inset-0 z-[999999]"> {/* Main container for the whole tutorial, no background here */}
+    <div className="fixed inset-0 z-999999"> {/* Main container for the whole tutorial, no background here */}
       <style>{floatAnimation}</style>
       
       {highlightRect && (
@@ -373,7 +373,7 @@ export const Tutorial: React.FC<TutorialProps> = ({ steps, onComplete, onSkip, o
       >
         {/* Speech bubble pointer - a simple triangle */}
         <div
-          className="absolute w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[10px] border-b-white"
+          className="absolute w-0 h-0 border-l-10 border-l-transparent border-r-10 border-r-transparent border-b-10 border-b-white"
           style={{
             bottom: '100%',
             left: '50%',

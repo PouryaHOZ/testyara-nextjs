@@ -41,29 +41,31 @@ export const metadata: Metadata = {
         description: "با ابزار تخمین تراز و رتبه تست یارا، رتبه و تراز کنکور و نهایی 1405 و 1404 خود را دقیق و حرفه‌ای پیش‌بینی کنید. تحلیل نمرات یازدهم و دوازدهم با تاثیر قطعی معدل برای تجربی و ریاضی. همین حالا شروع کنید!",
         creator: "@TestYara",
     },
-    "script": {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "تخمین تراز و رتبه تست یارا",
-      "operatingSystem": "ANY",
-      "applicationCategory": "EducationalApplication",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "250"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "IRR"
-      },
-      "url": "https://testyara.ir/takhmin"
-    }
 }
 
 export default function Takhmin(){
     return(<>
         <div className="app-top"/>
         <TakhminClient/>
+    <script type="application/ld+json">
+        {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "تخمین تراز و رتبه تست یارا",
+            "operatingSystem": "ANY",
+            "applicationCategory": "EducationalApplication",
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "250"
+            },
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "IRR"
+            },
+            "url": "https://testyara.ir/takhmin"
+        })}
+    </script>
     </>)
 }

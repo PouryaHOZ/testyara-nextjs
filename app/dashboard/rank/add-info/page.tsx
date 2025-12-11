@@ -5,7 +5,7 @@ export const metadata:Metadata = {
 }
 export default async function AddInfo(){
 	return(<>
-		<div className="mt-10 mx-5 md:mx-20 rounded-2xl overflow-clip shadow-md">
+		<div className="mt-10 mx-auto px-4 w-full max-w-2xl rounded-2xl overflow-clip shadow-md md:px-0">
 			<Form/>
 		</div>
 	</>)

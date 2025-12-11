@@ -19,7 +19,7 @@ export function Header() {
 			<header className="z-50 bg-linear-to-r from-emerald-100 to-indigo-100 fixed w-screen top-0 shadow-md transition-all duration-300">
 				<div className="container mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
 					<Link href='/' className="flex items-center space-x-2">
-						<Image width={54} height={54} fetchPriority='high' loading='eager' src={LogoB} alt="لوگو" className="flex-shrink-0" />
+						<Image width={54} height={54} fetchPriority='high' loading='eager' src={LogoB} alt="لوگو" className="shrink-0" />
 					</Link>
 					<nav className='hidden md:flex items-center space-x-4 lg:space-x-6 text-gray-700 font-medium'>
 						<DropdownBttn child={dropdownList.A} title='ابزارها' />

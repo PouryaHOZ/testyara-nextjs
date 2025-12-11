@@ -65,18 +65,18 @@ export default function TakhminClient(){
         })
     }
     
-    return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-500 w-fit mx-auto pb-4 shadow-sm">تخمین رتبه و تراز تست یارا: آینده تحصیلی خود را پیش‌بینی کنید!</h1>
-        <p className="text-center text-lg text-gray-700 max-w-2xl mx-auto mt-4 leading-relaxed">
+    return(<div className="py-12 flex bg-slate-50 flex-col items-center gap-5 min-h-screen px-4">
+        <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-500 w-full mx-auto pb-4 shadow-sm text-gray-900 text-balance">تخمین رتبه و تراز تست یارا: آینده تحصیلی خود را پیش‌بینی کنید!</h1>
+        <p className="text-center text-lg text-gray-700 max-w-2xl mx-auto mt-4 leading-relaxed px-4 text-balance">
             ابزار تخمین رتبه و تراز تست یارا به شما کمک می‌کند تا با وارد کردن نمرات امتحانات نهایی و درصدهای کنکور،
             تصویری دقیق از وضعیت تحصیلی و رتبه احتمالی خود در کنکور سراسری و نهایی به دست آورید.
             با تحلیل جامع نتایج، نقاط قوت و ضعف خود را بشناسید و برای آینده تحصیلی خود بهتر برنامه‌ریزی کنید.
         </p>
-        <div className="flex flex-col items-center gap-2 mt-4">
-            <label className="font-bold text-xl text-gray-800">
+        <div className="flex flex-col items-center gap-2 mt-4 w-full max-w-xs">
+            <label className="font-bold text-xl text-gray-800 text-balance">
                 گروه آزمایشی:
                 <select
-                className="green-select p-2 rounded-lg border-2 border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300 transition duration-300"
+                className="green-select p-2 rounded-lg border-2 border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300 transition duration-300 w-full"
         onChange={(e)=>{
             changeExamGroup(e)
         }}>
@@ -87,14 +87,14 @@ export default function TakhminClient(){
             </label>
         </div>
 
-        <div className="flex flex-col gap-5 mx-4 lg:mx-32">
+        <div className="flex flex-col gap-5 mx-auto w-full max-w-4xl px-4">
             
 
             {/*                             Final Exams Score Calculation Section                               */}
 
             <Section>
-            <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
-            <p className="text-center text-gray-600 mb-4">
+            <h2 className="border-b-4 text-2xl w-full text-center mx-auto my-5 font-bold border-indigo-400 text-balance">نمرات امتحانات نهایی</h2>
+            <p className="text-center text-gray-600 mb-4 text-balance">
                 لطفاً نمرات نهایی دروس خود را با دقت وارد کنید تا تراز و تاثیر آن در رتبه کل محاسبه شود.
                 می‌توانید نمرات سال یازدهم و دوازدهم را به صورت مجزا وارد کنید.
             </p>
@@ -103,37 +103,23 @@ export default function TakhminClient(){
                 <option value={0}>درس به درس</option>
                 <option value={1}>معدل سال به سال</option>
             </select></label>*/}
-            <div className="flex justify-evenly lg:justify-center gap-2 md:gap-8 flex-wrap">{ (0===0)?(lessons[field].map((e,i)=>{
+            <div className="flex justify-evenly lg:justify-center gap-x-2 gap-y-4 flex-wrap">{lessons[field].map((e,i)=>{
                 if(i<finalsLessonsAmount[0][field] &&e.coefficient != 0){
-                return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
-                    <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
-                    <p className="font-bold text-gray-500 text-xl">تراز: {Math.round(finalsTaraz[i].taraz/100)*100}</p>
+                return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2 w-full max-w-[150px] sm:w-1/2 md:w-1/3 lg:w-1/5 xl:w-1/6" key={"table-endivy-"+i}>
+                    <h1 className="font-bold text-2xl border-b-4 pb-2 text-balance">{e.title}</h1>
+                    <p className="font-bold text-gray-500 text-xl text-balance">تراز: {Math.round(finalsTaraz[i].taraz/100)*100}</p>
                         <input
-                        className="focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs"
+                        className="focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-full text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs"
                         placeholder="نمره درس"
                         onChange={(e)=>{
                             finalsScoreInput(e,i)
                         }}/>
-                        <p className="text-red-600 text-sm">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[field][i].coefficient/100)}</p>
+                        <p className="text-red-600 text-sm text-balance">تاثیر در تراز کل: {Math.floor(finalsTaraz[i].taraz*lessons[field][i].coefficient/100)}</p>
                 </div>)}
-                }))
-                :
-                (
-                    <div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-0"}>
-                        <h1 className="font-bold text-2xl border-b-4 pb-2">معدل دوازدهم</h1>
-                        <p className="font-bold text-gray-500 text-xl">تراز: {finalsAverage.twelfth.taraz}</p>
-                            <input
-                            className="focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs"
-                            placeholder="نمره درس"
-                            onChange={(e)=>{
-                                console.log(e)
-                                new Array(finalsLessonsAmount[1][field]).fill(null).map((_,i)=>{finalsScoreInput(e,i)})
-                            }}/>
-                    </div>
-                )}
+                })}
             </div>
-            <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
-            <div className="flex flex-wrap w-full gap-2">
+            <div className="flex gap-2 mx-auto justify-evenly flex-wrap w-full max-w-2xl">
+            <div className="flex flex-wrap w-full gap-2 justify-center">
                 <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
                 <ScoreBox title="تراز یازدهم" scoreType="تراز" score={finalsAverage.eleventh.taraz} footerText={`معدل کتبی: ${finalsAverage.eleventh.score}`}/>
             </div>
@@ -145,17 +131,17 @@ export default function TakhminClient(){
             <div id="pos-article-display-card-110535"/>
 
             <Section>
-                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تخمین تراز کنکور</h2>
-                <p className="text-center text-gray-600 mb-4">
+                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-full mx-auto pb-2 shadow-xs text-balance">تخمین تراز کنکور</h2>
+                <p className="text-center text-gray-600 mb-4 text-balance">
                     درصدهای کسب شده در دروس کنکور را وارد کنید تا تراز کنکور و تاثیر آن در رتبه نهایی شما محاسبه گردد.
                 </p>
                 <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
                 {
                     konkourSubjects[field].map((e,i)=>{
-                        return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2" key={"table-endivy-"+i}>
-                            <h1 className="font-bold text-2xl border-b-4 pb-2">{e.title}</h1>
+                        return (<div className="flex flex-col items-center font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2 w-full max-w-[150px] sm:w-1/2 md:w-1/3 lg:w-1/5 xl:w-1/6" key={"table-endivy-"+i}>
+                            <h1 className="font-bold text-2xl border-b-4 pb-2 text-balance">{e.title}</h1>
                             <input
-                            className="focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-28 text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs"
+                            className="focus:ring-3 duration-300  focus:ring-emerald-200  focus:border-emerald-500 focus:outline-hidden w-full text-center accent-emerald-500 border-2 border-solid rounded-md shadow-xs"
                             placeholder="درصد"
                             onChange={(e)=>{
                                 const newKonkourTarazList = konkourTarazList[field]
@@ -175,7 +161,7 @@ export default function TakhminClient(){
                     })
                 }
                 </div>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex gap-2 mx-auto justify-evenly flex-wrap w-full max-w-2xl">
                     <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
                 </div>
             </Section>
@@ -183,33 +169,33 @@ export default function TakhminClient(){
             {/*                                                 RESULTS                                                                            */}
 
             <Section>
-                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">نتیجه نهایی!</h2>
-                <p className="text-center text-gray-600 mb-4">
+                <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-full mx-auto pb-2 shadow-xs text-balance">نتیجه نهایی!</h2>
+                <p className="text-center text-gray-600 mb-4 text-balance">
                     در این بخش، نتایج نهایی شامل ترازهای دوازدهم، یازدهم، نهایی، کنکور و تراز کل به همراه رتبه احتمالی شما
                     در مناطق و سهمیه‌های مختلف نمایش داده می‌شود. این اطلاعات به شما کمک می‌کند تا موقعیت خود را به طور کامل
                     سنجیده و تصمیمات بهتری برای آینده بگیرید.
                 </p>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
                     <ScoreBox title="تراز یازدهم" scoreType="تراز" score={finalsAverage.eleventh.taraz} footerText={`معدل کتبی: ${finalsAverage.eleventh.score}`}/>
                 </div>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <ScoreBox title="تراز نهایی" scoreType="تراز" score={finalsAverage.average.taraz} footerText={`معدل کتبی: ${finalsAverage.average.score}`}/>
                     <ScoreBox title="تراز کنکور" scoreType="تراز" score={konkourTaraz} footerText={`میانگین درصد: ${konkourAverage}`}/>
                 </div>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <ScoreBox title="تراز کل" scoreType="تراز" score={konkourTaraz*0.4+finalsAverage.average.taraz*0.6}/>
                 </div>
                 
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <RankBox title="رتبه در کشور" score={konkourTaraz} field={field} type={0}/>
                 </div>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <RankBox title="رتبه در منطقه 1" score={konkourTaraz} field={field} type={1}/>
                     <RankBox title="رتبه در منطقه 2" score={konkourTaraz} field={field} type={2}/>
                     <RankBox title="رتبه در منطقه 3" score={konkourTaraz} field={field} type={3}/>
                 </div>
-                <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
+                <div className="flex flex-wrap gap-4 justify-evenly">
                     <RankBox title="رتبه در سهمیه 5%" score={konkourTaraz} field={field} type={4}/>
                     <RankBox title="رتبه در سهمیه 25%" score={konkourTaraz} field={field} type={5}/>
                 </div>
@@ -224,5 +210,5 @@ interface SectionProps {
 }
 
 function Section({children}: SectionProps){
-    return(<div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">{children}</div>)
+    return(<div className="rounded-2xl mx-auto px-4 w-full max-w-4xl gap-5 flex flex-col py-5 border-2 bg-white shadow-lg md:px-6">{children}</div>)
 }

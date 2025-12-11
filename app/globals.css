@@ -16,6 +16,9 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  body {
+    @apply min-h-screen bg-slate-100;
+  }
   *,
   ::after,
   ::before,

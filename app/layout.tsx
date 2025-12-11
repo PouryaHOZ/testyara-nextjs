@@ -5,7 +5,7 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import CanonicalUrl from "./ui/canonical-url";
 import YektanetScript from "./ui/yektanet";
-import { WebVitalsMetric } from 'next/app';
+import { NextWebVitalsMetric } from 'next/app';
 
 
 //Fonts
@@ -86,6 +86,6 @@ export default function RootLayout({
   );
 }
 
-export function reportWebVitals(metric: WebVitalsMetric) {
+export function reportWebVitals(metric: NextWebVitalsMetric) {
   console.log(metric);
 }

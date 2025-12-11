@@ -66,16 +66,26 @@ export default function TakhminClient(){
     }
     
     return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تخمین رتبه و تراز کنکور و نهایی 1405 و 1404 | تاثیر قطعی یازدهم!</h1>
-        <label>گروه آزمایشی: <select
-        className="green-select"
+        <h1 className="border-b-4 font-bold text-3xl text-center border-emerald-500 w-fit mx-auto pb-4 shadow-sm">تخمین رتبه و تراز تست یارا: آینده تحصیلی خود را پیش‌بینی کنید!</h1>
+        <p className="text-center text-lg text-gray-700 max-w-2xl mx-auto mt-4 leading-relaxed">
+            ابزار تخمین رتبه و تراز تست یارا به شما کمک می‌کند تا با وارد کردن نمرات امتحانات نهایی و درصدهای کنکور،
+            تصویری دقیق از وضعیت تحصیلی و رتبه احتمالی خود در کنکور سراسری و نهایی به دست آورید.
+            با تحلیل جامع نتایج، نقاط قوت و ضعف خود را بشناسید و برای آینده تحصیلی خود بهتر برنامه‌ریزی کنید.
+        </p>
+        <div className="flex flex-col items-center gap-2 mt-4">
+            <label className="font-bold text-xl text-gray-800">
+                گروه آزمایشی:
+                <select
+                className="green-select p-2 rounded-lg border-2 border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300 transition duration-300"
         onChange={(e)=>{
             changeExamGroup(e)
         }}>
             <option value={0}>تجربی</option>
             <option value={1}>ریاضی</option>
             {/*<option value={2}>انسانی</option>*/}
-        </select></label>
+                </select>
+            </label>
+        </div>
 
         <div className="flex flex-col gap-5 mx-4 lg:mx-32">
             
@@ -84,6 +94,10 @@ export default function TakhminClient(){
 
             <Section>
             <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
+            <p className="text-center text-gray-600 mb-4">
+                لطفاً نمرات نهایی دروس خود را با دقت وارد کنید تا تراز و تاثیر آن در رتبه کل محاسبه شود.
+                می‌توانید نمرات سال یازدهم و دوازدهم را به صورت مجزا وارد کنید.
+            </p>
             {/*<label className="font-bold text-center">میخوای معدل وارد کنی یا نمره درس به درس؟
                 <select onChange={(e)=>{setFinalsScoreInputType(Number(e.target.value))}} className="green-select mt-2">
                 <option value={0}>درس به درس</option>
@@ -132,6 +146,9 @@ export default function TakhminClient(){
 
             <Section>
                 <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تخمین تراز کنکور</h2>
+                <p className="text-center text-gray-600 mb-4">
+                    درصدهای کسب شده در دروس کنکور را وارد کنید تا تراز کنکور و تاثیر آن در رتبه نهایی شما محاسبه گردد.
+                </p>
                 <div className="flex gap-6 sm:gap-2 justify-evenly flex-wrap">
                 {
                     konkourSubjects[field].map((e,i)=>{
@@ -167,6 +184,11 @@ export default function TakhminClient(){
 
             <Section>
                 <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">نتیجه نهایی!</h2>
+                <p className="text-center text-gray-600 mb-4">
+                    در این بخش، نتایج نهایی شامل ترازهای دوازدهم، یازدهم، نهایی، کنکور و تراز کل به همراه رتبه احتمالی شما
+                    در مناطق و سهمیه‌های مختلف نمایش داده می‌شود. این اطلاعات به شما کمک می‌کند تا موقعیت خود را به طور کامل
+                    سنجیده و تصمیمات بهتری برای آینده بگیرید.
+                </p>
                 <div className="flex gap-2 mx-4 justify-evenly flex-wrap">
                     <ScoreBox title="تراز دوازدهم" scoreType="تراز" score={finalsAverage.twelfth.taraz} footerText={`معدل کتبی: ${finalsAverage.twelfth.score}`}/>
                     <ScoreBox title="تراز یازدهم" scoreType="تراز" score={finalsAverage.eleventh.taraz} footerText={`معدل کتبی: ${finalsAverage.eleventh.score}`}/>
@@ -197,6 +219,10 @@ export default function TakhminClient(){
         </div>)
 }
 
-function Section({children}:{children:React.ReactNode}){
+interface SectionProps {
+    children: React.ReactNode;
+}
+
+function Section({children}: SectionProps){
     return(<div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">{children}</div>)
 }

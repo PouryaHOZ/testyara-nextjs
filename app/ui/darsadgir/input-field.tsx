@@ -1,3 +1,3 @@
 export default function InputField({onChange, value, placeholder}:{placeholder:string, value:number | undefined, onChange:(e: React.ChangeEvent<HTMLInputElement>)=>void}){
-	return <input value={value} className="green-input my-2 text-center px-2 text-2xl" type="text" onChange={onChange} placeholder={placeholder}/>
+	return <input value={value} className="w-44 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right shadow-sm text-2xl my-2 text-center" type="number" onChange={onChange} placeholder={placeholder}/>
 }

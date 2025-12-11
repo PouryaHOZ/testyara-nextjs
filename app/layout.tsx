@@ -5,6 +5,7 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import CanonicalUrl from "./ui/canonical-url";
 import YektanetScript from "./ui/yektanet";
+import { WebVitalsMetric } from 'next/app';
 
 
 //Fonts
@@ -55,17 +56,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  
   return (
     <html lang="en" dir="rtl">
       <head>
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/site/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/site/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/site/favicon-16x16.png" />
+        <link rel="icon" type="image/x-icon" href="/icons/site/favicon.ico" />
+        <link rel="mask-icon" href="/icons/site/safari-pinned-tab.svg" color="#5bbad5" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="theme-color" content="#ffffff" />
         <meta name="apple-mobile-web-app-title" content="تست یارا" />
         <GoogleAnalytics gaId="G-EMMT6HYH83"/>
         <CanonicalUrl/>
         <YektanetScript/>
       </head>
       <body
-        className={`${iranSans.variable} font-iransans antialiased min-h-screen`}
+        className={`${iranSans.variable} font-iransans antialiased min-h-screen overflow-x-hidden`}
+        suppressHydrationWarning={true}
       >
 		<Header/>
 	  <div className="relative min-h-screen">
@@ -75,4 +84,8 @@ export default function RootLayout({
       </body>
     </html>
   );
+}
+
+export function reportWebVitals(metric: WebVitalsMetric) {
+  console.log(metric);
 }

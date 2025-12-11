@@ -23,9 +23,14 @@ export const metadata:Metadata = {
 export default function Darsadgir(){
 	
 	return(<>
-		<div className="flex flex-col bg-slate-100 items-center gap-20 justify-center h-screen">
-			<h1 className="mx-auto w-fit font-bold text-2xl border-b-4 pb-2 text-center border-emerald-500">محاسبه و درصد گیری پیشرفته<br/> با تست یارا!</h1>
-			<div className="border-2 h-fit bg-white w-fit rounded-2xl shadow-lg px-4 py-2 mx-auto">
+		<div className="py-12 flex bg-slate-50 flex-col items-center gap-5 min-h-screen">
+			<h1 className="border-b-4 font-extrabold text-4xl text-center border-emerald-500 w-fit mx-auto pb-4 mb-10 shadow-sm text-gray-900">محاسبه و درصد گیری پیشرفته<br/> با تست یارا!</h1>
+			<p className="text-center text-lg text-gray-700 max-w-2xl mx-auto mt-4 leading-relaxed px-4">
+				با ابزار درصدگیر تست یارا، می‌توانید به سادگی و با چهار روش مختلف، درصد تست‌های خود را محاسبه کنید.
+				این ابزار با پشتیبانی از محاسبه درصد با و بدون نمره منفی، به شما کمک می‌کند تا عملکرد خود را در آزمون‌ها و تست‌زنی حرفه‌ای بهبود بخشید.
+				مناسب برای دانش‌آموزان کنکوری و هر کسی که به دنبال ارزیابی دقیق نتایج خود است!
+			</p>
+			<div className="rounded-2xl mx-2 px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg mt-8">
 				<DarsadgirClient/>
 			</div>
 		</div>

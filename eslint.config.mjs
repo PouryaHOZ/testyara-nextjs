@@ -10,6 +10,8 @@ const compat = new FlatCompat({
     recommendedConfig: js.configs.recommended,
     allConfig: js.configs.all
 });
-export default [{
+const eslintConfig = [{
     ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]
 }, ...compat.extends("next/core-web-vitals", "next/typescript")];
+
+export default eslintConfig;

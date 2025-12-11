@@ -2,8 +2,60 @@
 import { darsadgirStateType } from '@/app/lib/definitions';
 import InputField from '@/app/ui/darsadgir/input-field';
 import { useCallback, useEffect, useState } from 'react';
+import { Tutorial } from "@/app/ui/components/tutorial";
+
+const darsadgirTutorialSteps = [
+  {
+    text: "سلام به قهرمان‌های کنکور! من پویا هستم و اومدم تا بهتون یاد بدم چطور با ابزار درصدگیر تست یارا، درصدهاتون رو سریع و دقیق حساب کنید! آماده‌اید؟ بزن بریم!",
+    characterPose: 'encouraging',
+  },
+  {
+    text: "اینجا می‌تونید روش درصدگیری مورد نظرتون رو انتخاب کنید. مثلاً: درست - نادرست - نزده! هر کدوم رو که دوست دارید انتخاب کنید.",
+    highlightSelector: "select[title='مدل درصدگیری']",
+    characterPose: 'pointing-right',
+  },
+  {
+    text: "حالا وقتشه که تعداد سوالات درست، نادرست یا نزده رو بر اساس حالتی که انتخاب کردید، توی این کادرها وارد کنید. نگران نباشید، خیلی راحته!",
+    highlightSelector: ".flex.flex-col.mx-auto.w-fit.mt-2",
+    characterPose: 'pointing-right',
+  },
+  {
+    text: "بوم! به محض اینکه اطلاعات رو وارد کنید، درصد شما مثل آب خوردن محاسبه و نمایش داده میشه! دیدید چقدر خفنه؟!",
+    characterPose: 'normal',
+  },
+  {
+    text: "آفرین به شما! حالا دیگه کاملاً آماده‌اید که از ابزار درصدگیر تست یارا استفاده کنید و درصدهای آزمون‌هاتون رو دقیق حساب کنید. موفق باشید در کنکور!",
+    characterPose: 'encouraging',
+  },
+];
+
 export default function DarsadgirClient(){
     const [state,changeState] = useState<darsadgirStateType>({mode:1,inputs:[undefined,undefined,undefined],resultA:'100%',resultB:'100%',resultC:'100%'});
+	const [showTutorial, setShowTutorial] = useState(false); // Default to false, will be set by useEffect
+
+	useEffect(() => {
+		if (typeof window !== 'undefined') {
+			const tutorialSeen = localStorage.getItem('darsadgirTutorialSeen');
+			if (!tutorialSeen) {
+				setShowTutorial(true);
+			}
+		}
+	}, []);
+
+	const handleTutorialComplete = useCallback(() => {
+		setShowTutorial(false);
+		if (typeof window !== 'undefined') {
+			localStorage.setItem('darsadgirTutorialSeen', 'true');
+		}
+	}, []);
+
+	const handleTutorialSkip = useCallback(() => {
+		setShowTutorial(false);
+		if (typeof window !== 'undefined') {
+			localStorage.setItem('darsadgirTutorialSeen', 'true');
+		}
+	}, []);
+
 	const stateChanger = (property: string | number, value: string) => {
 		changeState(prevState => ({ ...prevState, [property]: value }));
 	};
@@ -58,9 +110,21 @@ export default function DarsadgirClient(){
 		calc()
 	},[state.mode, state.inputs, calc]);
     return(<>
+    {showTutorial && (
+        <Tutorial
+          steps={darsadgirTutorialSteps}
+			onComplete={handleTutorialComplete}
+			onSkip={handleTutorialSkip}
+        />
+      )}
 		
-        <div className="h-fit flex flex-col items-center">
-            <select title="مدل درصدگیری" className="green-select shadow-md text-2xl mt-4"
+        <div className="h-fit flex flex-col items-center gap-5 w-full">
+            <h2 className="border-b-4 font-bold text-3xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs mb-6">درصدگیر</h2>
+            <p className="text-center text-gray-600 mb-6 max-w-xl px-4">
+                اینجا می‌تونید روش درصدگیری مورد نظرتون رو انتخاب کنید و با وارد کردن تعداد سوالات درست، نادرست یا نزده،
+                درصد خودتون رو به سرعت و دقت محاسبه کنید.
+            </p>
+            <select title="مدل درصدگیری" className="green-select p-3 rounded-lg border-2 border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300 transition duration-300 shadow-md text-xl sm:text-2xl mt-4 max-w-xs"
 					value={state.mode}
 					onChange={(e)=>{stateChanger('mode',e.target.value);}}>
 				<option value='1'>درست - نادرست - نزده</option>
@@ -68,7 +132,7 @@ export default function DarsadgirClient(){
 				<option value='3' >کل - درست - نزده</option>
 				<option value='4' >کل - نادرست - نزده</option>
 			</select>
-			<div className="flex flex-col mx-auto w-fit mt-2">
+			<div className="flex flex-col mx-auto w-fit mt-6 gap-4">
 				<InputField placeholder={state.mode==1?"درست":"کل"}
 							value={state.inputs[0] || undefined}
 							onChange={(e: React.ChangeEvent<HTMLInputElement> )=>{arrStateChanger(0,e.target.value);}}/>
@@ -80,7 +144,7 @@ export default function DarsadgirClient(){
 							onChange={(e: React.ChangeEvent<HTMLInputElement>)=>{arrStateChanger(2,e.target.value);}}/>
 			</div>
 		</div>
-		<p className="mx-auto w-fit text-2xl font-bold text-emerald-900">{state.resultA}</p>
-		<p className="mx-auto w-fit font-bold text-emerald-700">{`بازده: ${state.resultB} | پاسخدهی: ${state.resultC}`}</p>
+		<p className="mx-auto w-fit text-4xl font-extrabold text-emerald-800 mt-8 mb-2">{state.resultA}</p>
+		<p className="mx-auto w-fit text-xl font-bold text-emerald-600">{`بازده: ${state.resultB} | پاسخدهی: ${state.resultC}`}</p>
     </>)
 }

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function ZoomIn({children}:{children: React.ReactNode}){
     const sectionRef = useRef(null);
     useEffect(() => {
-        gsap.fromTo(
+        const tl = gsap.fromTo(
           sectionRef.current,
           { opacity: 0 },
           {
@@ -20,11 +20,11 @@ export function ZoomIn({children}:{children: React.ReactNode}){
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top 90%', // When 80% of viewport enters
-              end: 'bottom 20%', // When 20% of viewport leaves
               toggleActions: 'play none none none', // Play animation on enter
             },
           }
         );
+        return () => tl.scrollTrigger?.kill();
       }, []);
     return(<div ref={sectionRef}>{children}</div>)
 }
@@ -32,7 +32,7 @@ export function ZoomIn({children}:{children: React.ReactNode}){
 export function FadeIn({children}:{children: React.ReactNode}){
     const sectionRef = useRef(null);
     useEffect(() => {
-        gsap.fromTo(
+        const tl = gsap.fromTo(
           sectionRef.current,
           { opacity: 0, y: 100 },
           {
@@ -42,11 +42,11 @@ export function FadeIn({children}:{children: React.ReactNode}){
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top 90%', // When 80% of viewport enters
-              end: 'bottom 20%', // When 20% of viewport leaves
               toggleActions: 'play none none none', // Play animation on enter
             },
           }
         );
+        return () => tl.scrollTrigger?.kill();
       }, []);
     return(<div ref={sectionRef}>{children}</div>)
 }

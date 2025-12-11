@@ -5,14 +5,14 @@ export const dropdownList: {[key: string]: dropdownItem[]} ={
         title:"مصحح",
         href:'/mosaheh',
     },{
+        title:"شبیه ساز جلسه",
+        href:'/shabih-saz-jalaseh'
+    },{
         title:"تخمین تراز",
         href:'/takhmin',
     },{
         title:"درصدگیر",
         href:'/darsadgir',
-    },{
-        title:"شبیه ساز جلسه",
-        href:'/shabih-saz-jalaseh'
     }]
 };
 

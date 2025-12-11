@@ -29,8 +29,8 @@ export function DropdownBttn(
 	<div ref={divRef}
         onMouseOver={()=>{setIsDown(true)}}
         onMouseLeave={()=>{setIsDown(false)}}
-        style={{top:isDown?'3.5rem':divRef.current?(-1*divRef.current.clientHeight+'rem'):'-60rem', left:(bttnRef.current && divRef.current? bttnRef.current.offsetLeft+bttnRef.current.clientWidth-divRef.current.clientWidth:'')}}
-        className='block w-fit gap-2 bg-sky-50 max-h-64 hover:top-14 absolute border-solid border-2 duration-1000 to-20% p-2'>
+        style={{top:isDown?'4rem':divRef.current?(-1*divRef.current.clientHeight+'rem'):'-60rem', left:(bttnRef.current && divRef.current? bttnRef.current.offsetLeft+bttnRef.current.clientWidth-divRef.current.clientWidth:'')}}
+        className='block w-fit gap-2 bg-sky-50 max-h-64 hover:top-14 absolute border-solid border-2 duration-1000 to-20% p-2 z-30'>
             {child && child.map((e, i) => {
                         
                     return <Link key={i} className='link duration-200 hover:text-emerald-500 block my-1' href={e.href?e.href:''}>

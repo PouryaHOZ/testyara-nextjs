@@ -5,6 +5,7 @@ import {Header, Footer} from '@/app/ui/main-header-footer'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import CanonicalUrl from "./ui/canonical-url";
 import YektanetScript from "./ui/yektanet";
+import TeachingAdPopup from "./ui/hosseini-ad-popup";
 
 
 //Fonts
@@ -70,6 +71,7 @@ export default function RootLayout({
 		<Header/>
 	  <div className="relative min-h-screen">
         {children}
+        <TeachingAdPopup/>
 	  </div>
 	  <Footer/>
       </body>

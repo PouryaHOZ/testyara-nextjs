@@ -2,6 +2,13 @@
 
 import { useState, useEffect } from 'react';
 
+// تایپ گلوبال برای gtag
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
 export default function TeachingAdPopupCornerSmart() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -11,8 +18,8 @@ export default function TeachingAdPopupCornerSmart() {
   }, []);
 
   const handleClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'drhosseini-ad-click', {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'drhosseini-ad-click', {
         event_category: 'ad',
         event_label: 'Teaching Ad Popup',
       });
@@ -50,7 +57,9 @@ export default function TeachingAdPopupCornerSmart() {
         <div className="flex-1 min-w-0">
           {/* Headline */}
           <h3 className="leading-tight mb-1">
-            <span className="block text-sm text-slate-500">فیزیک و شیمیت <span className="text-rose-600 font-semibold">ضعیفه؟</span></span>
+            <span className="block text-sm text-slate-500">
+              فیزیک و شیمیت <span className="text-rose-600 font-semibold">ضعیفه؟</span>
+            </span>
           </h3>
 
           {/* Supporting text with highlighted keywords */}
@@ -70,7 +79,7 @@ export default function TeachingAdPopupCornerSmart() {
             >
               <span className="leading-none">
                 <span className="block text-[12px] text-slate-100">اگر ساکن قم هستی،</span>
-                <span className="block text-sm md:text-base">کلیک کن — آشنا بشیم!</span>
+                <span className="block text-sm md:text-base">کلیک کن — جلسه اول رایگان!</span>
               </span>
             </a>
 
@@ -80,7 +89,7 @@ export default function TeachingAdPopupCornerSmart() {
               aria-label="بستن تبلیغ"
               title="بستن"
             >
-              ×
+              بستن
             </button>
           </div>
         </div>

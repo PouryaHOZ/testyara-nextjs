@@ -2,9 +2,10 @@
 import { ChangeEvent, useState } from "react";
 import * as persianTools from "@persian-tools/persian-tools";
 import { tarazList, konkourTarazList, lessons,konkourSubjects } from "@/app/lib/data-placeholders";
-import {ScoreBox, RankBox} from "./score-calc-box";
+import { ScoreBox, RankBox } from "./score-calc-box";
+import HosseiniAdBanner from "../hosseini-ad-banner";
 
-export default function TakhminClient(){
+export default function TakhminClient() {
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(()=>({taraz:0, score:0})))
     const [konkourScores, setKonkourScores] = useState (Array(5).fill(null).map(()=>({score:0})))
     const [konkourAverage, setKonkourAverage] = useState(0)
@@ -127,6 +128,8 @@ export default function TakhminClient(){
             </div>
             </Section>
 
+            <HosseiniAdBanner variant="online" />
+
             {/*                                     National Exam Score Calculation Center                              */}
             <div id="pos-article-display-card-110535"/>
 
@@ -163,6 +166,8 @@ export default function TakhminClient(){
                 </div>
             </Section>
 
+            <HosseiniAdBanner variant="qom" />
+
             {/*                                                 RESULTS                                                                            */}
 
             <Section>
@@ -192,6 +197,8 @@ export default function TakhminClient(){
                     <RankBox title="رتبه در سهمیه 25%" score={konkourTaraz} field={field} type={5}/>
                 </div>
             </Section>
+
+            <HosseiniAdBanner variant="national" />
         </div>
         <div id="pos-article-display-110501"/>
         </div>)

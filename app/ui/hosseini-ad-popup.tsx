@@ -1,128 +1,187 @@
 'use client'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-// تایپ گلوبال برای gtag
+// Global type for gtag
 declare global {
   interface Window {
     gtag?: (...args: any[]) => void;
   }
 }
 
-export default function TeachingAdPopupCornerSmart() {
+type PopupVariant = 'qom' | 'online';
+
+export default function HosseiniAdPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const [variant, setVariant] = useState<PopupVariant>('qom');
+  const [countdown, setCountdown] = useState(59);
+  const hasShownRef = useRef(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsOpen(true), 1000);
-    return () => clearTimeout(timer);
+    // Detect city and set variant
+    const detectCity = async () => {
+      try {
+        const response = await fetch('http://ip-api.com/json/');
+        const data = await response.json();
+        
+        // Check for Qom (ip-api returns English names)
+        if (data && (data.city === 'Qom' || data.regionName === 'Qom')) {
+          setVariant('qom');
+        } else {
+          setVariant('online');
+        }
+      } catch (error) {
+        console.error('Error detecting city:', error);
+        // Fallback to random if API fails
+        setVariant(Math.random() > 0.5 ? 'qom' : 'online');
+      }
+    };
+
+    detectCity();
+
+    // Show after 5 seconds automatically if not triggered by exit intent
+    const autoShowTimer = setTimeout(() => {
+      if (!hasShownRef.current) {
+        setIsOpen(true);
+        hasShownRef.current = true;
+      }
+    }, 5000);
+
+    // Exit intent logic
+    const handleMouseOut = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !hasShownRef.current) {
+        setIsOpen(true);
+        hasShownRef.current = true;
+      }
+    };
+
+    document.addEventListener('mouseleave', handleMouseOut);
+
+    // Countdown timer for urgency
+    const countdownInterval = setInterval(() => {
+      setCountdown((prev) => (prev > 0 ? prev - 1 : 59));
+    }, 1000);
+
+    return () => {
+      clearTimeout(autoShowTimer);
+      document.removeEventListener('mouseleave', handleMouseOut);
+      clearInterval(countdownInterval);
+    };
   }, []);
 
   const handleClick = () => {
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'drhosseini-ad-click', {
         event_category: 'ad',
-        event_label: 'Teaching Ad Popup',
+        event_label: variant === 'qom' ? 'Qom Physics Ad' : 'Online Consultation Ad',
       });
     }
   };
 
   if (!isOpen) return null;
 
+  const config = {
+    qom: {
+      headline: 'غول فیزیک و شیمی رو در قم کیش‌ومات کن! ⚗️⚡️',
+      body: 'یادگیری مفهومی و تستی با متد دکتر حسینی (دبیر رسمی آموزش و پرورش). از نمره ۲۰ نهایی تا درصدهای بالای کنکور، راه میان‌بر همین‌جاست.',
+      hook: 'فقط برای ۵ نفر اول: جلسه اول رفع اشکال رایگان!',
+      cta: 'می‌خوام رزرو کنم!',
+      link: 'https://moshaverhosseini.ir/qom/teaching',
+      theme: 'from-amber-500 to-orange-600',
+      bgLight: 'bg-amber-50',
+      iconBg: 'bg-amber-100',
+      textColor: 'text-amber-900',
+      buttonBg: 'bg-amber-600 hover:bg-amber-700',
+    },
+    online: {
+      headline: 'رتبه برتر شدن، از اون چیزی که فکر می‌کنی بهت نزدیک‌تره! 🎓✨',
+      body: 'فاصله مکانی رو حذف کن. زیر نظر رتبه برتر پزشکی، برنامه شخصی‌سازی شده خودت رو داشته باش و هر روز چک شو.',
+      hook: 'همین حالا: رزرو وقت مشاوره تلفنی (کاملاً رایگان)',
+      cta: 'شروع مسیر موفقیت',
+      link: 'https://moshaverhosseini.ir/online',
+      theme: 'from-indigo-600 to-purple-700',
+      bgLight: 'bg-indigo-50',
+      iconBg: 'bg-indigo-100',
+      textColor: 'text-indigo-900',
+      buttonBg: 'bg-indigo-600 hover:bg-indigo-700',
+    }
+  };
+
+  const current = config[variant];
+
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      <div
+    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9999] w-[calc(100%-2rem)] max-w-[380px] animate-in fade-in slide-in-from-bottom-10 duration-500">
+      <div 
+        className="relative bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden transform transition-all"
         role="dialog"
-        aria-label="تبلیغ تدریس فیزیک و شیمی"
-        className="relative group bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl min-w-[18rem] max-w-[22.5rem] md:min-w-[20rem] md:max-w-sm p-4 md:p-5 flex items-start gap-3 text-slate-800 transition-all duration-300 transform hover:scale-105"
+        aria-modal="false"
       >
-        {/* CLOSE */}
+        {/* Close Button */}
         <button
-          aria-label="بستن"
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-lg font-bold z-20"
           onClick={() => setIsOpen(false)}
+          className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-50 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors z-20"
+          aria-label="بستن"
         >
-          &times;
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
         </button>
 
-        {/* IMAGE */}
-        <div className="flex-shrink-0 mt-1">
-          <img
-            src="img/profile.jpg"
-            alt="دکتر حسینی"
-            className="w-14 h-14 rounded-full object-cover ring-2 ring-indigo-400 shadow-md transition-transform duration-300 group-hover:scale-110"
-          />
-        </div>
+        {/* Top Gradient Bar */}
+        <div className={`h-1.5 bg-gradient-to-r ${current.theme}`} />
 
-        {/* CONTENT */}
-        <div className="flex-1 min-w-0">
-          {/* Headline */}
-          <h3 className="leading-tight mb-1">
-            <span className="block text-sm text-slate-500">
-              فیزیک و شیمیت <span className="text-rose-600 font-semibold">ضعیفه؟</span>
-            </span>
-          </h3>
+        <div className="p-5 md:p-6">
+          <div className="flex flex-col items-center text-center">
+            {/* Image / Avatar (Smaller) */}
+            <div className="relative mb-4">
+              <img
+                src="/img/profile.jpg"
+                alt="دکتر حسینی"
+                className="relative w-16 h-16 rounded-full object-cover border-2 border-white shadow-lg"
+              />
+              <div className={`absolute -bottom-1 -right-1 ${current.iconBg} ${current.textColor} px-2 py-0.5 rounded-full text-[10px] font-bold shadow-sm border border-white`}>
+                {variant === 'qom' ? '📍 قم' : '🌐 آنلاین'}
+              </div>
+            </div>
 
-          {/* Supporting text with highlighted keywords */}
-          <p className="text-xs md:text-sm text-slate-700 leading-snug">
-            دکتر حسینی، <span className="text-indigo-600 font-bold">مدرس</span> و <span className="text-indigo-500 font-semibold">تدریس</span> مدارس برتر <span className="text-rose-600 font-semibold">قم</span>، می‌تونه کمکت کنه!<br/>
-            اگر ساکن <span className="text-rose-600 font-semibold">قم</span> هستی، کلیک کن — <span className="text-green-600 font-semibold">مشاوره</span> و آشنایی رایگان!
-          </p>
+            {/* Content (More compact) */}
+            <h3 className={`text-lg font-black ${current.textColor} leading-tight mb-2`}>
+              {current.headline}
+            </h3>
+            
+            <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+              {current.body}
+            </p>
 
-          {/* Call-to-action */}
-          <div className="mt-3 flex items-center gap-2">
+            {/* Urgency Box (Slimmer) */}
+            <div className={`${current.bgLight} w-full py-2 px-3 rounded-xl mb-5 border border-dashed border-current/20`}>
+              <p className={`text-[11px] font-bold ${current.textColor}`}>
+                {current.hook}
+              </p>
+            </div>
+
+            {/* CTA Button */}
             <a
-              href="https://moshaverhosseini.ir/qom/teaching"
+              href={current.link}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleClick}
-              className="flex-1 inline-flex items-center justify-center text-[13px] font-semibold px-3 py-1.5 rounded-lg shadow-sm cta transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+              className={`group relative w-full ${current.buttonBg} text-white text-sm font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2`}
             >
-              <span className="leading-none">
-                <span className="block text-[12px] text-slate-100">اگر ساکن قم هستی،</span>
-                <span className="block text-sm md:text-base">کلیک کن — جلسه اول رایگان!</span>
-              </span>
+              <span>{current.cta}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform group-hover:translate-x-[-3px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
             </a>
 
             <button
-              className="text-xs text-slate-500 hover:text-slate-700 px-2"
               onClick={() => setIsOpen(false)}
-              aria-label="بستن تبلیغ"
-              title="بستن"
+              className="mt-4 text-gray-400 hover:text-gray-600 text-[10px] transition-colors"
             >
-              بستن
+              شاید بعداً، فعلاً نه
             </button>
           </div>
         </div>
-
-        {/* Styles */}
-        <style jsx>{`
-          p span {
-            transition: transform 220ms ease, text-shadow 220ms ease;
-          }
-          .group:hover p span {
-            transform: translateY(-1px);
-            text-shadow: 0 1px 4px rgba(0,0,0,0.15);
-          }
-
-          .cta {
-            background: linear-gradient(90deg, #4f46e5, #6366f1);
-            color: white;
-            box-shadow: 0 6px 18px rgba(99,102,241,0.18);
-          }
-          .cta:hover {
-            box-shadow: 0 10px 30px rgba(99,102,241,0.28);
-            transform: translateY(-3px) scale(1.02);
-          }
-
-          @keyframes popIn {
-            0% { opacity: 0; transform: translateX(12px) translateY(8px) scale(0.98); }
-            60% { opacity: 1; transform: translateX(0) translateY(0) scale(1.02); }
-            100% { transform: translateX(0) translateY(0) scale(1); }
-          }
-          .group {
-            animation: popIn 420ms cubic-bezier(.2,.9,.2,1);
-          }
-        `}</style>
       </div>
     </div>
   );

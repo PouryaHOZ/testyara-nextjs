@@ -10,6 +10,15 @@ export default function TeachingAdPopupCornerSmart() {
     return () => clearTimeout(timer);
   }, []);
 
+  const handleClick = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'drhosseini-ad-click', {
+        event_category: 'ad',
+        event_label: 'Teaching Ad Popup',
+      });
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -56,11 +65,12 @@ export default function TeachingAdPopupCornerSmart() {
               href="https://moshaverhosseini.ir/qom/teaching"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleClick}
               className="flex-1 inline-flex items-center justify-center text-[13px] font-semibold px-3 py-1.5 rounded-lg shadow-sm cta transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
             >
               <span className="leading-none">
                 <span className="block text-[12px] text-slate-100">اگر ساکن قم هستی،</span>
-                <span className="block text-sm md:text-base">کلیک کن - آشنا بشیم!</span>
+                <span className="block text-sm md:text-base">کلیک کن — آشنا بشیم!</span>
               </span>
             </a>
 
@@ -77,7 +87,6 @@ export default function TeachingAdPopupCornerSmart() {
 
         {/* Styles */}
         <style jsx>{`
-          /* keyword micro-animations */
           p span {
             transition: transform 220ms ease, text-shadow 220ms ease;
           }
@@ -86,7 +95,6 @@ export default function TeachingAdPopupCornerSmart() {
             text-shadow: 0 1px 4px rgba(0,0,0,0.15);
           }
 
-          /* CTA button styling */
           .cta {
             background: linear-gradient(90deg, #4f46e5, #6366f1);
             color: white;
@@ -97,7 +105,6 @@ export default function TeachingAdPopupCornerSmart() {
             transform: translateY(-3px) scale(1.02);
           }
 
-          /* entrance animation */
           @keyframes popIn {
             0% { opacity: 0; transform: translateX(12px) translateY(8px) scale(0.98); }
             60% { opacity: 1; transform: translateX(0) translateY(0) scale(1.02); }

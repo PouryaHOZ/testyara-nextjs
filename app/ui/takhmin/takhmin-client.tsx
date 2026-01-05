@@ -128,7 +128,7 @@ export default function TakhminClient() {
             </div>
             </Section>
 
-            <HosseiniAdBanner variant="online" />
+            <HosseiniAdBanner variant="online" position="a" />
 
             {/*                                     National Exam Score Calculation Center                              */}
             <div id="pos-article-display-card-110535"/>
@@ -166,7 +166,7 @@ export default function TakhminClient() {
                 </div>
             </Section>
 
-            <HosseiniAdBanner variant="qom" />
+            <HosseiniAdBanner variant="qom" position="b" />
 
             {/*                                                 RESULTS                                                                            */}
 
@@ -198,7 +198,7 @@ export default function TakhminClient() {
                 </div>
             </Section>
 
-            <HosseiniAdBanner variant="national" />
+            <HosseiniAdBanner variant="national" position="c" />
         </div>
         <div id="pos-article-display-110501"/>
         </div>)

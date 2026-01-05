@@ -2,13 +2,21 @@
 
 import React from 'react';
 
+// Global type for gtag
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
 type AdVariant = 'qom' | 'online' | 'national';
 
 interface HosseiniAdBannerProps {
   variant: AdVariant;
+  position?: 'a' | 'b' | 'c';
 }
 
-export default function HosseiniAdBanner({ variant }: HosseiniAdBannerProps) {
+export default function HosseiniAdBanner({ variant, position }: HosseiniAdBannerProps) {
   const config = {
     qom: {
       headline: 'غول فیزیک و شیمی رو در قم کیش‌ومات کن! ⚗️⚡️',
@@ -47,17 +55,26 @@ export default function HosseiniAdBanner({ variant }: HosseiniAdBannerProps) {
 
   const current = config[variant];
 
+  const handleClick = () => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'drhosseini-banner-click', {
+        event_category: 'ad',
+        event_label: `${variant}${position ? `-${position}` : ''}`,
+      });
+    }
+  };
+
   return (
     <div className={`group relative w-full overflow-hidden rounded-3xl border-2 border-dashed transition-all duration-500 hover:shadow-2xl hover:scale-[1.01] ${current.bgLight} border-current/10`}>
       {/* Background Decorative Circles */}
-      <div className={`absolute -top-24 -left-24 w-64 h-64 rounded-full bg-gradient-to-br ${current.theme} opacity-5 blur-3xl group-hover:opacity-10 transition-opacity`} />
-      <div className={`absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-br ${current.theme} opacity-5 blur-3xl group-hover:opacity-10 transition-opacity`} />
+      <div className={`absolute -top-24 -left-24 w-64 h-64 rounded-full bg-linear-to-br ${current.theme} opacity-5 blur-3xl group-hover:opacity-10 transition-opacity`} />
+      <div className={`absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-linear-to-br ${current.theme} opacity-5 blur-3xl group-hover:opacity-10 transition-opacity`} />
 
       <div className="relative flex flex-col lg:flex-row items-center justify-between p-6 md:p-10 gap-8">
         {/* Profile & Badge Section */}
         <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-right w-full lg:w-auto">
           <div className="relative shrink-0 scale-110 md:scale-125 transition-transform duration-500 group-hover:rotate-3">
-            <div className={`absolute inset-0 bg-gradient-to-tr ${current.theme} rounded-full blur-xl opacity-30 group-hover:opacity-50 animate-pulse`} />
+            <div className={`absolute inset-0 bg-linear-to-tr ${current.theme} rounded-full blur-xl opacity-30 group-hover:opacity-50 animate-pulse`} />
             <div className="relative p-1 bg-white rounded-full shadow-xl">
               <img
                 src="/img/profile.jpg"
@@ -105,6 +122,7 @@ export default function HosseiniAdBanner({ variant }: HosseiniAdBannerProps) {
             href={current.link}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleClick}
             className={`group/btn relative inline-flex w-full sm:w-auto items-center justify-center gap-3 ${current.buttonBg} text-white text-lg md:text-xl font-black py-5 px-10 rounded-2xl shadow-2xl shadow-current/40 transition-all duration-300 hover:scale-105 hover:-translate-y-1 active:scale-95`}
           >
             <span className="relative z-10">{current.cta}</span>

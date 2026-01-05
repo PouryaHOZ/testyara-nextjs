@@ -110,16 +110,16 @@ export default function HosseiniAdPopup() {
   const current = config[variant];
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9999] w-[calc(100%-2rem)] max-w-[380px] animate-in fade-in slide-in-from-bottom-10 duration-500">
+    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9999] w-[calc(100%-2rem)] max-w-[340px] md:max-w-[380px] animate-in fade-in slide-in-from-bottom-10 duration-500">
       <div 
-        className="relative bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden transform transition-all"
+        className="relative bg-white rounded-2xl md:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden transform transition-all"
         role="dialog"
         aria-modal="false"
       >
         {/* Close Button */}
         <button
           onClick={() => setIsOpen(false)}
-          className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-50 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors z-20"
+          className="absolute top-2 right-2 md:top-3 md:right-3 p-1.5 rounded-full bg-gray-50 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors z-20"
           aria-label="بستن"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -128,33 +128,43 @@ export default function HosseiniAdPopup() {
         </button>
 
         {/* Top Gradient Bar */}
-        <div className={`h-1.5 bg-gradient-to-r ${current.theme}`} />
+        <div className={`h-1 bg-gradient-to-r ${current.theme}`} />
 
-        <div className="p-5 md:p-6">
-          <div className="flex flex-col items-center text-center">
-            {/* Image / Avatar (Smaller) */}
-            <div className="relative mb-4">
+        <div className="p-4 md:p-6">
+          <div className="flex flex-row md:flex-col items-center gap-4 md:gap-0 md:text-center">
+            {/* Image / Avatar (Smaller and Side-by-side on mobile) */}
+            <div className="relative shrink-0 md:mb-4">
               <img
                 src="/img/profile.jpg"
                 alt="دکتر حسینی"
-                className="relative w-16 h-16 rounded-full object-cover border-2 border-white shadow-lg"
+                className="relative w-12 h-12 md:w-16 md:h-16 rounded-full object-cover border-2 border-white shadow-lg"
               />
-              <div className={`absolute -bottom-1 -right-1 ${current.iconBg} ${current.textColor} px-2 py-0.5 rounded-full text-[10px] font-bold shadow-sm border border-white`}>
+              <div className={`absolute -bottom-1 -right-1 ${current.iconBg} ${current.textColor} px-1.5 py-0.5 rounded-full text-[8px] md:text-[10px] font-bold shadow-sm border border-white`}>
                 {variant === 'qom' ? '📍 قم' : '🌐 آنلاین'}
               </div>
             </div>
 
-            {/* Content (More compact) */}
-            <h3 className={`text-lg font-black ${current.textColor} leading-tight mb-2`}>
-              {current.headline}
-            </h3>
-            
-            <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
-              {current.body}
-            </p>
+            <div className="flex-1">
+              {/* Content (More compact) */}
+              <h3 className={`text-sm md:text-lg font-black ${current.textColor} leading-tight mb-1`}>
+                {current.headline}
+              </h3>
+              
+              <p className="hidden md:block text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
+                {current.body}
+              </p>
+              
+              <div className="md:hidden">
+                <p className={`text-[10px] font-bold ${current.textColor} mb-2`}>
+                  {current.hook}
+                </p>
+              </div>
+            </div>
+          </div>
 
-            {/* Urgency Box (Slimmer) */}
-            <div className={`${current.bgLight} w-full py-2 px-3 rounded-xl mb-5 border border-dashed border-current/20`}>
+          <div className="mt-3 md:mt-0 flex flex-col items-center">
+            {/* Urgency Box (Hidden on mobile to save space, shown on MD+) */}
+            <div className={`hidden md:block ${current.bgLight} w-full py-2 px-3 rounded-xl mb-5 border border-dashed border-current/20`}>
               <p className={`text-[11px] font-bold ${current.textColor}`}>
                 {current.hook}
               </p>
@@ -166,19 +176,19 @@ export default function HosseiniAdPopup() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleClick}
-              className={`group relative w-full ${current.buttonBg} text-white text-sm font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2`}
+              className={`group relative w-full ${current.buttonBg} text-white text-[11px] md:text-sm font-bold py-2.5 md:py-3 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2`}
             >
               <span>{current.cta}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform group-hover:translate-x-[-3px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 md:h-4 md:w-4 transition-transform group-hover:translate-x-[-3px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
             </a>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="mt-4 text-gray-400 hover:text-gray-600 text-[10px] transition-colors"
+              className="mt-2 text-gray-400 hover:text-gray-600 text-[9px] md:text-[10px] transition-colors"
             >
-              شاید بعداً، فعلاً نه
+              بعداً
             </button>
           </div>
         </div>

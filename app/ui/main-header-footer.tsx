@@ -2,13 +2,13 @@ import Link from 'next/link';
 import meOrg from '@/public/img/me-org.jpg'
 import {DropdownBttn} from '@/app/ui/nav-button';
 import Image from 'next/image';
-import Logo from '@/public/icons/site/web-app-manifest-512x512.png'
+import Logo from '@/public/img/logo.png'
 import {dropdownList} from '../lib/data-placeholders';
 
 
 export function Header(){
-		return (<header className="z-50 text-gray-700 font-bold fixed flex items-center w-full top-0 shadow-md">
-		<Link href='/' className="z-40 w-[72px] h-[54px] relative flex items-center justify-center"><Image width={54} height={54} fetchPriority='high' loading='eager' src={Logo} alt="لوگو"/></Link>
+		return (<header className="z-50 text-gray-700 h-[54px] font-bold fixed flex items-center w-full top-0 shadow-md">
+		<Link href='/' className="z-40 h-[54px] absolute left-1/2 -translate-x-1/2 flex items-center justify-center z-50"><Image width={54} height={54} fetchPriority='high' loading='eager' src={Logo} alt="لوگو"/></Link>
 		<div className="bg-linear-to-r from-emerald-100 to-indigo-100 absolute w-full h-[54px] z-30"/>
 		<nav className='flex-1 flex items-center mr-5'>
 			<DropdownBttn child={dropdownList.A} title='ابزارها'/>

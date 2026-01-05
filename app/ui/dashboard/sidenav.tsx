@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { signOut } from 'next-auth/react';
 import NavLinks from '@/app/ui/dashboard/nav-links'
-import Logo from '@/public/icons/site/web-app-manifest-512x512.png'
+import Logo from '@/public/img/logo.png'
 export default function SideNav(){
 
 	return(

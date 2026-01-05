@@ -16,7 +16,7 @@ import womanWithHandOnChinIcon from '@/public/icons/woman-with-hand-on-chin.svg'
 import diamondIcon from '@/public/icons/diamond.svg'
 import comfortableIcon from '@/public/icons/comfortable.svg'
 import clockTwoIcon from '@/public/icons/clock2.svg'
-import Logo from '@/public/icons/site/web-app-manifest-512x512.png'
+import Logo from '@/public/img/logo.png'
 import Link from 'next/link'
 export default function Home(){
 	return(<>

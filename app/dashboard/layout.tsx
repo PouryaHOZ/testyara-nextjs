@@ -11,7 +11,7 @@ export default function Layout ({children} : {children : React.ReactNode}){
 			<div className=" md:w-48 md:inline-block">
 			<SideNav/>
 			</div>
-			<div className="w-full md:inline-block">
+			<div className="flex-1 md:inline-block">
 			{children}
 			</div>
 		</div>

@@ -8,11 +8,11 @@ import {dropdownList} from '../lib/data-placeholders';
 
 
 export function Header(){
-		return (<header className="z-50 text-gray-700 font-bold fixed flex items-center w-screen top-0 shadow-md">
+		return (<header className="z-50 text-gray-700 font-bold fixed flex items-center w-full top-0 shadow-md">
 		<Link href='/' className="z-40 w-[72px] h-[54px] relative aspect-4/3"><Image width={72} height={54} fetchPriority='high' loading='eager' src={LogoB} alt="لوگو"/></Link>
 		<Link href='/'  className="z-40 absolute h-12 aspect-square right-1/2 translate-x-1/2 invisible sm:visible"><Image fetchPriority='high' loading='eager' width={48} height={48} src={LogoFavicon} alt="لوگو"/></Link>
 		<div className="bg-linear-to-r from-emerald-100 to-indigo-100 absolute w-full h-[54px] z-30"/>
-		<nav className='w-full flex items-center mr-5'>
+		<nav className='flex-1 flex items-center mr-5'>
 			<DropdownBttn child={dropdownList.A} title='ابزارها'/>
 			{/*<NavBttn to='/about-us' title='درباره ما'/>*/}
 		</nav>
@@ -20,7 +20,7 @@ export function Header(){
 }
 
 export function Footer(){
-	return (<footer className="z-50 font-bold bg-linear-to-t from-white from-60% to-teal-100 flex flex-col justify-center items-center relative h-36 w-screen border-t-2 border-solid border-gray-300 bg-white box-content">
+	return (<footer className="z-50 font-bold bg-linear-to-t from-white from-60% to-teal-100 flex flex-col justify-center items-center relative h-36 w-full border-t-2 border-solid border-gray-300 bg-white">
 		<div className='m-4'>
 			{/*<NavBttn to='/about-us' title='درباره ما'/>
 			<NavBttn to='/contact-us' title='تماس با ما'/>

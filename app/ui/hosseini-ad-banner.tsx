@@ -36,7 +36,7 @@ export default function HosseiniAdBanner({ variant }: HosseiniAdBannerProps) {
       headline: 'مشاوره کنکور در سطح اول کشور با دکتر حسینی 🇮🇷✨',
       body: 'هر کجای ایران که هستی، مستقیم و روزانه با دکتر حسینی در ارتباط باش. برنامه‌ریزی حرفه‌ای و نظارت دقیق تا خودِ روز کنکور.',
       cta: 'رزرو وقت مشاوره',
-      link: 'https://moshaverhosseini.ir/national-counseling',
+      link: 'https://moshaverhosseini.ir/online',
       theme: 'from-emerald-600 to-teal-700',
       bgLight: 'bg-emerald-50',
       textColor: 'text-emerald-900',

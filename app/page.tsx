@@ -1,25 +1,25 @@
-import Image from 'next/image'
-import BannerBoxes from '@/app/ui/banner-boxes'
-import ExamPoster from '@/public/img/exam-poster.jpg'
-import velocityTimeIcon from '@/public/icons/velocity-time.svg'
-import analyticsClipboardIcon from '@/public/icons/analytics-clipboard.svg'
-import medalWinnerIcon from '@/public/icons/medal-winner.svg'
-import pencilRulerIcon from '@/public/icons/pencil-ruler.svg'
-import efficiencyIcon from '@/public/icons/efficiency.svg'
-import examIcon from '@/public/icons/exam.svg'
-import graduationStudentIcon from '@/public/icons/graduation-student.svg'
-import graphClipboardIcon from '@/public/icons/graph-clipboard.svg'
-import magnifyingGlassAnalytics from '@/public/icons/magnifying-glass-analytics.svg'
-import achivementSuccessIcon from '@/public/icons/achievement-success.svg'
-import { FadeIn, ZoomIn } from './ui/scroll-effector'
-import womanWithHandOnChinIcon from '@/public/icons/woman-with-hand-on-chin.svg'
-import diamondIcon from '@/public/icons/diamond.svg'
-import comfortableIcon from '@/public/icons/comfortable.svg'
-import clockTwoIcon from '@/public/icons/clock2.svg'
-import Logo from '@/public/img/logo.png'
-import Link from 'next/link'
-export default function Home(){
-	return(<>
+import Image from 'next/image';
+import BannerBoxes from '@/app/ui/banner-boxes';
+import ExamPoster from '@/public/img/exam-poster.jpg';
+import velocityTimeIcon from '@/public/icons/velocity-time.svg';
+import analyticsClipboardIcon from '@/public/icons/analytics-clipboard.svg';
+import medalWinnerIcon from '@/public/icons/medal-winner.svg';
+import pencilRulerIcon from '@/public/icons/pencil-ruler.svg';
+import efficiencyIcon from '@/public/icons/efficiency.svg';
+import examIcon from '@/public/icons/exam.svg';
+import graduationStudentIcon from '@/public/icons/graduation-student.svg';
+import graphClipboardIcon from '@/public/icons/graph-clipboard.svg';
+import magnifyingGlassAnalytics from '@/public/icons/magnifying-glass-analytics.svg';
+import achivementSuccessIcon from '@/public/icons/achievement-success.svg';
+import { FadeIn, ZoomIn } from './ui/scroll-effector';
+import womanWithHandOnChinIcon from '@/public/icons/woman-with-hand-on-chin.svg';
+import diamondIcon from '@/public/icons/diamond.svg';
+import comfortableIcon from '@/public/icons/comfortable.svg';
+import clockTwoIcon from '@/public/icons/clock2.svg';
+import Logo from '@/public/img/logo.png';
+import Link from 'next/link';
+export default function Home() {
+	return (<>
 		<div className="w-full h-120 text-3xl overflow-clip relative">
 			<Image alt="عکس پر کردن تست های کنکور، نمایانگر پیشرفت در کنکور" fetchPriority='high' fill src={ExamPoster} loading='eager' sizes="(max-width:720px) 720px, 100vw" className="h-full relative object-cover object-center"/>
 			<p className="text-center right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-32 md:right-64 top-72 w-80 mx-auto absolute rounded-2xl backdrop-blur-xs shadow-2xl">تست یارا<span className="text-2xl block text-gray-700">قوی و آماده برای هر آزمون</span></p>
@@ -36,7 +36,7 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-emerald-500 text-3xl md:text-7xl">تخمین تراز و رتبه</h1></FadeIn>
 			<div className='flex flex-col gap-16 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-3 items-center"><Image src={graphClipboardIcon} alt="نمودار، نماد تحلیل رتبه و تراز و نمرات" className="size-16"/><span>رتبه و ترازت رو <span className="lg:text-4xl  text-3xl text-indigo-500">دقیق‌تر</span> از همیشه تخمین بزن، <span className="lg:text-4xl  text-3xl text-rose-500">مطمئن‌تر</span> از همیشه برنامه‌ریزی کن!</span><Image src={magnifyingGlassAnalytics} alt="" className="size-16"/></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/takhmin-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={'/videos/takhmin-clip.mp4'} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={achivementSuccessIcon} alt="قله کوه، نماد موفقیت با تخمین رتبه و تراز" className="size-32"/><span>با تست یارا، همیشه <span className="text-rose-500 border-b-2 border-rose-500 border-dashed lg:text-4xl text-3xl">یک قدم جلوتر</span> باش!</span></h2></FadeIn>
 				<FadeIn><Link className="rounded-xl border-2 px-10 py-4 border-emerald-300 mt-2" href="/takhmin">همین الان امتحان کن!</Link></FadeIn>
 			</div>
@@ -46,7 +46,7 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-indigo-500  text-3xl md:text-7xl">مصحح</h1></FadeIn>
 			<div className='flex flex-col gap-16 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-1"><Image src={pencilRulerIcon} alt="مداد خط کش، برای یادگیری دروس کنکور" className="size-16"/><span>وقتت با ارزشه. برای <span className="lg:text-4xl text-3xl text-orange-500">یادگیریه</span> نه تصحیح!</span></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/mosaheh-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={'/videos/mosaheh-clip.mp4'} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={efficiencyIcon} alt="بهینه سازی، نماد افزایش سرعت تست زنی" className="size-32"/><span>در <span className="lg:text-4xl  text-3xl text-emerald-500">کمترین</span> زمان، تست ها رو <span className="lg:text-4xl  text-3xl text-rose-500">دقیق و بی نقص</span> تصحیح کن!</span></h2></FadeIn>
 				<FadeIn><Link className="rounded-xl border-2 px-10 py-4 border-indigo-300" href="/mosaheh">همین الان امتحان کن!</Link></FadeIn>
 			</div>
@@ -56,12 +56,12 @@ export default function Home(){
 			<FadeIn><h1 className="text-center flex gap-2 text-orange-500  text-3xl md:text-7xl">شبیه‌ساز جلسه</h1></FadeIn>
 			<div className='flex flex-col gap-16 items-center justify-evenly'>
 				<FadeIn><h2 className="flex-1 flex gap-3"><Image src={examIcon} alt="برگه امتحان، نماد آزمون" className="size-16"/><span>آزمون فردا رو <span className="lg:text-4xl text-3xl text-orange-500">امروز</span> تجربه کن!</span></h2></FadeIn>
-				<FadeIn><video loop src={"/videos/session-simulator-clip.mp4"} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
+				<FadeIn><video loop src={'/videos/session-simulator-clip.mp4'} autoPlay muted className="h-fit lg:h-96 flex-2 mx-auto object-contain rounded-2xl shadow-lg w-[90%] lg:w-fit"/></FadeIn>
 				<FadeIn><h2 className="flex-1 flex-col-reverse flex gap-10 items-center"><Image src={graduationStudentIcon} alt="فارغ التحصیل، نماد قبولی با تست یارا" className="size-32"/><span>با <span className="lg:text-4xl text-3xl text-emerald-500">کمترین</span> استرس،<span className="lg:text-4xl text-3xl mx-2 text-yellow-500">بالاترین</span> درصد ممکن رو بگیر!</span></h2></FadeIn>
 				<FadeIn><Link className="rounded-xl border-2 px-10 py-4 border-orange-300" href="/shabih-saz-jalaseh">همین الان امتحان کن!</Link></FadeIn>
 			</div>
 		</div></ZoomIn>
-		
+
 		<ZoomIn>
 		{/*Why Us*/}
 		<div className="bg-sky-100 px-5 md:px-0 text-slate-700 pb-24 text-center font-bold flex flex-col gap-48 md:gap-20 pt-10 text-xl lg:text-2xl">
@@ -77,5 +77,5 @@ export default function Home(){
 			<p className="text-xl text-center md:text-right md:mr-10 before:size-8 before:ml-2 before:top-1 before:relative before:inline-block before:bg-contain mb-2"><Image alt="نماد تست یارا" className="inline-block ml-2" src={Logo} height="40" width="40"/>تست یارا با ابزارهای ویژه</p>
 			<div className="flex flex-wrap justify-center"><BannerBoxes/></div>
 		</div>
-	</>)
+	</>);
 }

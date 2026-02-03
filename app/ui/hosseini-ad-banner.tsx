@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import React from 'react';
 
@@ -94,11 +94,11 @@ export default function HosseiniAdBanner({ variant, position }: HosseiniAdBanner
                 پیشنهاد ویژه امروز
               </span>
             </div>
-            
+
             <h4 className={`text-xl md:text-3xl font-black ${current.textColor} leading-tight tracking-tight`}>
               {current.headline}
             </h4>
-            
+
             <p className="text-gray-600 text-sm md:text-base leading-relaxed max-w-2xl font-medium opacity-90">
               {current.body}
             </p>
@@ -139,4 +139,3 @@ export default function HosseiniAdBanner({ variant, position }: HosseiniAdBanner
     </div>
   );
 }
-

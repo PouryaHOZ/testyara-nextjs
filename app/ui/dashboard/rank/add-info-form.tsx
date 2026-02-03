@@ -1,4 +1,4 @@
-export default async function Form(){
+export default async function Form() {
 	/*const userInfo = {
 		field:'1',
 		grade:'3'
@@ -32,7 +32,7 @@ export default async function Form(){
 	//Humanities
 	['ریاضی',"اقتصاد","زبان و ادبیات فارسی","عربی","تاریخ و جغرافیا","علوم اجتماعی","فلسفه و منطق","روانشناسی"],
 	]};*/
-	return(<form className="">
+	return (<form className="">
 	<div className="py-2">
 		<h1 className="text-center font-bold  text-2xl shadow-xs py-2 bg-indigo-50">نمرات امتحانات کتبی (نهایی) سال {/*userInfo.grade*1+9*/}</h1>
 		<div className="flex justify-evenly flex-wrap mx-2 my-5 gap-5">
@@ -45,6 +45,6 @@ export default async function Form(){
 			*/}
 		</div>
 	</div>
-		
-	</form>)
+
+	</form>);
 }

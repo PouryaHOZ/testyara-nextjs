@@ -1,33 +1,33 @@
-import { dropdownItem, standardExamTimeItem } from "./definitions";
+import { dropdownItem, standardExamTimeItem } from './definitions';
 
-export const dropdownList: {[key: string]: dropdownItem[]} ={
-    A:[{
-        title:"مصحح",
-        href:'/mosaheh',
-    },{
-        title:"تخمین تراز",
-        href:'/takhmin',
-    },{
-        title:"درصدگیر",
-        href:'/darsadgir',
-    },{
-        title:"شبیه ساز جلسه",
-        href:'/shabih-saz-jalaseh'
+export const dropdownList: {[key: string]: dropdownItem[]} = {
+    A: [{
+        title: 'مصحح',
+        href: '/mosaheh',
+    }, {
+        title: 'تخمین تراز',
+        href: '/takhmin',
+    }, {
+        title: 'درصدگیر',
+        href: '/darsadgir',
+    }, {
+        title: 'شبیه ساز جلسه',
+        href: '/shabih-saz-jalaseh'
     }]
 };
 
-export const standardExamTimesList:standardExamTimeItem[][][] =[[	[{name:"زیست",time:45},{name:"فیزیک",time:40},{name:"شیمی",time:35},{name:"ریاضی",time:45},{name:"زمین",time:15}],
-					[{name:"دفترچه اول",time:45},{name:"دفترچه دوم",time:75},{name:"دفترچه سوم",time:60}]],
-				[	[{name:"ریاضی",time:70},{name:"فیزیک",time:45},{name:"شیمی",time:30}],
-					[{name:"دفترچه اول",time:70},{name:"دفترچه دوم",time:45},{name:"دفترچه سوم",time:30}]],
-				[	[{name:"ریاضی",time:30},{name:"زبان و ادبیات فارسی",time:30},{name:"علوم اجتماعی",time:25},{name:"روان شناسی",time:20},{name:"عربی",time:20},{name:"تاریخ و جغرافیا",time:20},{name:"اقتصاد",time:15},{name:"فلسفه و منطق",time:20}],
-					[{name:"دفترچه اول",time:85},{name:"دفترچه دوم",time:75}]],
-				[	[{name:"درک عمومی هنر",time:50},{name:"درک عمومی ریاضی فیزیک",time:40},{name:"خلاقیت تصویری و تجسمی",time:25}],
-					[{name:"دفترچه",time:115}]],
-				[	[{name:"زبان",time:105}],
-[{name:"دفترچه",time:105}]]];
+export const standardExamTimesList:standardExamTimeItem[][][] = [[[{ name: 'زیست', time: 45 }, { name: 'فیزیک', time: 40 }, { name: 'شیمی', time: 35 }, { name: 'ریاضی', time: 45 }, { name: 'زمین', time: 15 }],
+					[{ name: 'دفترچه اول', time: 45 }, { name: 'دفترچه دوم', time: 75 }, { name: 'دفترچه سوم', time: 60 }]],
+				[[{ name: 'ریاضی', time: 70 }, { name: 'فیزیک', time: 45 }, { name: 'شیمی', time: 30 }],
+					[{ name: 'دفترچه اول', time: 70 }, { name: 'دفترچه دوم', time: 45 }, { name: 'دفترچه سوم', time: 30 }]],
+				[[{ name: 'ریاضی', time: 30 }, { name: 'زبان و ادبیات فارسی', time: 30 }, { name: 'علوم اجتماعی', time: 25 }, { name: 'روان شناسی', time: 20 }, { name: 'عربی', time: 20 }, { name: 'تاریخ و جغرافیا', time: 20 }, { name: 'اقتصاد', time: 15 }, { name: 'فلسفه و منطق', time: 20 }],
+					[{ name: 'دفترچه اول', time: 85 }, { name: 'دفترچه دوم', time: 75 }]],
+				[[{ name: 'درک عمومی هنر', time: 50 }, { name: 'درک عمومی ریاضی فیزیک', time: 40 }, { name: 'خلاقیت تصویری و تجسمی', time: 25 }],
+					[{ name: 'دفترچه', time: 115 }]],
+				[[{ name: 'زبان', time: 105 }],
+[{ name: 'دفترچه', time: 105 }]]];
 
-export const tarazList=[[ //تجربی
+export const tarazList = [[ //تجربی
     //فارسی
     [0, 80, 166, 247, 333, 413, 499, 579, 665, 746, 832, 912, 998, 1078, 1164, 1250, 1330, 1416, 1497, 1583, 1663, 1749, 1829, 1915, 1996, 2082, 2162, 2248, 2328, 2414, 2495, 2580, 2661, 2747, 2827, 2913, 2999, 3079, 3165, 3246, 3332, 3412, 3498, 3578, 3664, 3745, 3830, 3911, 3997, 4077, 4163, 4244, 4329, 4410, 4496, 4582, 4662, 4775, 4946, 5011, 5129, 5209, 5311, 5494, 5515, 5756, 5901, 6261, 6448, 6690, 6921, 7210, 7420, 7806, 8138, 8557, 8852, 9453, 10241, 10928, 11481],
     //زیست
@@ -49,7 +49,7 @@ export const tarazList=[[ //تجربی
     //هویت
     [0, 45, 91, 182, 227, 273, 318, 409, 455, 500, 591, 636, 682, 773, 818, 864, 909, 1000, 1045, 1091, 1182, 1227, 1273, 1364, 1409, 1455, 1545, 1591, 1636, 1682, 1773, 1818, 1864, 1955, 2000, 2045, 2136, 2182, 2227, 2273, 2364, 2455, 2591, 2636, 2727, 2773, 2864, 3000, 3045, 3136, 3227, 3318, 3455, 3455, 3591, 3682, 3818, 4000, 4045, 4273, 4409, 4682, 4773, 4909, 5091, 5364, 5500, 5682, 5773, 6045, 6227, 6591, 6773, 7136, 7500, 7864, 8273, 8682, 9091, 9545, 10000],
     ],
-    
+
     [ //ریاضی
     //فارسی
     [0, 91, 182, 274, 365, 456, 547, 638, 730, 821, 912, 1003, 1094, 1186, 1277, 1368, 1459, 1550, 1642, 1727, 1819, 1910, 2001, 2092, 2183, 2275, 2366, 2457, 2548, 2639, 2731, 2822, 2913, 3004, 3095, 3187, 3278, 3369, 3460, 3552, 3643, 3734, 3825, 3916, 4008, 4099, 4190, 4281, 4372, 4464, 4555, 4646, 4737, 4828, 4920, 5011, 5097, 5188, 5279, 5370, 5461, 5553, 5644, 5735, 5826, 6068, 6212, 6572, 6760, 7001, 7226, 7521, 7731, 8117, 8450, 8868, 9163, 9764, 10553, 11239, 11786],
@@ -75,176 +75,176 @@ export const tarazList=[[ //تجربی
     [0, 91, 182, 273, 364, 500, 591, 682, 773, 864, 955, 1045, 1136, 1227, 1318, 1455, 1545, 1636, 1727, 1818, 1909, 2000, 2091, 2182, 2273, 2409, 2500, 2591, 2682, 2773, 2864, 2955, 3045, 3136, 3227, 3364, 3455, 3545, 3636, 3727, 3818, 3909, 4045, 4136, 4182, 4273, 4318, 4455, 4500, 4636, 4727, 4818, 4909, 4955, 5045, 5136, 5273, 5455, 5500, 5727, 5864, 6136, 6227, 6364, 6591, 6818, 6955, 7136, 7273, 7500, 7727, 8045, 8227, 8591, 8955, 9318, 9727, 10182, 10591, 11000, 11455],
 ]];
 export const konkourTarazList = [
-    [3700,4800,6100,7400,8500,9800,10500,11300,12300,13500,14800],
-    [2600,3800,5000,6300,7600,8800,10000,11300,12500,13700,15000]
-]
+    [3700, 4800, 6100, 7400, 8500, 9800, 10500, 11300, 12300, 13500, 14800],
+    [2600, 3800, 5000, 6300, 7600, 8800, 10000, 11300, 12500, 13700, 15000]
+];
 export const lessons = [[
     {
-        title:"فارسی 3",
-        coefficient:11.09,
-    },{
-        title:"زیست 3",
-        coefficient:10.66,
-    },{
-        title:"دینی 3",
-        coefficient:8.47,
-    },{
-        title:"شیمی 3",
-        coefficient:9.19,
-    },{
-        title:"زبان 3",
-        coefficient:6.05,
-    },{
-        title:"ریاضی 3",
-        coefficient:10.04,
-    },{
-        title:"عربی 3",
-        coefficient:4.64,
-    },{
-        title:"فیزیک 3",
-        coefficient:8.45,
-    },{
-        title:"سلامت",
-        coefficient:1.76,
-    },{
-        title:"هویت",
-        coefficient:1.31,
-    },{
-        title:"فارسی 2",
-        coefficient:5.95,
-    },{
-        title:"زیست 2",
-        coefficient:6.39,
-    },{
-        title:"دینی 2",
-        coefficient:4.78,
-    },{
-        title:"شیمی 2",
-        coefficient:5.27,
-    },{
-        title:"زبان 2",
-        coefficient:3.32,
-    },{
-        title:"ریاضی 2",
-        coefficient:0,
-    },{
-        title:"عربی 2",
-        coefficient:2.62,
-    },{
-        title:"فیزیک 2",
-        coefficient:0,
-    },{
-        title:"انسان و محیط",
-        coefficient:0,
-    },{
-        title:"تاریخ",
-        coefficient:0,
-    },{
-        title:"زمین",
-        coefficient:0,
+        title: 'فارسی 3',
+        coefficient: 11.09,
+    }, {
+        title: 'زیست 3',
+        coefficient: 10.66,
+    }, {
+        title: 'دینی 3',
+        coefficient: 8.47,
+    }, {
+        title: 'شیمی 3',
+        coefficient: 9.19,
+    }, {
+        title: 'زبان 3',
+        coefficient: 6.05,
+    }, {
+        title: 'ریاضی 3',
+        coefficient: 10.04,
+    }, {
+        title: 'عربی 3',
+        coefficient: 4.64,
+    }, {
+        title: 'فیزیک 3',
+        coefficient: 8.45,
+    }, {
+        title: 'سلامت',
+        coefficient: 1.76,
+    }, {
+        title: 'هویت',
+        coefficient: 1.31,
+    }, {
+        title: 'فارسی 2',
+        coefficient: 5.95,
+    }, {
+        title: 'زیست 2',
+        coefficient: 6.39,
+    }, {
+        title: 'دینی 2',
+        coefficient: 4.78,
+    }, {
+        title: 'شیمی 2',
+        coefficient: 5.27,
+    }, {
+        title: 'زبان 2',
+        coefficient: 3.32,
+    }, {
+        title: 'ریاضی 2',
+        coefficient: 0,
+    }, {
+        title: 'عربی 2',
+        coefficient: 2.62,
+    }, {
+        title: 'فیزیک 2',
+        coefficient: 0,
+    }, {
+        title: 'انسان و محیط',
+        coefficient: 0,
+    }, {
+        title: 'تاریخ',
+        coefficient: 0,
+    }, {
+        title: 'زمین',
+        coefficient: 0,
     }
 ],
 [ // ریاضی
     {
-        title:"فارسی 3",
-        coefficient:11.09,
-    },{
-        title:"دینی 3",
-        coefficient:8.47,
-    },{
-        title:"شیمی 3",
-        coefficient:10.07,
-    },{
-        title:"فیزیک 3",
-        coefficient:9.26,
-    },{
-        title:"زبان 3",
-        coefficient:6.05,
-    },{
-        title:"حسابان 2",
-        coefficient:8.17,
-    },{
-        title:"عربی 3",
-        coefficient:4.64,
-    },{
-        title:"هندسه 3",
-        coefficient:5.49,
-    },{
-        title:"گسسته",
-        coefficient:4.71,
-    },{
-        title:"سلامت",
-        coefficient:1.76,
-    },{
-        title:"هویت",
-        coefficient:1.31,
-    },{
-        title:"فارسی 2",
-        coefficient:5.95,
-    },{
-        title:"دینی 2",
-        coefficient:4.78,
-    },{
-        title:"شیمی 2",
-        coefficient:0,
-    },{
-        title:"فیزیک 2",
-        coefficient:6.57,
-    },{
-        title:"زبان 2",
-        coefficient:3.32,
-    },{
-        title:"حسابان 1",
-        coefficient:0,
-    },{
-        title:"عربی 2",
-        coefficient:2.62,
-    },{
-        title:"هندسه 2",
-        coefficient:5.1,
-    },{
-        title:"زمین",
-        coefficient:0,
-    },{
-        title:"آمار احتمال",
-        coefficient:0,
-    },{
-        title:"انسان محیط",
-        coefficient:0,
-    },{
-        title:"تاریخ",
-        coefficient:0,
+        title: 'فارسی 3',
+        coefficient: 11.09,
+    }, {
+        title: 'دینی 3',
+        coefficient: 8.47,
+    }, {
+        title: 'شیمی 3',
+        coefficient: 10.07,
+    }, {
+        title: 'فیزیک 3',
+        coefficient: 9.26,
+    }, {
+        title: 'زبان 3',
+        coefficient: 6.05,
+    }, {
+        title: 'حسابان 2',
+        coefficient: 8.17,
+    }, {
+        title: 'عربی 3',
+        coefficient: 4.64,
+    }, {
+        title: 'هندسه 3',
+        coefficient: 5.49,
+    }, {
+        title: 'گسسته',
+        coefficient: 4.71,
+    }, {
+        title: 'سلامت',
+        coefficient: 1.76,
+    }, {
+        title: 'هویت',
+        coefficient: 1.31,
+    }, {
+        title: 'فارسی 2',
+        coefficient: 5.95,
+    }, {
+        title: 'دینی 2',
+        coefficient: 4.78,
+    }, {
+        title: 'شیمی 2',
+        coefficient: 0,
+    }, {
+        title: 'فیزیک 2',
+        coefficient: 6.57,
+    }, {
+        title: 'زبان 2',
+        coefficient: 3.32,
+    }, {
+        title: 'حسابان 1',
+        coefficient: 0,
+    }, {
+        title: 'عربی 2',
+        coefficient: 2.62,
+    }, {
+        title: 'هندسه 2',
+        coefficient: 5.1,
+    }, {
+        title: 'زمین',
+        coefficient: 0,
+    }, {
+        title: 'آمار احتمال',
+        coefficient: 0,
+    }, {
+        title: 'انسان محیط',
+        coefficient: 0,
+    }, {
+        title: 'تاریخ',
+        coefficient: 0,
     }
-]]
+]];
 export const konkourSubjects = [
     [
         {
-            title:"زیست",
-            coefficient:12,
-        },{
-            title:"فیزیک",
-            coefficient:7,
-        },{
-            title:"شیمی",
-            coefficient:9,
-        },{
-            title:"ریاضی",
-            coefficient:7,
-        },{
-            title:"زمین",
-            coefficient:1,
+            title: 'زیست',
+            coefficient: 12,
+        }, {
+            title: 'فیزیک',
+            coefficient: 7,
+        }, {
+            title: 'شیمی',
+            coefficient: 9,
+        }, {
+            title: 'ریاضی',
+            coefficient: 7,
+        }, {
+            title: 'زمین',
+            coefficient: 1,
         }
     ],
     [
         {
-            title:"ریاضی",
-            coefficient:12,
-        },{
-            title:"فیزیک",
-            coefficient:9,
-        },{
-            title:"شیمی",
-            coefficient:7,
+            title: 'ریاضی',
+            coefficient: 12,
+        }, {
+            title: 'فیزیک',
+            coefficient: 9,
+        }, {
+            title: 'شیمی',
+            coefficient: 7,
         },
     ]
-]
+];

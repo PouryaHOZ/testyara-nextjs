@@ -1,5 +1,5 @@
-import MosahehClient from "../ui/mosaheh/client";
+import MosahehClient from '../ui/mosaheh/client';
 
-export default function Mosaheh(){
-    return(<MosahehClient/>)
+export default function Mosaheh() {
+    return (<MosahehClient/>);
 }

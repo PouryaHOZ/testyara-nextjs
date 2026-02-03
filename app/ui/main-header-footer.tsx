@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import meOrg from '@/public/img/me-org.jpg'
-import {DropdownBttn} from '@/app/ui/nav-button';
+import meOrg from '@/public/img/me-org.jpg';
+import { DropdownBttn } from '@/app/ui/nav-button';
 import Image from 'next/image';
-import Logo from '@/public/img/logo.png'
-import {dropdownList} from '../lib/data-placeholders';
+import Logo from '@/public/img/logo.png';
+import { dropdownList } from '../lib/data-placeholders';
 
-
-export function Header(){
+export function Header() {
 		return (<header className="z-50 text-gray-700 h-[54px] font-bold fixed flex items-center w-full top-0 shadow-md">
 		<Link href='/' className="z-40 h-[54px] absolute left-1/2 -translate-x-1/2 flex items-center justify-center z-50"><Image width={54} height={54} fetchPriority='high' loading='eager' src={Logo} alt="لوگو"/></Link>
 		<div className="bg-linear-to-r from-emerald-100 to-indigo-100 absolute w-full h-[54px] z-30"/>
@@ -14,10 +13,10 @@ export function Header(){
 			<DropdownBttn child={dropdownList.A} title='ابزارها'/>
 			{/*<NavBttn to='/about-us' title='درباره ما'/>*/}
 		</nav>
-  </header>)
+  </header>);
 }
 
-export function Footer(){
+export function Footer() {
 	return (<footer className="z-50 font-bold bg-linear-to-t from-white from-60% to-teal-100 flex flex-col justify-center items-center relative h-36 w-full border-t-2 border-solid border-gray-300 bg-white">
 		<div className='m-4'>
 			{/*<NavBttn to='/about-us' title='درباره ما'/>

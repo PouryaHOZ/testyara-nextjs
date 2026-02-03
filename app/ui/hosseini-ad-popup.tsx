@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import { useState, useEffect, useRef } from 'react';
 
@@ -23,7 +23,7 @@ export default function HosseiniAdPopup() {
       try {
         const response = await fetch('http://ip-api.com/json/');
         const data = await response.json();
-        
+
         // Check for Qom (ip-api returns English names)
         if (data && (data.city === 'Qom' || data.regionName === 'Qom')) {
           setVariant('qom');
@@ -111,7 +111,7 @@ export default function HosseiniAdPopup() {
 
   return (
     <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9999] w-[calc(100%-2rem)] max-w-[340px] md:max-w-[380px] animate-in fade-in slide-in-from-bottom-10 duration-500">
-      <div 
+      <div
         className="relative bg-white rounded-2xl md:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden transform transition-all"
         role="dialog"
         aria-modal="false"
@@ -149,11 +149,11 @@ export default function HosseiniAdPopup() {
               <h3 className={`text-sm md:text-lg font-black ${current.textColor} leading-tight mb-1`}>
                 {current.headline}
               </h3>
-              
+
               <p className="hidden md:block text-gray-600 text-xs md:text-sm leading-relaxed mb-4">
                 {current.body}
               </p>
-              
+
               <div className="md:hidden">
                 <p className={`text-[10px] font-bold ${current.textColor} mb-2`}>
                   {current.hook}

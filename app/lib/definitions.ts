@@ -10,7 +10,7 @@ export type shabihSazSessionStateType ={
     isCustom:boolean,
     isStarted:boolean,
     currentTime:number,
-    customList:{name:string,time:number}[]|[],
+    customList:{name:string, time:number}[]|[],
     currentName:string
 }
 

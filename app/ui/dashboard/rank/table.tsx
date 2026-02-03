@@ -1,5 +1,5 @@
 //import {fetchUsersRanking} from '@/app/lib/actions';
-export default async function Table(){
+export default async function Table() {
 	//const usersRanking = await fetchUsersRanking();
 	return (
 			<table className="w-full table rounded-xl overflow-clip shadow-md ">
@@ -20,5 +20,5 @@ export default async function Table(){
 					})*/}
 				</tbody>
 			</table>
-	)
+	);
 }

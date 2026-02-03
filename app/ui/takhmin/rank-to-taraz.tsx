@@ -1,12 +1,12 @@
-'use client'
-import { useState } from "react"
-import { ArrowsUpDownIcon } from "@heroicons/react/24/outline"
-import Link from "next/link"
-import { rankToTaraz } from "@/app/lib/taraz-to-rank"
+'use client';
+import { useState } from 'react';
+import { ArrowsUpDownIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { rankToTaraz } from '@/app/lib/taraz-to-rank';
 
-export default function RankToTarazClient(){
-    const [data, setData] = useState({field:0,rank:0,region:1})
-    return(<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
+export default function RankToTarazClient() {
+    const [data, setData] = useState({ field: 0, rank: 0, region: 1 });
+    return (<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
         <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تبدیل رتبه به تراز! برای کنکور 1405 و 1404!</h1>
         <Section>
             <div className="flex gap-2 items-center">
@@ -19,7 +19,7 @@ export default function RankToTarazClient(){
             <label>گروه آزمایشی: <select
             className="green-select"
             onChange={(e)=>{
-                setData((prev)=>({...prev,field:Number(e.target.value)}))
+                setData((prev)=>({ ...prev, field: Number(e.target.value) }));
             }}>
                 <option value={0}>تجربی</option>
                 <option value={1}>ریاضی</option>
@@ -28,7 +28,7 @@ export default function RankToTarazClient(){
             <label>سهمیه امتحانی: <select title="سهمیه"
             className="green-select"
             onChange={(e)=>{
-                setData((prev)=>({...prev,region:Number(e.target.value)}))
+                setData((prev)=>({ ...prev, region: Number(e.target.value) }));
             }}>
                 <option value={1}>منطقه 1</option>
                 <option value={2}>منطقه 2</option>
@@ -40,35 +40,35 @@ export default function RankToTarazClient(){
             <label>رتبه: <input placeholder="تراز خود را وارد کنید!"
             className="green-input"
             onChange={(e)=>{
-                setData((prev)=>({...prev,rank:Number(e.target.value)}))
+                setData((prev)=>({ ...prev, rank: Number(e.target.value) }));
             }}/></label>
             <div className="flex gap-2 w-full flex-col justify-evenly flex-wrap">
                 <TarazBox title="تراز تخمینی" rank={data.rank} field={data.field} region={data.region}/>
             </div>
         </Section>
-    </div>)
+    </div>);
 }
 
-function Section({children}:{children:React.ReactNode}){
-    return(<div className="rounded-2xl mx-auto w-fit items-center px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">{children}</div>)
+function Section({ children }:{children:React.ReactNode}) {
+    return (<div className="rounded-2xl mx-auto w-fit items-center px-2 sm:px-4 gap-5 flex flex-col py-5 border-2 bg-white shadow-lg">{children}</div>);
 }
-export function TarazBox({title,rank,field,region}:{title:string,rank:number,field:number,region:number}){
-    const taraz=Number(rankToTaraz(rank,field,region))
-    return(<div className="flex flex-col flex-1 items-center w-full font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
+export function TarazBox({ title, rank, field, region }:{title:string, rank:number, field:number, region:number}) {
+    const taraz = Number(rankToTaraz(rank, field, region));
+    return (<div className="flex flex-col flex-1 items-center w-full font-bold gap-2 border-2 shadow-md rounded-2xl p-2 py-2">
     <h1 className="font-bold text-2xl text-green-700 border-b-4 pb-2">{title}</h1>
         <div className="w-full px-4 flex gap-1">
             <div className="flex flex-1 text-center flex-col gap-1">
                 <p className="text-sm text-emerald-500 text-nowrap">خوش بینانه</p>
-                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{taraz?taraz+300:'---'}</span>
+                <span className="border-b-green-300 bg-green-50 border-b-4 text-emerald-900 text-center">{taraz ? taraz + 300 : '---'}</span>
             </div>
             <div className="flex flex-1 text-center flex-col gap-1">
                 <p className="text-sm text-amber-500">منطقی</p>
-                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{taraz?taraz:'---'}</span>
+                <span className="border-b-amber-300 bg-amber-50 border-b-4 text-amber-900 text-center">{taraz ? taraz : '---'}</span>
             </div>
             <div className="flex flex-1 text-center flex-col gap-1">
                 <p className="text-sm text-red-500">بدبینانه</p>
-                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{taraz?taraz-300:'---'}</span>
+                <span className="border-b-red-300 bg-red-50 border-b-4 text-red-900 text-center">{taraz ? taraz - 300 : '---'}</span>
             </div>
         </div>
-    </div>)
+    </div>);
 }

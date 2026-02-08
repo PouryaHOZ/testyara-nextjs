@@ -18,6 +18,17 @@ interface HosseiniAdBannerProps {
 
 export default function HosseiniAdBanner({ variant, position }: HosseiniAdBannerProps) {
   const config = {
+    national: {
+      headline: 'مشاوره کنکور در سطح اول کشور با دکتر حسینی 🇮🇷✨',
+      body: 'هر کجای ایران که هستی، مستقیم و روزانه با دکتر حسینی در ارتباط باش. برنامه‌ریزی حرفه‌ای و نظارت دقیق تا خودِ روز کنکور. (هر نیم ساعت مشاوره - 400 هزار تومان)',
+      cta: 'رزرو وقت مشاوره',
+      link: 'https://moshaverhosseini.ir/online',
+      theme: 'from-emerald-600 to-teal-700',
+      bgLight: 'bg-emerald-50',
+      textColor: 'text-emerald-900',
+      buttonBg: 'bg-emerald-600 hover:bg-emerald-700',
+      badge: 'NATIONAL',
+    },
     qom: {
       headline: 'غول فیزیک و شیمی رو در قم کیش‌ومات کن! ⚗️⚡️',
       body: 'یادگیری مفهومی و تستی با متد دکتر حسینی (دبیر رسمی آموزش و پرورش). از نمره ۲۰ نهایی تا درصدهای بالای کنکور، راه میان‌بر همین‌جاست.',
@@ -39,17 +50,6 @@ export default function HosseiniAdBanner({ variant, position }: HosseiniAdBanner
       textColor: 'text-indigo-900',
       buttonBg: 'bg-indigo-600 hover:bg-indigo-700',
       badge: 'ONLINE',
-    },
-    national: {
-      headline: 'مشاوره کنکور در سطح اول کشور با دکتر حسینی 🇮🇷✨',
-      body: 'هر کجای ایران که هستی، مستقیم و روزانه با دکتر حسینی در ارتباط باش. برنامه‌ریزی حرفه‌ای و نظارت دقیق تا خودِ روز کنکور.',
-      cta: 'رزرو وقت مشاوره',
-      link: 'https://moshaverhosseini.ir/online',
-      theme: 'from-emerald-600 to-teal-700',
-      bgLight: 'bg-emerald-50',
-      textColor: 'text-emerald-900',
-      buttonBg: 'bg-emerald-600 hover:bg-emerald-700',
-      badge: 'NATIONAL',
     }
   };
 

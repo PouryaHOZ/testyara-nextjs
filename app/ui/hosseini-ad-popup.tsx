@@ -15,7 +15,7 @@ type PopupVariant = 'qom' | 'online';
 
 export default function HosseiniAdPopup() {
   const [isOpen, setIsOpen] = useState(false);
-  const [variant, setVariant] = useState<PopupVariant>('qom');
+  const [variant, setVariant] = useState<PopupVariant>('online');
   const hasShownRef = useRef(false);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function HosseiniAdPopup() {
         }
       } catch {
         // Fallback to random if API fails
-        setVariant(Math.random() > 0.5 ? 'qom' : 'online');
+        setVariant('online');
       }
     };
 

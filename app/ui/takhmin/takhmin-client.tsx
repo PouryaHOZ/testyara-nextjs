@@ -48,15 +48,15 @@ export default function TakhminClient() {
         const index = field === 0 ? i > 19 ? i - 11 : i > 9 ? i - 10 : i : field === 1 ? i > 20 ? i - 12 : i > 10 ? i - 10 : i : i;
         let updatedFinalsTaraz = Object.values(finalsTaraz);
         const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value));
-        console.log(updatedFinalsTaraz)
+        // console.log(updatedFinalsTaraz)
 
         if (finalsScoreInputType == 0) {
-            console.log(input)
+            // console.log(input)
             const getTaraz = indexToScore(input, index);
             updatedFinalsTaraz[i] = { taraz: getTaraz, score: input };
 
-            console.log(input, getTaraz, index, i)
-            console.log(updatedFinalsTaraz)
+            // console.log(input, getTaraz, index, i)
+            // console.log(updatedFinalsTaraz)
 
             setFinalsTaraz(updatedFinalsTaraz);
             const twelfthTaraz = Math.floor(updatedFinalsTaraz.map((e, i) => {

@@ -25,7 +25,7 @@ export default function MosahehClient() {
 				else wrong(i, a[i] + ':' + k[i]);
 			}
 		} catch (error) {
-			console.error('calc function error', error);
+			Error(`calc function error: ${error}`);
 		}
 		return calc;
 	}, [state.answerString, state.keys]);
@@ -78,7 +78,7 @@ export default function MosahehClient() {
                                             )}
                                             onClick={()=>{const a = state.answerString.split('');
                                             a[state.QNow - 1] = e.value;
-                                            console.log(a, state.QNow, a[state.QNow - 1], state.answerString);
+                                            // console.log(a, state.QNow, a[state.QNow - 1], state.answerString);
                                             stateChanger('answerString', a.join(''));
                                             if (state.QNow != state.firstQ + state.keys.length - 1) stateChanger('QNow', state.QNow * 1 + 1);
                                                 else stateChanger('QNow', state.QNow);

@@ -120,7 +120,7 @@ export default function ShabihSazSessionClient() {
 						const value = Math.max(0, Number(e.target.value) || 0);
 						const updatedList = [...state.customList];
 						updatedList[index] = { name: list.name, time: value };
-						console.log(updatedList, state.customList);
+						// console.log(updatedList, state.customList);
 						stateChanger('customList', updatedList);
 					  }} t={list.name}/>;}) : ''}
 			</div>

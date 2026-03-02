@@ -43,10 +43,10 @@ export default function DarsadgirClient() {
 					resultC = Math.round((a - c) / a * 10000) / 100;
 					break;
 				default:
-					console.error('کد مدل تعریف نشده است:', m);
+					Error(`کد مدل تعریف نشده است: ${m}`);
 			}
 		} else {
-			console.error('بعضی از مقادیر تعریف نشده اند.');
+			Error('بعضی از مقادیر تعریف نشده اند.');
 		}
 
 		stateChanger('resultA', isNaN(resultA) ? '100%' : resultA + '%');

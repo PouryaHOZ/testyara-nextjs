@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import profile from '@/public/img/profile.jpg';
+import Image from 'next/image';
 
 // Global type for gtag
 declare global {
@@ -22,7 +24,7 @@ export default function HosseiniAdPopup() {
       try {
         const response = await fetch('http://ip-api.com/json/');
         const data = await response.json();
-        
+
         // Check for Qom (ip-api returns English names)
         if (data && (data.city === 'Qom' || data.regionName === 'Qom')) {
           setVariant('qom');
@@ -104,8 +106,8 @@ export default function HosseiniAdPopup() {
   const current = config[variant];
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9999] w-[calc(100%-2rem)] max-w-[400px] animate-in fade-in slide-in-from-bottom-10 duration-500">
-      <div 
+    <div className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-9999 w-[calc(100%-2rem)] max-w-100 animate-in fade-in slide-in-from-bottom-10 duration-500">
+      <div
         className="relative bg-white rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.2)] border border-gray-100 overflow-hidden transform transition-all"
         role="dialog"
         aria-modal="false"
@@ -122,7 +124,7 @@ export default function HosseiniAdPopup() {
         </button>
 
         {/* Special Offer Banner - Ramadan to Nowruz */}
-        <div className="relative bg-gradient-to-r from-amber-500 via-emerald-500 to-amber-500 bg-[length:200%_100%] animate-gradient px-4 py-2.5">
+        <div className="relative bg-linear-to-r from-amber-500 via-emerald-500 to-amber-500 bg-size-[200%_100%] animate-gradient px-4 py-2.5">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuNSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjMpIi8+PC9zdmc+')] opacity-50" />
           <div className="relative flex items-center justify-center gap-2 text-white">
             <span className="text-base">🌙</span>
@@ -137,9 +139,9 @@ export default function HosseiniAdPopup() {
           <div className="flex flex-col items-center text-center">
             {/* Image / Avatar */}
             <div className="relative mb-4">
-              <div className={`absolute inset-0 bg-gradient-to-br ${current.theme} rounded-full blur-md opacity-40 animate-pulse`} />
-              <img
-                src="/img/profile.jpg"
+              <div className={`absolute inset-0 bg-linear-to-br ${current.theme} rounded-full blur-md opacity-40 animate-pulse`} />
+              <Image
+                src={profile}
                 alt="دکتر حسینی"
                 className="relative w-18 h-18 rounded-full object-cover border-3 border-white shadow-xl"
               />
@@ -152,7 +154,7 @@ export default function HosseiniAdPopup() {
             <h3 className={`text-lg font-black ${current.textColor} leading-tight mb-2`}>
               {current.headline}
             </h3>
-            
+
             <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-3">
               {current.body}
             </p>
@@ -192,7 +194,7 @@ export default function HosseiniAdPopup() {
               className={`group relative w-full ${current.buttonBg} text-white text-sm font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]`}
             >
               <span>{current.cta}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform group-hover:translate-x-[-4px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
             </a>

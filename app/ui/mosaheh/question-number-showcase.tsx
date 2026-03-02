@@ -12,7 +12,7 @@ export default function QuestionNumberShowcase({ firstQ, QNow, keys, stateChange
         }
     }, [QNow]);
 
-    return (<div className="w-[330px] mx-auto overflow-clip">
+    return (<div className="w-82.5 mx-auto overflow-clip">
         <div ref={divRef} style={{ direction: 'ltr', left: left }} className="relative duration-500 w-fit flex gap-2 items-baseline">
             {
                 Array.from({ length: keys.length }, (_, index)=>(<span key={'number-' + index} onClick={()=>{stateChanger('QNow', index + firstQ);}} ref={index + firstQ === QNow ? spanRef : null} className={clsx('font-bold hover:cursor-pointer hover:text-emerald-600 border-b-4 border-emerald-500 w-fit h-fit', {

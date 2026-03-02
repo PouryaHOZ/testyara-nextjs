@@ -40,7 +40,7 @@ export default function TakhminClient() {
         const score_delta = averageTarazList[field][grade][idx_ceil] - averageTarazList[field][grade][idx_floor];
         const idx_delta = un_neg_idx - idx_floor;
         const score = score_delta * idx_delta + averageTarazList[field][grade][idx_floor] + 288
-        return score;
+        return Math.round(score);
     };
 
 

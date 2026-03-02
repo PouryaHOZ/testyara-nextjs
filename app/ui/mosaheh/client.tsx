@@ -42,7 +42,11 @@ export default function MosahehClient() {
     <div className='my-14 mx-4 pt-4'>
         <div className="flex flex-col gap-5 absolute w-fit right-1/2 translate-x-1/2 justify-center duration-300" style={{ opacity: state.beforeAnswer ? '100%' : '0%', pointerEvents: state.beforeAnswer ? 'all' : 'none' }}>
             <InputBox
-                oc={(e) => {stateChanger('firstQ', Number(e.target.value || 1)); stateChanger('QNow', Number(e.target.value || 1)); console.log(Number(e.target.value || 1));}}
+                oc={(e) => {
+                    stateChanger('firstQ', Number(e.target.value || 1));
+                    stateChanger('QNow', Number(e.target.value || 1));
+                    //console.log(Number(e.target.value || 1));
+                    }}
                 cn='mx-auto'
                 ph='شماره اولین سوال'/>
             <InputBox

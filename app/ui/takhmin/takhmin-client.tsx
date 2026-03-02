@@ -30,7 +30,7 @@ export default function TakhminClient() {
     };
 
     const indexToScore = (n: number, index: number) => {
-        return tarazList[field][index][n * 4 >= 0 ? n * 4 : 0] + 288;
+        return tarazList[field][index][n * 4 >= 0 ? n * 4 : 0] + 400;
     };
 
     const indexToAverageScore = (n: number, grade: number) => {
@@ -39,7 +39,7 @@ export default function TakhminClient() {
         const idx_ceil = Math.ceil(un_neg_idx);
         const score_delta = averageTarazList[field][grade][idx_ceil] - averageTarazList[field][grade][idx_floor];
         const idx_delta = un_neg_idx - idx_floor;
-        const score = score_delta * idx_delta + averageTarazList[field][grade][idx_floor] + 288
+        const score = score_delta * idx_delta + averageTarazList[field][grade][idx_floor] + 400
         return Math.round(score);
     };
 

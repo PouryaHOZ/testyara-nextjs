@@ -16,7 +16,7 @@ export default function TakhminClient() {
         twelfth: { taraz: 0, score: 0 },
         tathirMosbat: false,
     });
-    const [finalsScoreInputType, setFinalsScoreInputType] = useState(0)
+    const [finalsScoreInputType, setFinalsScoreInputType] = useState(0);
     const [field, setField] = useState(0);
     const finalsLessonsAmount = [
         [21, 23, 25],
@@ -39,14 +39,13 @@ export default function TakhminClient() {
         const idx_ceil = Math.ceil(un_neg_idx);
         const score_delta = averageTarazList[field][grade][idx_ceil] - averageTarazList[field][grade][idx_floor];
         const idx_delta = un_neg_idx - idx_floor;
-        const score = score_delta * idx_delta + averageTarazList[field][grade][idx_floor] + 400
+        const score = score_delta * idx_delta + averageTarazList[field][grade][idx_floor] + 400;
         return Math.round(score);
     };
 
-
     const finalsScoreInput = (e: ChangeEvent<HTMLInputElement>, i: number) => {
         const index = field === 0 ? i > 19 ? i - 11 : i > 9 ? i - 10 : i : field === 1 ? i > 20 ? i - 12 : i > 10 ? i - 10 : i : i;
-        let updatedFinalsTaraz = Object.values(finalsTaraz);
+        const updatedFinalsTaraz = Object.values(finalsTaraz);
         const input = Number(persianTools.digitsFaToEn((e.target as HTMLInputElement).value));
         // console.log(updatedFinalsTaraz)
 
@@ -101,13 +100,12 @@ export default function TakhminClient() {
         else {
             const tathirMosbat = true;
             if (i == 0) {
-                const twelfthTaraz = indexToAverageScore(input, 0)
+                const twelfthTaraz = indexToAverageScore(input, 0);
                 const twelfthScore = input;
-                const eleventhTaraz = finalsAverage.eleventh.taraz
-                const eleventhScore = finalsAverage.eleventh.score
+                const eleventhTaraz = finalsAverage.eleventh.taraz;
+                const eleventhScore = finalsAverage.eleventh.score;
                 const averageTaraz = tathirMosbat ? Math.round(twelfthTaraz * 43 / 60 + eleventhTaraz * 17 / 60) : twelfthTaraz;
                 const averageScore = tathirMosbat ? Math.round(twelfthScore * 43 / 60 + eleventhScore * 17 / 60) : twelfthScore;
-
 
                 setFinalsAverage((prevStats) => ({
                     ...prevStats, twelfth: {
@@ -118,16 +116,15 @@ export default function TakhminClient() {
                         score: averageScore,
                         taraz: averageTaraz
                     }
-                }))
+                }));
             }
             else {
-                const eleventhTaraz = indexToAverageScore(input, 1)
+                const eleventhTaraz = indexToAverageScore(input, 1);
                 const eleventhScore = input;
-                const twelfthTaraz = finalsAverage.twelfth.taraz
-                const twelfthScore = finalsAverage.twelfth.score
+                const twelfthTaraz = finalsAverage.twelfth.taraz;
+                const twelfthScore = finalsAverage.twelfth.score;
                 const averageTaraz = tathirMosbat ? Math.round(twelfthTaraz * 43 / 60 + eleventhTaraz * 17 / 60) : twelfthTaraz;
                 const averageScore = tathirMosbat ? Math.round(twelfthScore * 43 / 60 + eleventhScore * 17 / 60) : twelfthScore;
-
 
                 setFinalsAverage((prevStats) => ({
                     ...prevStats, eleventh: {
@@ -138,9 +135,8 @@ export default function TakhminClient() {
                         score: averageScore,
                         taraz: averageTaraz
                     }
-                }))
+                }));
             }
-
 
         }
     };
@@ -165,7 +161,7 @@ export default function TakhminClient() {
                 <h2 className="border-b-4 text-2xl w-fit mx-auto my-5 font-bold border-indigo-400">نمرات امتحانات نهایی</h2>
                 <label className="font-bold text-center">میخوای معدل وارد کنی یا نمره درس به درس؟ <select
                     onChange={(e) => {
-                        setFinalsScoreInputType(Number(e.target.value))
+                        setFinalsScoreInputType(Number(e.target.value));
                     }}
                     className="green-select mt-2">
                     <option value={0}>درس به درس</option>

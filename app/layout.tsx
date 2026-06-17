@@ -5,7 +5,7 @@ import { Header, Footer } from '@/app/ui/main-header-footer';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import CanonicalUrl from './ui/canonical-url';
 // import YektanetScript from './ui/yektanet';
-import TeachingAdPopup from './ui/hosseini-ad-popup';
+// import TeachingAdPopup from './ui/hosseini-ad-popup';
 
 //Fonts
 const iranSans = localFont({
@@ -69,7 +69,7 @@ export default function RootLayout({
 		<Header/>
 	  <div className="relative min-h-screen">
         {children}
-        <TeachingAdPopup/>
+        {/* <TeachingAdPopup/> */}
 	  </div>
 	  <Footer/>
       </body>

@@ -3,7 +3,7 @@ import { ChangeEvent, useState } from 'react';
 import * as persianTools from '@persian-tools/persian-tools';
 import { tarazList, konkourTarazList, lessons, konkourSubjects, averageTarazList } from '@/app/lib/data-placeholders';
 import { ScoreBox, RankBox } from './score-calc-box';
-import HosseiniAdBanner from '../hosseini-ad-banner';
+// import HosseiniAdBanner from '../hosseini-ad-banner';
 
 export default function TakhminClient() {
     const [finalsTaraz, setFinalsTaraz] = useState(Array(21).fill(null).map(() => ({ taraz: 0, score: 0 })));
@@ -222,7 +222,7 @@ export default function TakhminClient() {
                 </div>
             </Section>
 
-            <HosseiniAdBanner variant="national" />
+            {/* <HosseiniAdBanner variant="national" /> */}
 
             {/*                                     National Exam Score Calculation Center                              */}
             <div id="pos-article-display-card-110535" />
@@ -260,7 +260,7 @@ export default function TakhminClient() {
                 </div>
             </Section>
 
-            <HosseiniAdBanner variant="online" />
+            {/* <HosseiniAdBanner variant="online" /> */}
 
             {/*                                                 RESULTS                                                                            */}
 
@@ -292,7 +292,7 @@ export default function TakhminClient() {
                 </div>
             </Section>
 
-            <HosseiniAdBanner variant="qom" />
+            {/* <HosseiniAdBanner variant="qom" /> */}
         </div>
         <div id="pos-article-display-110501" />
     </div>);

@@ -75,12 +75,12 @@ export default function TakhminClient() {
                     return prev + curr;
                 }) / (17 * 10 / 6)) * 100;
 
-            const tathirMosbat = true;
-            const averageTaraz = tathirMosbat ? Math.round(twelfthTaraz * 43 / 60 + eleventhTaraz * 17 / 60) : twelfthTaraz;
             //console.log(twelfthTaraz,eleventhTaraz,averageTaraz)
             //console.log(finalsLessonsAmount[1][field])
             const eleventhScore = Math.round(updatedFinalsTaraz.map((e, i) => { return (i > finalsLessonsAmount[1][field] - 1) ? e.score * lessons[field][i].coefficient : 0; }).reduce((prev, curr) => { return prev + curr; }) / (17 * 10 / 6) * 100) / 100;
             const twelfthScore = Math.round(updatedFinalsTaraz.map((e, i) => { return (i < finalsLessonsAmount[1][field]) ? e.score * lessons[field][i].coefficient : 0; }).reduce((prev, curr) => { return prev + curr; }) / (43 * 10 / 6) * 100) / 100;
+            const tathirMosbat = eleventhScore >= twelfthScore;
+            const averageTaraz = tathirMosbat ? Math.round(twelfthTaraz * 43 / 60 + eleventhTaraz * 17 / 60) : twelfthTaraz;
             const averageScore = tathirMosbat ? Math.round(updatedFinalsTaraz.map((e, i) => { return e.score * lessons[field][i].coefficient; }).reduce((prev, curr) => { return prev + curr; })) / 100 : twelfthScore;
             setFinalsAverage({
                 eleventh: {
@@ -146,7 +146,7 @@ export default function TakhminClient() {
     };
 
     return (<div className="py-20 flex bg-slate-50 flex-col items-center gap-5">
-        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تخمین رتبه و تراز کنکور و نهایی 1405 و 1404 | تاثیر قطعی یازدهم!</h1>
+        <h1 className="border-b-4 font-bold text-2xl text-center border-emerald-400 w-fit mx-auto pb-2 shadow-xs">تخمین رتبه و تراز کنکور و نهایی 1405 و 1404 | تاثیر مثبت یازدهم!</h1>
         <label>گروه آزمایشی: <select
             className="green-select"
             onChange={(e) => {

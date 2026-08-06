@@ -1,0 +1,6 @@
+allowBuilds:
+  sharp: true
+  tree-sitter: true
+  tree-sitter-javascript: true
+  tree-sitter-typescript: true
+  unrs-resolver: true

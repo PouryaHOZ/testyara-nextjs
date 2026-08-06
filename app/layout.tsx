@@ -70,8 +70,7 @@ export default function RootLayout({
 		<Header/>
 	  <div className="relative min-h-screen">
         {children}
-        <Analytics />
-        {/* <TeachingAdPopup/> */}
+        //<TeachingAdPopup/>
 	  </div>
 	  <Footer/>
       </body>

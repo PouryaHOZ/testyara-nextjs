@@ -14,8 +14,8 @@ RUN pnpm config set registry https://mirror2.chabokan.net/npm/ && \
 
 COPY . .
 
-# Explicitly execute the Next.js build script
-RUN pnpm run build
+# Execute Next.js build directly via local node_modules binary
+RUN ./node_modules/.bin/next build --webpack
 
 EXPOSE 3000
-CMD ["pnpm", "run", "start"]
+CMD ["./node_modules/.bin/next", "start"]

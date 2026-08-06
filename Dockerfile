@@ -2,7 +2,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Disable Corepack entirely and install pnpm directly via NPM mirror
+# Disable Corepack and install pnpm directly via NPM mirror
 ENV COREPACK_ENABLE_AUTO_PIN=0
 RUN npm config set registry https://mirror2.chabokan.net/npm/ && \
     npm install -g pnpm@9.15.9
@@ -14,7 +14,8 @@ RUN pnpm config set registry https://mirror2.chabokan.net/npm/ && \
 
 COPY . .
 
-RUN pnpm build
+# Explicitly execute the Next.js build script
+RUN pnpm run build
 
 EXPOSE 3000
-CMD ["pnpm", "start"]
+CMD ["pnpm", "run", "start"]
